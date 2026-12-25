@@ -368,6 +368,29 @@ button,input,textarea{font-family:inherit}
   .kp-card{padding:15px}
 }
 
+/* ---------- 简答题页 ---------- */
+.exam-map{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:20px}
+.exam-map h2{margin:0 0 12px;font-size:18px}
+.short-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.short-tbl th,.short-tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+.short-tbl th{background:var(--panel2);color:var(--text);font-weight:700}
+.short-tbl td{color:var(--text)}
+.short-list{display:flex;flex-direction:column;gap:14px}
+.short-item{flex-direction:column;align-items:stretch;padding:16px 18px}
+.short-q{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.short-chip{flex-shrink:0;font-size:12px;font-weight:700;color:var(--primary);background:var(--panel);border:1px solid var(--line2);padding:2px 10px;border-radius:999px}
+.short-q b{font-size:15px;line-height:1.6}
+.short-keys{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.short-key-item{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:14px;cursor:pointer;line-height:1.6;transition:.15s}
+.short-key-item:hover{border-color:var(--primary)}
+.short-key-item.checked{background:var(--ok-soft);border-color:var(--ok)}
+.short-key-box{flex-shrink:0;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:12px;color:var(--ok);margin-top:2px}
+.short-key-item.checked .short-key-box{border-color:var(--ok);background:#fff}
+.short-res{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.short-res b{color:var(--primary)}
+.short-actions{display:flex;gap:10px;margin-top:12px}
+.short-ans{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:10px;padding:12px 16px}
+.short-ans p{margin:6px 0;font-size:14px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -382,6 +405,7 @@ button,input,textarea{font-family:inherit}
       <a href="#/" id="nav-home">首页 · 复习指南</a>
       <div class="group">专项入口</div>
       <a href="#/videos" id="nav-kpvideo">各章知识点视频</a>
+      <a href="#/short" id="nav-short">简答题 · 主观题</a>
       <a href="#/kp/0/cloze" id="nav-clozeentry">挖空速记</a>
       <a href="#/kp/0/quiz" id="nav-quizentry">章节小测</a>
       <div class="group">七大模块 · 选择题 50 分</div>
@@ -3307,14 +3331,127 @@ const KP_VIDEO = {
     "flink"
   ]
 };
+const SHORT_QUESTIONS = [
+  {
+    "id": "sh-hdfs",
+    "ch": "HDFS",
+    "q": "简述 HDFS 中 NameNode 和 DataNode 的作用，并说明 NameNode 的元数据持久化机制。",
+    "key": [
+      "NameNode：主节点，管理命名空间与文件到数据块的映射",
+      "DataNode：从节点，存储实际数据块、定期心跳",
+      "fsimage + edits 两文件",
+      "SecondaryNameNode 合并 fsimage 与 edits（不是热备）"
+    ],
+    "ans": [
+      "NameNode（主节点）：管理文件系统命名空间（目录树）、保存文件到数据块的映射关系，不存储实际数据。",
+      "DataNode（从节点）：存储实际的数据块（Block），定期向 NameNode 发送心跳，执行数据块的创建、复制与删除。",
+      "元数据持久化依赖两个文件：fsimage（文件系统镜像）与 edits（编辑日志）。",
+      "SecondaryNameNode 负责定期合并 fsimage 与 edits，减小 edits 体积；它不能当作 NameNode 的热备使用。"
+    ]
+  },
+  {
+    "id": "sh-mr",
+    "ch": "MapReduce",
+    "q": "简述 MapReduce 一次完整作业的四个阶段，并说明 Shuffle 三个环节各自的作用。",
+    "key": [
+      "四阶段：输入切片 InputSplit → Map → Shuffle → Reduce",
+      "Map 任务数由 InputSplit 数量决定",
+      "分区 Partition：按 key 分发到对应 Reduce",
+      "排序 Sort：按 key 排序保证相同 key 相邻",
+      "分组 Group：相同 key 的 value 汇成集合"
+    ],
+    "ans": [
+      "一次完整作业包含四个阶段：输入切片 InputSplit → Map → Shuffle → Reduce。",
+      "Map 任务的数量由 InputSplit 的数量决定，可通过调整切片大小改变，并不等于集群节点数。",
+      "Shuffle 包含三个环节：① 分区 Partition——按 key 分发到对应的 Reduce 任务；② 排序 Sort——按 key 排序，保证相同 key 相邻；③ 分组 Group——把相同 key 的 value 汇成集合。",
+      "Reduce 任务数可由用户参数指定或采用系统默认；并非每个作业都必须有 Reduce 阶段，可以只有 Map 阶段。"
+    ]
+  },
+  {
+    "id": "sh-hbase",
+    "ch": "HBase",
+    "q": "简述 HBase 的四类组件及其分工，并说明客户端读写数据的完整路径。",
+    "key": [
+      "Client：访问入口",
+      "ZooKeeper：维护集群状态、保存元数据表位置、协助选主",
+      "HMaster：管理表结构与 Region 分配，不直接响应读写",
+      "RegionServer：维护 Region，响应客户端读写",
+      "读写路径：Client → ZooKeeper 定位元数据 → 直接与 RegionServer 读写"
+    ],
+    "ans": [
+      "Client：HBase 的访问入口，包含访问接口并维护 cache。",
+      "ZooKeeper：维护集群状态，保存 HBase 元数据表的位置，协助选主与故障发现。",
+      "HMaster：管理表结构、Region 分配与 Schema 变更，不直接响应客户端读写请求。",
+      "RegionServer：维护 Region，直接响应客户端的读写请求。",
+      "读写路径：Client 先访问 ZooKeeper 定位元数据，再直接与 RegionServer 进行读写；HMaster 不参与数据读写过程。"
+    ]
+  },
+  {
+    "id": "sh-hive",
+    "ch": "Hive",
+    "q": "简述 Hive 与传统关系数据库的区别，并说明内部表与外部表在删除时的差异。",
+    "key": [
+      "存储：Hive 用 HDFS，传统库用本地文件系统",
+      "查询延迟：Hive 高、适合批处理；传统库低、适合交互式查询",
+      "场景：Hive 面向 OLAP，传统库面向 OLTP",
+      "事务：Hive 不支持完整行级事务，传统库支持 ACID",
+      "内部表删除：元数据与数据一起删除；外部表只删元数据"
+    ],
+    "ans": [
+      "存储：Hive 使用 HDFS 存储数据，传统关系数据库使用本地文件系统或存储引擎。",
+      "查询延迟：Hive 较高、适合批处理；传统数据库延迟低、适合交互式查询。",
+      "主要场景：Hive 面向 OLAP 数据分析，传统数据库面向 OLTP 事务处理。",
+      "事务：Hive 不支持完整的行级事务更新，传统数据库支持完整的 ACID 事务。",
+      "内部表（管理表）删除时，元数据与 HDFS 上的数据一起删除；外部表删除时只删除元数据，HDFS 上的数据保留。"
+    ]
+  },
+  {
+    "id": "sh-spark",
+    "ch": "Spark RDD",
+    "q": "简述 RDD 的四个核心特性，并说明窄依赖与宽依赖的区别以及 Stage 的划分依据。",
+    "key": [
+      "不可变：只能通过转换生成新 RDD",
+      "可分区：Partition 分布式并行计算",
+      "Lineage 容错：记录 DAG，分区丢失据此重算",
+      "可缓存：缓存到内存/磁盘加速迭代",
+      "窄依赖可流水线；宽依赖必须 Shuffle，是划分新 Stage 的依据"
+    ],
+    "ans": [
+      "① 不可变：RDD 一旦创建不可修改，只能通过转换生成新的 RDD。",
+      "② 可分区：数据划分为多个 Partition 分布在集群中并行计算。",
+      "③ Lineage 容错：记录生成过程的有向无环图，分区丢失时据此重算。",
+      "④ 可缓存：可缓存到内存或磁盘，避免重复计算，加速迭代。",
+      "窄依赖：父 RDD 的一个分区只被子 RDD 的一个分区依赖，可流水线计算，不产生 Shuffle；宽依赖：父 RDD 的一个分区被子 RDD 的多个分区依赖，必须 Shuffle。宽依赖是划分新 Stage 的依据。"
+    ]
+  },
+  {
+    "id": "sh-flink",
+    "ch": "Flink",
+    "q": "简述 Flink 中 JobManager、TaskManager、Client 的分工，并说明 Checkpoint 与 Exactly-Once 的正确含义。",
+    "key": [
+      "JobManager：协调分布式执行、任务调度与 Checkpoint 管理",
+      "TaskManager：执行数据流算子、汇报状态",
+      "Client：只负责提交作业，不参与运行时调度",
+      "Checkpoint：周期性状态快照，故障时恢复一致状态",
+      "Exactly-Once：每条数据对状态的影响只被计算一次（不是只被处理一次）"
+    ],
+    "ans": [
+      "JobManager：协调分布式执行，负责任务调度与 Checkpoint 管理，可配置多实例实现高可用。",
+      "TaskManager：执行数据流算子，承担具体计算任务，并向 JobManager 汇报状态。",
+      "Client：只负责提交作业，不参与运行时调度。",
+      "Checkpoint 是周期性的状态快照，故障发生时把系统恢复到一致状态。",
+      "Exactly-Once 的正确含义：即使发生故障，每条数据对状态的影响也只被计算一次；不是\"每条数据只被处理一次\"，也不是\"系统只输出一次结果\"——故障恢复时数据可能被重放，但 Checkpoint 保证状态不被重复更新。"
+    ]
+  }
+];
 
 const STORE_KEY = 'bigdata_bigq_progress_v1';
-let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}};
+let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}, short:{}};
 try {
   const raw = localStorage.getItem(STORE_KEY);
   if(raw){ const parsed = JSON.parse(raw); if(parsed && typeof parsed === 'object'){ store = Object.assign(store, parsed); } }
 } catch(e) {}
-['mastered','clozeDone','writeDone','recallDone','wrong'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
+['mastered','clozeDone','writeDone','recallDone','wrong','short'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
 function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) {} }
 function markMastered(id){ if(!store.mastered[id]){ store.mastered[id] = true; saveStore(); } }
 
@@ -3346,7 +3483,7 @@ window.openMode = openMode;
 
 function updateNav(){
   const h = location.hash || '#/';
-  const map = {'nav-home': h === '#/', 'nav-kp': h === '#/kp' || h.startsWith('#/kp/'), 'nav-cram': h.startsWith('#/cram'), 'nav-videos': h.startsWith('#/videos')};
+  const map = {'nav-home': h === '#/', 'nav-kp': h === '#/kp' || h.startsWith('#/kp/'), 'nav-cram': h.startsWith('#/cram'), 'nav-videos': h.startsWith('#/videos'), 'nav-short': h.startsWith('#/short')};
   Object.keys(map).forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle('active', map[id]); });
   const kv = document.getElementById('nav-kpvideo'); if(kv) kv.classList.toggle('active', h.startsWith('#/videos'));
   const sb = document.getElementById('sidebar'); if(sb) sb.classList.remove('open');
@@ -3498,6 +3635,7 @@ function renderHome(){
       <p class="sub">看逐步讲解 → 挖空默写 → 逐行默写 → 白纸默写 → 顺序拼图。覆盖 HDFS、HBase、HiveQL、MapReduce、Spark、Flink 六个高频综合题，全部基于模拟卷 A 标准答案整理。</p>
       <div class="hero-actions">
         <button class="btn primary" onclick="randomLearn()">随机抽一题</button>
+        <button class="btn" onclick="go('#/short')">简答题 · 主观题</button>
         <button class="btn" onclick="go('#/kp')">知识点速记 · 选择题</button>
         <button class="btn" onclick="go('#/cram')">考前速记</button>
         <button class="btn ghost" onclick="go('#/videos')">看讲解视频</button>
@@ -3533,6 +3671,12 @@ function renderHome(){
         <h3>章节小测</h3>
         <p>每章 9 道单选 + 多选，按考试规则计分（每题 2 分，多选少选得 1 分），交卷即看解析。</p>
         <div class="fmeta">7 章 × 9 题 = 63 题 · 开始自测 →</div>
+      </div>
+      <div class="feature-card" style="--fc:var(--ok)" onclick="go('#/short')">
+        <div class="ficon">✍</div>
+        <h3>简答题</h3>
+        <p>6 道高频简答覆盖六章，每题配「评分要点」逐条自查 + 参考答案，按要点得分不丢分。</p>
+        <div class="fmeta">考 4 题 20 分 · 去自查 →</div>
       </div>
       <div class="feature-card" style="--fc:var(--amber)" onclick="openKp(0,'cloze')">
         <div class="ficon">✎</div>
@@ -4656,6 +4800,87 @@ function kpQuizResultHTML(m){
 }
 
 /* ---------- Router ---------- */
+function shortChecked(qid){
+  const arr = store.short[qid];
+  return Array.isArray(arr) ? arr : [];
+}
+function toggleShortKey(qid, idx){
+  const arr = shortChecked(qid);
+  const i = arr.indexOf(idx);
+  if(i >= 0) arr.splice(i, 1); else arr.push(idx);
+  store.short[qid] = arr;
+  saveStore();
+  const box = document.getElementById('short-res-' + qid);
+  if(box) box.outerHTML = shortResultHtml(SHORT_QUESTIONS.find(q => q.id === qid));
+  const qel = document.getElementById('short-item-' + qid + ' .short-key-item[data-idx="' + idx + '"]');
+  if(qel) qel.classList.toggle('checked', arr.indexOf(idx) >= 0);
+}
+window.toggleShortKey = toggleShortKey;
+function toggleShortAns(qid){
+  const el = document.getElementById('short-ans-' + qid);
+  if(!el) return;
+  const show = el.style.display === 'none' || !el.style.display;
+  el.style.display = show ? 'block' : 'none';
+  const btn = document.getElementById('short-ansbtn-' + qid);
+  if(btn) btn.textContent = show ? '收起参考答案' : '展开参考答案';
+}
+window.toggleShortAns = toggleShortAns;
+function shortResultHtml(q){
+  const got = shortChecked(q.id).length;
+  const pct = Math.round(got / q.key.length * 100);
+  const label = pct === 100 ? '满分要点' : pct >= 60 ? '基本达标' : '还需背诵';
+  return `<div class="short-res" id="short-res-${q.id}"><span>要点自查：<b>${got} / ${q.key.length}</b></span><div class="progress-line"><i style="width:${pct}%"></i></div><span class="mini">${label} · 自评后建议对照参考答案补漏</span></div>`;
+}
+function renderShort(){
+  const doneQ = SHORT_QUESTIONS.filter(q => shortChecked(q.id).length === q.key.length).length;
+  const table = `
+    <section class="hero">
+      <span class="eyebrow">简答题 · 考 4 题 × 5 分 = 20 分</span>
+      <h1>简答题，<span class="grad">按要点得分</span></h1>
+      <p class="sub">每题先自己口述作答，再逐条勾对「评分要点」，最后对照参考答案补漏。备了 6 道高频简答覆盖全部六章，考试从中或按同套路出 4 题。</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="go('#/q/' + Math.floor(Math.random() * QUESTIONS.length) + '/learn')">先背一道综合题</button>
+        <button class="btn" onclick="go('#/kp')">选择题知识点</button>
+        <button class="btn ghost" onclick="go('#/videos')">看讲解视频</button>
+      </div>
+    </section>
+    <section class="exam-map">
+      <h2>试卷题型对照（本站全部覆盖）</h2>
+      <div style="overflow-x:auto"><table class="short-tbl"><thead><tr><th>题型</th><th>题量</th><th>分值</th><th>本站对应栏目</th></tr></thead><tbody>
+        <tr><td>单选题</td><td>10 题</td><td>20 分</td><td><a href="#/kp/0/quiz">章节小测</a>（单选 + 多选，每章 9 题）</td></tr>
+        <tr><td>多选题</td><td>10 题</td><td>20 分</td><td><a href="#/kp/0/quiz">章节小测</a>（多选按少选得 1 分计）</td></tr>
+        <tr><td>填空题</td><td>10 空</td><td>10 分</td><td><a href="#/kp/0/cloze">挖空速记</a>（7 章 × 12 空）</td></tr>
+        <tr><td>简答题</td><td>4 题</td><td>20 分</td><td><b>本页</b>（6 道高频 + 评分要点）</td></tr>
+        <tr><td>综合应用题</td><td>6 题</td><td>30 分</td><td><a href="#/">首页六大综合题</a>（5 步默写训练）</td></tr>
+      </tbody></table></div>
+      <p class="mini">具体题量与分值以老师公布的试卷为准。</p>
+    </section>
+    <div class="kp-progress-row"><span>已完整自查 <b>${doneQ} / ${SHORT_QUESTIONS.length}</b> 题</span><div class="progress-line"><i style="width:${Math.round(doneQ / SHORT_QUESTIONS.length * 100)}%"></i></div></div>
+    <section class="short-list">
+  `;
+  const items = SHORT_QUESTIONS.map(q => {
+    const chips = shortChecked(q.id);
+    const keys = q.key.map((k, i) => `
+      <button class="short-key-item ${chips.includes(i) ? 'checked' : ''}" data-idx="${i}" onclick="toggleShortKey('${q.id}', ${i})">
+        <span class="short-key-box">${chips.includes(i) ? '✓' : ''}</span><span>${esc(k)}</span>
+      </button>`).join('');
+    return `<article class="chapter-card short-item" id="short-item-${q.id}">
+      <div class="short-q"><span class="short-chip">${esc(q.ch)}</span><b>${esc(q.q)}</b></div>
+      <div class="short-keys">${keys}</div>
+      ${shortResultHtml(q)}
+      <div class="short-actions">
+        <button class="btn" id="short-ansbtn-${q.id}" onclick="toggleShortAns('${q.id}')">展开参考答案</button>
+      </div>
+      <div class="short-ans" id="short-ans-${q.id}" style="display:none">
+        ${q.ans.map(a => `<p>${a}</p>`).join('')}
+      </div>
+    </article>`;
+  }).join('');
+  document.getElementById('app').innerHTML = table + items + '</section><div class="footer"><a href="#/">返回首页练题</a></div>';
+  window.scrollTo(0, 0);
+}
+window.renderShort = renderShort;
+
 function route(){
   const h = location.hash || '#/';
   if(h.startsWith('#/q/')){
@@ -4684,6 +4909,7 @@ function route(){
     updateNav();
     return;
   }
+  if(h.startsWith('#/short')){ renderShort(); updateNav(); return; }
   if(h.startsWith('#/cram')){ renderCram(); updateNav(); return; }
   if(h.startsWith('#/videos')){ renderVideos(); updateNav(); return; }
   renderHome();
