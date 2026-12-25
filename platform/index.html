@@ -7,280 +7,355 @@
 <style>
 *{box-sizing:border-box}
 :root{
-  --bg:#070d19; --panel:#101b30; --panel2:#15233d; --line:#253752;
-  --text:#e8eefb; --muted:#9db0cc; --dim:#7387a5;
-  --amber:#fbbf24; --orange:#fb923c; --green:#34d399; --red:#f87171; --blue:#60a5fa; --violet:#a78bfa;
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#eef2fb; --line:#e3e8f2; --line2:#d6ddec;
+  --text:#1b2236; --muted:#5f6b86; --dim:#8792ab;
+  --amber:#e07a1f; --orange:#d96b18; --green:#1f9d55; --red:#d9363e; --blue:#3b5bdb; --violet:#7a4fd6;
+  --primary:#3b5bdb; --accent:#7a4fd6;
+  --ok:#1f9d55; --ok-soft:#e6f7ee; --bad:#d9363e; --bad-soft:#fdecec; --warn:#b7791f; --warn-soft:#fff7e0;
+  --sidebar:#101830; --sidebar-text:#c9d3ee;
+  --code-bg:#f7f9fd; --code-line:#334155; --code-hl:#fff5df;
+  --shadow:0 2px 12px rgba(20,30,70,.07); --shadow-lg:0 14px 34px rgba(20,30,70,.13);
   --mono:"Cascadia Code","JetBrains Mono","Consolas","SFMono-Regular",monospace;
+}
+[data-theme="dark"]{
+  --bg:#0f1424; --panel:#181f33; --panel2:#1f2942; --line:#2a3450; --line2:#354266;
+  --text:#e6ebf7; --muted:#9aa6c4; --dim:#7383a6;
+  --amber:#fbbf24; --orange:#fb923c; --green:#4fd18b; --red:#ff6b70; --blue:#7c93ff; --violet:#b28cff;
+  --primary:#7c93ff; --accent:#b28cff;
+  --ok:#4fd18b; --ok-soft:#173426; --bad:#ff6b70; --bad-soft:#3a1c1f; --warn:#f2c05a; --warn-soft:#3a2f14;
+  --sidebar:#0b101d; --sidebar-text:#aeb8d6;
+  --code-bg:#0a1324; --code-line:#cbd9ee; --code-hl:#122442;
+  --shadow:0 2px 12px rgba(0,0,0,.4); --shadow-lg:0 18px 42px rgba(0,0,0,.5);
 }
 html,body{margin:0;padding:0}
 body{
   min-height:100vh;color:var(--text);
   font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
-  background:
-    radial-gradient(900px 500px at 12% -10%, rgba(251,191,36,.12), transparent 60%),
-    radial-gradient(800px 500px at 95% 0%, rgba(96,165,250,.12), transparent 60%),
-    var(--bg);
-  line-height:1.65;
+  background:var(--bg);line-height:1.7;font-size:15px;
 }
-a{color:var(--blue);text-decoration:none}
-button{font-family:inherit}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(7,13,25,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer;letter-spacing:.2px}
-.logo{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber),var(--orange));color:#231600;font-weight:900;font-size:15px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--muted);padding:7px 12px;border-radius:9px;font-size:14px}
-nav a:hover,nav a.active{color:#fff;background:var(--panel2)}
-.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 64px}
-.hero{padding:26px 0 20px}
-.eyebrow{display:inline-block;font-size:12px;letter-spacing:1.4px;color:var(--amber);border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);padding:4px 10px;border-radius:999px;margin-bottom:12px}
-.hero h1{font-size:clamp(28px,4.5vw,46px);line-height:1.22;margin:0 0 10px;letter-spacing:-.5px}
+a{color:var(--primary);text-decoration:none}
+b{color:var(--text)}
+button,input,textarea{font-family:inherit}
+.layout{display:flex;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{width:262px;flex-shrink:0;background:var(--sidebar);color:var(--sidebar-text);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:11px;align-items:center;padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#fb923c);color:#231600;font-weight:900;font-size:20px;flex-shrink:0}
+.brand-title{font-weight:800;color:#fff;font-size:15px;line-height:1.3}
+.brand-sub{font-size:11px;opacity:.72;line-height:1.4;margin-top:3px}
+.nav{padding:8px 10px;flex:1}
+.nav .group{font-size:11px;opacity:.55;padding:14px 12px 6px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--sidebar-text);font-size:14px;margin-bottom:2px;transition:.15s}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a.active{background:var(--primary);color:#fff;font-weight:700}
+.nav a.sub{padding-left:28px;font-size:13px;opacity:.9}
+.nav a.sub:hover{opacity:1}
+.sidebar-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08)}
+.theme-btn{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--sidebar-text);cursor:pointer;font-size:13px}
+.theme-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.menu-btn{display:none}
+
+/* ---------- Main ---------- */
+.main{flex:1;min-width:0;padding:30px 40px 64px;max-width:1180px}
+.hero{background:linear-gradient(135deg,#1a2560 0%,#3b2a7a 55%,#6b3f8f 100%);color:#fff;border-radius:16px;padding:30px 34px;margin-bottom:22px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:1.2px;color:var(--amber);border:1px solid rgba(224,122,31,.35);background:rgba(224,122,31,.09);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.hero .eyebrow{color:#fde68a;border-color:rgba(253,230,138,.45);background:rgba(253,230,138,.12)}
+.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.25;margin:0 0 10px;letter-spacing:-.4px}
 .grad{background:linear-gradient(100deg,#fde68a,#fb923c 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:780px}
+.hero p.sub{color:rgba(255,255,255,.88);font-size:15px;margin:0 0 18px;max-width:820px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:132px}
-.stat b{display:block;font-size:20px;color:#fff}
-.stat span{font-size:12px;color:var(--muted)}
-.progress-line{height:8px;border-radius:99px;background:#111d31;border:1px solid var(--line);overflow:hidden;margin-top:12px;max-width:560px}
-.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--green));box-shadow:0 0 16px rgba(52,211,153,.35);transition:width .35s ease}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 14px;border-radius:10px;font-size:14px;cursor:pointer;transition:.16s ease;line-height:1.3}
-.btn:hover{border-color:#3d5b88;background:#1b2d4c;transform:translateY(-1px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:12px;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);padding:3px 10px;border-radius:999px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--panel);color:var(--text);padding:8px 14px;border-radius:10px;font-size:14px;cursor:pointer;transition:.16s ease;line-height:1.3;box-shadow:0 1px 3px rgba(20,30,70,.04)}
+.btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
 .btn.primary{background:linear-gradient(135deg,#fbbf24,#fb923c);border-color:transparent;color:#211500;font-weight:800}
-.btn.primary:hover{filter:brightness(1.06)}
+.btn.primary:hover{filter:brightness(1.06);color:#211500}
 .btn.ghost{background:transparent}
-.btn.danger{color:#fecaca;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero .btn:not(.primary){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.hero .btn:not(.primary):hover{background:rgba(255,255,255,.22);color:#fff}
+
+/* ---------- Stats ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);position:relative}
+.stat b,.stat .num{display:block;font-size:24px;color:var(--primary);font-weight:800;line-height:1.2}
+.stat span,.stat .lbl{font-size:12.5px;color:var(--muted)}
+.stat .sub{font-size:12.5px;margin-top:6px}
+.progress-line{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:12px;max-width:560px}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .35s ease}
+
+/* ---------- Cards & sections ---------- */
 .section-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
 .section-title h2{margin:0;font-size:21px}
 .section-title .mini,.mini{color:var(--dim);font-size:13px;font-weight:400}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+.panel{margin-bottom:0}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.qcard{position:relative;background:linear-gradient(180deg,rgba(21,35,61,.94),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;overflow:hidden}
-.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--orange));opacity:.85}
-.qcard:hover{transform:translateY(-2px);border-color:#38527a;box-shadow:0 18px 42px rgba(0,0,0,.28)}
-.qcard.mastered{border-color:rgba(52,211,153,.42)}
+.qcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;overflow:hidden;box-shadow:var(--shadow)}
+.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--orange));opacity:.9}
+.qcard:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:var(--shadow-lg)}
+.qcard.mastered{border-color:rgba(31,157,85,.45)}
 .qcard.mastered::before{background:var(--green)}
 .qcard-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.qno{font-family:var(--mono);font-size:12px;color:#241800;background:var(--amber);padding:1px 7px;border-radius:6px;font-weight:800}
+.qno{font-family:var(--mono);font-size:12px;color:#fff;background:var(--amber);padding:2px 8px;border-radius:6px;font-weight:800}
 .qtitle{font-size:18px;font-weight:800}
 .pill{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.pill.ok{color:#bbf7d0;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
-.qshort{font-family:var(--mono);font-size:12.5px;color:#fde68a;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:6px 9px}
+.pill.ok{color:var(--ok);border-color:rgba(31,157,85,.4);background:var(--ok-soft)}
+.qshort{font-family:var(--mono);font-size:12.5px;color:var(--warn);background:var(--warn-soft);border:1px solid rgba(183,121,31,.22);border-radius:8px;padding:6px 9px}
 .qtask{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65;flex:1}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:11.5px;color:#c7d6ee;background:rgba(96,165,250,.09);border:1px solid rgba(96,165,250,.2);border-radius:999px;padding:2px 8px}
+.chip{font-size:11.5px;color:var(--primary);background:rgba(59,91,219,.08);border:1px solid rgba(59,91,219,.18);border-radius:999px;padding:2px 8px}
 .qcard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 .qcard-links{font-size:12.5px}
 .qcard-links a{margin-right:12px}
-.panel{background:linear-gradient(180deg,rgba(18,31,53,.95),rgba(12,21,38,.97));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 14px 36px rgba(0,0,0,.18)}
-.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:10px;flex-wrap:wrap}
-.qhead{margin:8px 0 16px}
 .back{display:inline-block;color:var(--muted);font-size:13px;margin-bottom:10px}
-.back:hover{color:#fff}
+.back:hover{color:var(--primary)}
+.qhead{margin:8px 0 16px}
 .qhead h1{font-size:clamp(23px,3.4vw,32px);margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .qhead .qno{font-size:14px;padding:2px 9px}
 .qhead .qshort{display:inline-block;font-size:13px;margin-bottom:8px}
-.qhead .qtaskbox{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#c6d4e9;font-size:14px;margin-top:8px}
+.qhead .qtaskbox{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--muted);font-size:14px;margin-top:8px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
-.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13.5px;transition:.15s}
-.tab:hover{color:#fff;border-color:#3d5b88}
-.tab.active{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5);color:#fde68a;font-weight:700}
+.tab{border:1px solid var(--line2);background:var(--panel);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13.5px;transition:.15s}
+.tab:hover{color:var(--primary);border-color:var(--primary)}
+.tab.active{background:rgba(59,91,219,.12);border-color:var(--primary);color:var(--primary);font-weight:700}
+
+/* ---------- Feature entries (视频 / 小测 / 挖空) ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 22px}
+.feature-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);cursor:pointer;transition:.18s ease;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.feature-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--fc,var(--primary))}
+.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--fc,var(--primary))}
+.feature-card .ficon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--fc,var(--primary)) 14%,var(--panel));color:var(--fc,var(--primary));font-weight:800;margin-bottom:4px}
+.feature-card h3{margin:0;font-size:16.5px;font-weight:800}
+.feature-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6;flex:1}
+.feature-card .fmeta{font-size:12px;color:var(--fc,var(--primary));font-weight:700;margin-top:4px}
+
+/* ---------- Learn / code ---------- */
 .learn-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px;align-items:start}
-.code-shell{background:#0a1324;border:1px solid #1c2d48;border-radius:12px;overflow:auto;max-height:560px}
+.code-shell{background:var(--code-bg);border:1px solid var(--line2);border-radius:12px;overflow:auto;max-height:560px}
 .code-shell.roadmap-shell{max-height:none}
-.code-line{display:flex;gap:12px;padding:3px 14px;font-family:var(--mono);font-size:14px;line-height:1.65;color:#cbd9ee;white-space:pre;border-left:3px solid transparent;min-height:28px;align-items:flex-start}
-.code-line .ln{color:#4e6587;user-select:none;flex:0 0 24px;text-align:right;font-size:12px;line-height:1.9}
+.code-line{display:flex;gap:12px;padding:3px 14px;font-family:var(--mono);font-size:14px;line-height:1.65;color:var(--code-line);white-space:pre;border-left:3px solid transparent;min-height:28px;align-items:flex-start}
+.code-line .ln{color:var(--dim);user-select:none;flex:0 0 24px;text-align:right;font-size:12px;line-height:1.9}
 .code-line .code{white-space:pre;flex:1 1 auto}
-.code-line.hl{background:rgba(251,191,36,.12);border-left-color:var(--amber);color:#fff7dd}
-.code-line.hl .ln{color:#fbbf24}
-.code-line.dim{opacity:.92}
+.code-line.hl{background:var(--code-hl);border-left-color:var(--amber);color:var(--text);font-weight:600}
+.code-line.hl .ln{color:var(--amber)}
 .code-empty{color:var(--dim);padding:18px;font-size:13px}
 .roadmap{display:flex;flex-direction:column;gap:8px;padding:8px}
-.road-item{display:flex;align-items:center;gap:10px;background:#0e1a2e;border:1px solid #1d304e;border-radius:10px;padding:9px 12px;font-size:14px;color:#cbd9ee}
-.road-item .rn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--amber);font-family:var(--mono);font-size:12px;flex:0 0 24px}
+.road-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--text)}
+.road-item .rn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(224,122,31,.14);color:var(--amber);font-family:var(--mono);font-size:12px;flex:0 0 24px}
 .side-panel .kicker{font-size:12px;letter-spacing:.8px;color:var(--amber);font-weight:800;text-transform:uppercase;margin-bottom:4px}
 .side-panel h3{margin:0 0 8px;font-size:19px;line-height:1.4}
-.side-panel .note{color:#cbd9ee;font-size:14px;line-height:1.75;margin:0 0 12px}
-.side-panel .pitfalls{margin:8px 0 14px;padding-left:18px;color:#fecaca;font-size:13px;line-height:1.75}
+.side-panel .note{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 12px}
+.side-panel .pitfalls{margin:8px 0 14px;padding-left:18px;color:var(--bad);font-size:13px;line-height:1.75}
 .side-panel .pitfalls li{margin-bottom:4px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .steps-dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
-.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-family:var(--mono);font-size:12px;cursor:pointer;transition:.15s}
-.dot:hover{border-color:var(--amber);color:#fff}
-.dot.done{border-color:rgba(52,211,153,.45);color:#a7f3d0}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--muted);font-family:var(--mono);font-size:12px;cursor:pointer;transition:.15s}
+.dot:hover{border-color:var(--amber);color:var(--amber)}
+.dot.done{border-color:rgba(31,157,85,.5);color:var(--ok)}
 .dot.cur{background:var(--amber);color:#251800;border-color:var(--amber);font-weight:800}
-.cloze-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;padding:11px 12px;border:1px solid #1c2d48;border-radius:11px;background:#0a1324;margin-bottom:9px}
-.cloze-row .ln{color:#4e6587;font-family:var(--mono);font-size:12px;text-align:right;grid-row:1}
-.cloze-code{font-family:var(--mono);font-size:14px;line-height:1.8;color:#cbd9ee;white-space:pre-wrap;overflow-wrap:anywhere;grid-column:2}
-.cloze-row.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.055)}
-.cloze-row.bad{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.06)}
+
+/* ---------- Cloze / blank ---------- */
+.cloze-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--code-bg);margin-bottom:9px}
+.cloze-row .ln{color:var(--dim);font-family:var(--mono);font-size:12px;text-align:right;grid-row:1}
+.cloze-code{font-family:var(--mono);font-size:14px;line-height:1.8;color:var(--code-line);white-space:pre-wrap;overflow-wrap:anywhere;grid-column:2}
+.cloze-row.ok{border-color:rgba(31,157,85,.45);background:var(--ok-soft)}
+.cloze-row.bad{border-color:rgba(217,54,62,.5);background:var(--bad-soft)}
 .cloze-feedback,.hintline{grid-column:2;font-size:12px}
 .cloze-feedback{min-height:0}
-.cloze-row.bad .cloze-feedback{color:#fca5a5}
-.cloze-row.ok .cloze-feedback{color:#86efac}
+.cloze-row.bad .cloze-feedback{color:var(--bad)}
+.cloze-row.ok .cloze-feedback{color:var(--ok)}
 .hintline{color:var(--dim)}
-.blank{font-family:var(--mono);font-size:14px;color:#fff7dd;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.45);border-radius:6px;padding:2px 7px;margin:0 3px;outline:none;min-width:60px;max-width:100%}
-.blank:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.14)}
-.blank.ok{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.09);color:#d1fae5}
-.blank.bad{border-color:rgba(248,113,113,.8);background:rgba(248,113,113,.1);color:#fee2e2}
+.blank{font-family:var(--mono);font-size:14px;color:var(--text);background:var(--warn-soft);border:1px solid rgba(183,121,31,.45);border-radius:6px;padding:2px 7px;margin:0 3px;outline:none;min-width:60px;max-width:100%}
+.blank:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,122,31,.14)}
+.blank.ok{border-color:rgba(31,157,85,.7);background:var(--ok-soft);color:var(--ok)}
+.blank.bad{border-color:rgba(217,54,62,.75);background:var(--bad-soft);color:var(--bad)}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .msg{padding:9px 12px;border-radius:10px;font-size:13.5px;margin:10px 0}
-.msg.ok{color:#bbf7d0;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35)}
-.msg.bad{color:#fecaca;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35)}
+.msg.ok{color:var(--ok);background:var(--ok-soft);border:1px solid rgba(31,157,85,.35)}
+.msg.bad{color:var(--bad);background:var(--bad-soft);border:1px solid rgba(217,54,62,.35)}
+
+/* ---------- Puzzle ---------- */
 .puzzle-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
 .picked-list,.pool{display:flex;flex-direction:column;gap:8px}
-.subhead{font-size:12px;color:var(--dim);letter-spacing:.6px;margin:2px 0 2px;font-weight:700}
-.picked-item{display:flex;gap:10px;align-items:flex-start;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.25);border-radius:10px;padding:9px 11px;font-family:var(--mono);font-size:13.5px;color:#d7f7ea}
-.picked-item .num{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.16);color:#a7f3d0;font-size:11px}
+.subhead{font-size:12px;color:var(--dim);letter-spacing:.6px;margin:2px 0;font-weight:700}
+.picked-item{display:flex;gap:10px;align-items:flex-start;background:var(--ok-soft);border:1px solid rgba(31,157,85,.3);border-radius:10px;padding:9px 11px;font-family:var(--mono);font-size:13.5px;color:var(--text)}
+.picked-item .num{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(31,157,85,.16);color:var(--ok);font-size:11px}
 .picked-item code{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}
-.puzzle-item{text-align:left;border:1px solid #263a5b;background:#0d192d;color:#d7e3f7;border-radius:10px;padding:10px 12px;cursor:pointer;font-family:var(--mono);font-size:13.5px;line-height:1.6;transition:.15s;white-space:pre-wrap;overflow-wrap:anywhere}
-.puzzle-item:hover{border-color:var(--amber);background:#14243e;transform:translateY(-1px)}
+.puzzle-item{text-align:left;border:1px solid var(--line2);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 12px;cursor:pointer;font-family:var(--mono);font-size:13.5px;line-height:1.6;transition:.15s;white-space:pre-wrap;overflow-wrap:anywhere}
+.puzzle-item:hover{border-color:var(--amber);background:var(--warn-soft);transform:translateY(-1px)}
 .puzzle-item code{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
-.empty{color:var(--dim);font-size:13px;border:1px dashed #2a3e5f;border-radius:10px;padding:14px;text-align:center}
+.empty{color:var(--dim);font-size:13px;border:1px dashed var(--line2);border-radius:10px;padding:14px;text-align:center}
+.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);background:var(--panel2);border-radius:5px;padding:1px 5px;color:var(--muted)}
+
+/* ---------- Video ---------- */
 .vplayer{width:100%;max-height:70vh;border-radius:12px;background:#000;border:1px solid var(--line);display:block}
 .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
 .video-card h3{margin:0 0 3px;font-size:17px}
 .video-card .vmeta{color:var(--muted);font-size:12.5px;margin-bottom:9px}
-.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:14px}
-.chapter-card{display:flex;align-items:stretch;gap:6px;background:#0c1729;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+.chapter-card{display:flex;align-items:stretch;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
 .chapter-card button{font-family:inherit;cursor:pointer;border:0;background:transparent;color:inherit;text-align:left}
 .chapter-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.chapter-main b{font-size:14px;color:#e8f0ff}
+.chapter-main b{font-size:14px;color:var(--text)}
 .chapter-main span{font-size:11.5px;color:var(--dim);font-family:var(--mono);line-height:1.5;overflow-wrap:anywhere}
 .chapter-main:hover b{color:var(--amber)}
-.chapter-var{flex:0 0 auto;align-self:center;font-size:11.5px;color:#fde68a;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:999px;padding:4px 9px}
-.chapter-var:hover{background:rgba(251,191,36,.18)}
+.chapter-var{flex:0 0 auto;align-self:center;font-size:11.5px;color:var(--warn);background:var(--warn-soft);border:1px solid rgba(183,121,31,.35);border-radius:999px;padding:4px 9px}
+.chapter-var:hover{background:rgba(183,121,31,.18)}
 .kp-video-card{cursor:pointer;transition:.15s ease}
-.kp-video-card:hover{border-color:#3d5b88}
-.kp-video-card.active{border-color:rgba(96,165,250,.7);background:rgba(96,165,250,.12);box-shadow:0 0 0 1px rgba(96,165,250,.25)}
-.kp-video-card.active b{color:#bfdbfe}
+.kp-video-card:hover{border-color:var(--primary)}
+.kp-video-card.active{border-color:var(--primary);background:rgba(59,91,219,.1);box-shadow:0 0 0 1px rgba(59,91,219,.3)}
+.kp-video-card.active b{color:var(--primary)}
 .kp-sec{flex-direction:row;align-items:baseline;gap:8px}
-.kp-sec b{font-family:var(--mono);color:#bfdbfe;font-size:12px;white-space:nowrap}
-.kp-sec span{font-family:inherit;font-size:12px;color:#cbd9ee}
-.cram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
-.cram-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
-.cram-card h3{margin:0 0 7px;font-size:17px}
-.cram-card .mn{font-family:var(--mono);font-size:12.5px;color:#fde68a;background:rgba(251,191,36,.08);border-radius:8px;padding:7px 9px;margin-bottom:9px;white-space:pre-wrap}
-.cram-card ul{margin:0;padding-left:18px;color:#cbd9ee;font-size:13px;line-height:1.8}
-.footer{margin-top:38px;color:var(--dim);font-size:12.5px;text-align:center}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#f8fafc;color:#0f172a;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:#0c1729;border-radius:5px;padding:1px 5px;color:#d7e3f7}
+.kp-sec b{font-family:var(--mono);color:var(--primary);font-size:12px;white-space:nowrap}
+.kp-sec span{font-family:inherit;font-size:12px;color:var(--muted)}
+
+/* ---------- Write / recall ---------- */
 .write-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 0 8px;font-size:13.5px;color:var(--muted)}
 .write-meta b{color:var(--amber)}
-.write-box{display:block;width:100%;background:#0a1324;border:1px solid #24405f;border-radius:11px;color:#e8f0ff;font-family:var(--mono);font-size:13.5px;line-height:1.75;padding:11px 13px;resize:vertical;outline:none;tab-size:2}
-.write-box:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.12)}
-.write-box::placeholder{color:#4e6587}
-.hint-box{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.25);border-radius:11px;padding:10px 13px;margin:0 0 11px;font-size:13.5px;color:#cfe0f7;line-height:1.75}
-.hint-box .hint-steps{margin:6px 0 0;padding-left:20px;color:#b9c9e0}
+.write-box{display:block;width:100%;background:var(--code-bg);border:1px solid var(--line2);border-radius:11px;color:var(--code-line);font-family:var(--mono);font-size:13.5px;line-height:1.75;padding:11px 13px;resize:vertical;outline:none;tab-size:2}
+.write-box:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,122,31,.12)}
+.write-box::placeholder{color:var(--dim)}
+.hint-box{background:rgba(59,91,219,.07);border:1px solid rgba(59,91,219,.25);border-radius:11px;padding:10px 13px;margin:0 0 11px;font-size:13.5px;color:var(--text);line-height:1.75}
+.hint-box .hint-steps{margin:6px 0 0;padding-left:20px;color:var(--muted)}
 .answer-box{margin-top:12px}
 .diff-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
-.diff-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.28);border-radius:9px;padding:7px 10px;font-family:var(--mono);font-size:12.5px;line-height:1.65}
-.diff-row .no{color:#fca5a5;text-align:right}
-.diff-you{color:#fecaca;white-space:pre-wrap;overflow-wrap:anywhere}
-.diff-you i{color:#94a3b8}
-.diff-exp{color:#bbf7d0;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
-.diff-exp code{font-family:inherit;background:rgba(52,211,153,.08);border-radius:5px;padding:1px 4px}
+.diff-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;background:var(--bad-soft);border:1px solid rgba(217,54,62,.28);border-radius:9px;padding:7px 10px;font-family:var(--mono);font-size:12.5px;line-height:1.65}
+.diff-row .no{color:var(--bad);text-align:right}
+.diff-you{color:var(--bad);white-space:pre-wrap;overflow-wrap:anywhere}
+.diff-you i{color:var(--dim)}
+.diff-exp{color:var(--ok);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.diff-exp code{font-family:inherit;background:var(--ok-soft);border-radius:5px;padding:1px 4px}
 .recall-list{display:flex;flex-direction:column;gap:12px}
-.recall-item{border:1px solid #1d304e;border-radius:12px;padding:11px 12px;background:#0b1528}
-.recall-item.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.04)}
-.recall-item.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.04)}
+.recall-item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--code-bg)}
+.recall-item.ok{border-color:rgba(31,157,85,.4);background:var(--ok-soft)}
+.recall-item.bad{border-color:rgba(217,54,62,.45);background:var(--bad-soft)}
 .recall-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-.recall-head .rn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--amber);font-family:var(--mono);font-size:11.5px;flex:0 0 22px}
+.recall-head .rn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(224,122,31,.14);color:var(--amber);font-family:var(--mono);font-size:11.5px;flex:0 0 22px}
 .recall-head b{font-size:14.5px}
 .recall-head .mini{margin-left:auto}
-.recall-item .note{margin:0 0 8px;color:#b9c9e0;font-size:13px;line-height:1.7}
+.recall-item .note{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.7}
 .recall-item .write-box{font-size:13px}
 .recall-feedback{font-size:12.5px;margin-top:7px}
-.recall-feedback.ok{color:#86efac}
-.recall-feedback.bad{color:#fca5a5}
-.kp-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(96,165,250,.13),rgba(167,139,250,.09));border:1px solid rgba(96,165,250,.36);border-radius:18px;padding:18px 20px;margin:18px 0 6px}
-.kp-banner .eyebrow{margin-bottom:8px;color:#bfdbfe;border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.1)}
-.kp-banner h2{margin:0 0 6px;font-size:21px;line-height:1.4}
+.recall-feedback.ok{color:var(--ok)}
+.recall-feedback.bad{color:var(--bad)}
+
+/* ---------- Cram ---------- */
+.cram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.cram-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}
+.cram-card h3{margin:0 0 7px;font-size:17px}
+.cram-card .mn{font-family:var(--mono);font-size:12.5px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:7px 9px;margin-bottom:9px;white-space:pre-wrap}
+.cram-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.8}
+.pitfalls{margin:8px 0 14px;padding-left:18px;color:var(--bad);font-size:13.5px;line-height:1.8}
+
+/* ---------- KP modules ---------- */
+.kp-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(59,91,219,.1),rgba(122,79,214,.08));border:1px solid rgba(59,91,219,.28);border-radius:16px;padding:18px 20px;margin:18px 0 6px}
+.kp-banner .eyebrow{margin-bottom:8px;color:var(--primary);border-color:rgba(59,91,219,.35);background:rgba(59,91,219,.1)}
+.kp-banner h2{margin:0 0 6px;font-size:20px;line-height:1.4}
 .kp-banner p{margin:0;color:var(--muted);font-size:13.5px;max-width:760px;line-height:1.72}
 .kp-banner-actions{display:flex;gap:9px;flex-wrap:wrap}
+.hero .kp-banner{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.hero .kp-banner h2{color:#fff}
+.hero .kp-banner p{color:rgba(255,255,255,.82)}
+.hero .kp-banner .eyebrow{color:#fde68a;border-color:rgba(253,230,138,.45);background:rgba(253,230,138,.12)}
+.hero .kp-banner .btn:not(.primary){background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
 .kp-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.kp-method-item{background:rgba(16,27,48,.78);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
-.kp-method-item b{display:block;font-size:14px;color:#e8f0ff;margin-bottom:4px}
+.kp-method-item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:var(--shadow)}
+.kp-method-item b{display:block;font-size:14px;color:var(--primary);margin-bottom:4px}
 .kp-method-item span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
 .kp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.kp-card{position:relative;background:linear-gradient(180deg,rgba(19,32,57,.95),rgba(11,21,39,.97));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;overflow:hidden}
+.kp-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;overflow:hidden;box-shadow:var(--shadow)}
 .kp-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--violet));opacity:.9}
-.kp-card:hover{transform:translateY(-2px);border-color:#38527a;box-shadow:0 18px 42px rgba(0,0,0,.28)}
-.kp-card.mastered{border-color:rgba(52,211,153,.42)}
+.kp-card:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:var(--shadow-lg)}
+.kp-card.mastered{border-color:rgba(31,157,85,.45)}
 .kp-card.mastered::before{background:var(--green)}
 .kp-mini{display:flex;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:2px}
-.kp-mini span{background:#0c1729;border:1px solid var(--line);border-radius:8px;padding:3px 8px;white-space:nowrap}
-.kp-mini b{color:#e8f0ff;font-family:var(--mono)}
-.kp-summary{margin:10px 0 0;color:#cbd9ee;font-size:14px;line-height:1.75;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.kp-mini span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.kp-mini b{color:var(--primary);font-family:var(--mono)}
+.kp-summary{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.75;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
 .kp-mtabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 2px}
-.kp-mtab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:12.5px;transition:.15s;display:inline-flex;align-items:center;gap:5px}
-.kp-mtab:hover{color:#fff;border-color:#3d5b88}
-.kp-mtab.active{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.58);color:#dbeafe;font-weight:700}
+.kp-mtab{border:1px solid var(--line2);background:var(--panel);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:12.5px;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.kp-mtab:hover{color:var(--primary);border-color:var(--primary)}
+.kp-mtab.active{background:rgba(59,91,219,.12);border-color:var(--primary);color:var(--primary);font-weight:700}
 .kp-mtab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green)}
 .kp-progress-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 14px;font-size:13px;color:var(--muted)}
-.kp-progress-row b{color:#fff}
+.kp-progress-row b{color:var(--primary)}
 .kp-progress-row .progress-line{margin:0;flex:1 1 200px;max-width:none}
-.flash{position:relative;min-height:292px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:linear-gradient(150deg,#122442,#0a1324 72%);border:1px solid #2e4a73;border-radius:18px;padding:24px 26px;cursor:pointer;outline:none;transition:.18s ease;box-shadow:0 18px 40px rgba(0,0,0,.24)}
-.flash:hover,.flash:focus{border-color:rgba(251,191,36,.62);box-shadow:0 18px 44px rgba(0,0,0,.32)}
-.flash.flipped{background:linear-gradient(150deg,rgba(52,211,153,.12),rgba(10,19,36,.97) 72%);border-color:rgba(52,211,153,.48)}
+.flash{position:relative;min-height:292px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:linear-gradient(150deg,#1a2560,#3b2a7a 72%);border:1px solid #3b4a8a;border-radius:18px;padding:24px 26px;cursor:pointer;outline:none;transition:.18s ease;box-shadow:var(--shadow-lg)}
+.flash:hover,.flash:focus{border-color:var(--amber)}
+.flash.flipped{background:linear-gradient(150deg,#12503a,#0e3a2c 72%);border-color:rgba(79,209,139,.6)}
 .flash-top{position:absolute;left:24px;right:24px;top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .flash-tag{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#231600;background:linear-gradient(135deg,#fbbf24,#fb923c);padding:2px 9px;border-radius:999px}
 .flash.flipped .flash-tag{background:linear-gradient(135deg,#34d399,#22c55e);color:#052e1e}
+.flash-top .mini{color:#cbd5f5}
 .flash-front{font-size:clamp(20px,2.2vw,27px);font-weight:800;line-height:1.55;color:#fff;text-align:center;padding:22px 4px 4px;white-space:pre-wrap}
 .flash-back{font-size:clamp(15.5px,1.55vw,18.5px);line-height:1.82;color:#dff7ec;padding:24px 2px 2px;white-space:pre-wrap}
 .kp-card-tip{margin:12px 0 0;color:var(--dim);font-size:12.5px}
 .kp-done{text-align:center;padding:26px 16px 20px}
-.kp-done .big{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
-.kp-done .big span{color:var(--green)}
+.kp-done .big{font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px}
+.kp-done .big span{color:var(--ok)}
 .kp-done p{color:var(--muted);margin:0 0 16px;font-size:14px}
 .kp-done .actions{justify-content:center}
-.kp-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1px solid #263b5d;background:#0b1629;color:#dbe6f7;border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.6;cursor:pointer;transition:.15s;margin-top:8px}
-.kp-opt:hover{border-color:var(--blue);background:#12203a}
-.kp-opt .opt-key{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(96,165,250,.14);color:#bfdbfe;font-family:var(--mono);font-size:12px;font-weight:700;margin-top:1px}
+.kp-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1px solid var(--line2);background:var(--panel);color:var(--text);border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.6;cursor:pointer;transition:.15s;margin-top:8px}
+.kp-opt:hover{border-color:var(--primary);background:var(--panel2)}
+.kp-opt .opt-key{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(59,91,219,.12);color:var(--primary);font-family:var(--mono);font-size:12px;font-weight:700;margin-top:1px}
 .kp-opt .opt-text{flex:1;min-width:0}
 .kp-opt .opt-mark{flex:0 0 auto;font-size:12px;font-weight:700;margin-top:3px;white-space:nowrap}
-.kp-opt.sel{border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.1);color:#fff8de}
+.kp-opt.sel{border-color:var(--amber);background:var(--warn-soft);color:var(--text)}
 .kp-opt.sel .opt-key{background:var(--amber);color:#231600}
-.kp-opt.ok{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.1);color:#d1fae5}
-.kp-opt.ok .opt-key{background:var(--green);color:#052e1e}
-.kp-opt.bad{border-color:rgba(248,113,113,.7);background:rgba(248,113,113,.1);color:#fee2e2}
-.kp-opt.bad .opt-key{background:var(--red);color:#450a0a}
+.kp-opt.ok{border-color:rgba(31,157,85,.65);background:var(--ok-soft);color:var(--ok)}
+.kp-opt.ok .opt-key{background:var(--ok);color:#fff}
+.kp-opt.bad{border-color:rgba(217,54,62,.7);background:var(--bad-soft);color:var(--bad)}
+.kp-opt.bad .opt-key{background:var(--bad);color:#fff}
 .kp-quiz-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
 .kp-qtype{font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:700}
-.kp-qtype.single{color:#bfdbfe;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.35)}
-.kp-qtype.multi{color:#fde68a;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35)}
+.kp-qtype.single{color:var(--primary);background:rgba(59,91,219,.12);border:1px solid rgba(59,91,219,.35)}
+.kp-qtype.multi{color:var(--warn);background:var(--warn-soft);border:1px solid rgba(183,121,31,.35)}
 .kp-quiz-dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.kp-qdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#0c1729;color:var(--dim);font-family:var(--mono);font-size:11px}
-.kp-qdot.cur{border-color:var(--amber);color:#fde68a;background:rgba(251,191,36,.12)}
-.kp-qdot.ok{border-color:rgba(52,211,153,.5);color:#86efac;background:rgba(52,211,153,.08)}
-.kp-qdot.partial{border-color:rgba(251,191,36,.55);color:#fde68a;background:rgba(251,191,36,.08)}
-.kp-qdot.bad{border-color:rgba(248,113,113,.55);color:#fca5a5;background:rgba(248,113,113,.08)}
-.kp-quiz-q{font-size:19px;font-weight:800;line-height:1.58;color:#fff;margin:0 0 6px}
+.kp-qdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font-family:var(--mono);font-size:11px}
+.kp-qdot.cur{border-color:var(--amber);color:var(--amber);background:var(--warn-soft)}
+.kp-qdot.ok{border-color:rgba(31,157,85,.5);color:var(--ok);background:var(--ok-soft)}
+.kp-qdot.partial{border-color:var(--amber);color:var(--amber);background:var(--warn-soft)}
+.kp-qdot.bad{border-color:rgba(217,54,62,.55);color:var(--bad);background:var(--bad-soft)}
+.kp-quiz-q{font-size:19px;font-weight:800;line-height:1.58;color:var(--text);margin:0 0 6px}
 .kp-quiz-hint{font-size:12.5px;color:var(--dim);margin:4px 0 2px}
 .kp-explain{margin-top:12px;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.75}
-.kp-explain.ok{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);color:#d1fae5}
-.kp-explain.partial{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.38);color:#fef3c7}
-.kp-explain.bad{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.38);color:#fee2e2}
-.kp-explain b{color:#fff}
+.kp-explain.ok{background:var(--ok-soft);border:1px solid rgba(31,157,85,.35);color:var(--ok)}
+.kp-explain.partial{background:var(--warn-soft);border:1px solid rgba(183,121,31,.38);color:var(--warn)}
+.kp-explain.bad{background:var(--bad-soft);border:1px solid rgba(217,54,62,.38);color:var(--bad)}
+.kp-explain b{color:var(--text)}
 .kp-result-hero{text-align:center;padding:8px 10px 14px}
 .kp-result-hero .score{font-family:var(--mono);font-size:44px;font-weight:900;line-height:1.1;color:var(--amber)}
 .kp-result-hero .score small{font-size:18px;color:var(--muted);font-weight:600}
-.kp-result-hero .grade{font-size:18px;font-weight:800;color:#fff;margin:6px 0 4px}
+.kp-result-hero .grade{font-size:18px;font-weight:800;color:var(--text);margin:6px 0 4px}
 .kp-result-hero p{color:var(--muted);font-size:13.5px;margin:0}
 .kp-review{margin-top:8px;display:flex;flex-direction:column;gap:10px}
-.kp-review-item{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#0b1629;font-size:13.5px;line-height:1.72}
-.kp-review-item .rq{font-weight:700;color:#e8f0ff;margin-bottom:4px}
-.kp-review-item .ry{color:#fca5a5}
-.kp-review-item .rc{color:#86efac}
-.kp-review-item .re{color:#cbd9ee;margin-top:3px}
+.kp-review-item{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--panel2);font-size:13.5px;line-height:1.72}
+.kp-review-item .rq{font-weight:700;color:var(--text);margin-bottom:4px}
+.kp-review-item .ry{color:var(--bad)}
+.kp-review-item .rc{color:var(--ok)}
+.kp-review-item .re{color:var(--muted);margin-top:3px}
+
+/* ---------- Footer / toast ---------- */
+.footer{margin-top:38px;color:var(--dim);font-size:12.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#101830;color:#fff;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
 @media(max-width:860px){
+  .sidebar{position:fixed;z-index:40;transform:translateX(-100%);transition:transform .22s ease}
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:block;position:fixed;z-index:50;left:14px;top:14px;background:var(--primary);color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer;box-shadow:var(--shadow-lg)}
+  .main{padding:70px 16px 50px}
   .learn-grid,.puzzle-wrap{grid-template-columns:1fr}
-  .write-box{font-size:12.5px}
   .code-shell{max-height:420px}
-  .wrap{padding:18px 14px 50px}
-  .topbar-in{padding:9px 14px}
   .code-line{font-size:12.5px;padding:3px 10px;gap:8px}
   .cloze-code{font-size:12.5px}
   .blank{font-size:12.5px}
@@ -292,21 +367,41 @@ nav a:hover,nav a.active{color:#fff;background:var(--panel2)}
   .kp-opt{font-size:13.5px;padding:10px 11px}
   .kp-card{padding:15px}
 }
+
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <div class="brand" onclick="go('#/')"><span class="logo">大</span><span>大数据平台技术 · 期末速记</span></div>
-    <nav>
-      <a href="#/" id="nav-home">首页</a>
-      <a href="#/kp" id="nav-kp">知识点速记</a>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" onclick="go('#/')" style="cursor:pointer">
+      <div class="logo">大</div>
+      <div><div class="brand-title">大数据平台技术</div><div class="brand-sub">期末速记 · 六大综合题 + 七大模块</div></div>
+    </div>
+    <nav class="nav" id="sideNav">
+      <div class="group">开始</div>
+      <a href="#/" id="nav-home">首页 · 复习指南</a>
+      <div class="group">专项入口</div>
+      <a href="#/videos" id="nav-kpvideo">各章知识点视频</a>
+      <a href="#/kp/0/cloze" id="nav-clozeentry">挖空速记</a>
+      <a href="#/kp/0/quiz" id="nav-quizentry">章节小测</a>
+      <div class="group">七大模块 · 选择题 50 分</div>
+      <a href="#/kp" id="nav-kp">知识点速记总览</a>
+      <a href="#/kp/0/cards" class="sub">01 Hadoop 生态</a>
+      <a href="#/kp/1/cards" class="sub">02 HDFS</a>
+      <a href="#/kp/2/cards" class="sub">03 MapReduce</a>
+      <a href="#/kp/3/cards" class="sub">04 HBase</a>
+      <a href="#/kp/4/cards" class="sub">05 Hive</a>
+      <a href="#/kp/5/cards" class="sub">06 Spark RDD</a>
+      <a href="#/kp/6/cards" class="sub">07 Flink</a>
+      <div class="group">巩固与视频</div>
       <a href="#/cram" id="nav-cram">考前速记</a>
-      <a href="#/videos" id="nav-videos">讲解视频</a>
+      <a href="#/videos" id="nav-videos">讲解视频（综合 + 知识点）</a>
     </nav>
-  </div>
-</header>
-<main id="app" class="wrap"></main>
+    <div class="sidebar-foot"><button class="theme-btn" id="themeBtn">切换深色模式</button></div>
+  </aside>
+  <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
+  <main id="app" class="main"></main>
+</div>
 <div id="toast" class="toast"></div>
 <script>
 const QUESTIONS = [
@@ -1078,6 +1173,30 @@ const KP_MODULES = [
         "answer": "MapReduce",
         "after": "之上，提供类 SQL 的数据仓库能力。",
         "hint": "Hadoop 的批处理引擎"
+      },
+      {
+        "before": "Hive 本身不存储数据，表结构、字段类型等元数据放在",
+        "answer": "Metastore",
+        "after": "中。",
+        "hint": "元数据仓库"
+      },
+      {
+        "before": "Hadoop 三种安装模式中最基础、无需启动守护进程的是",
+        "answer": "单机",
+        "after": "模式。",
+        "hint": "单机 → 伪分布式 → 完全分布式"
+      },
+      {
+        "before": "YARN 中负责管理单个节点资源与容器的是",
+        "answer": "NodeManager",
+        "after": "，由 ResourceManager 统一管理集群资源。",
+        "hint": "ResourceManager 管集群，NodeManager 管单节点"
+      },
+      {
+        "before": "Hadoop 具有高可靠性、高扩展性和低",
+        "answer": "成本",
+        "after": "，适合大规模批处理。",
+        "hint": "三大优势：可靠、扩展、成本"
       }
     ],
     "quiz": [
@@ -1168,6 +1287,50 @@ const KP_MODULES = [
           2
         ],
         "explain": "YARN 把资源管理和计算框架解耦，一套集群可以运行 MapReduce、Spark、Flink 等多种计算引擎，D 错。"
+      },
+      {
+        "type": "single",
+        "q": "Hive 的表结构、字段类型、分区信息等元数据存放在哪里？",
+        "options": [
+          "Metastore",
+          "HDFS 数据块",
+          "NameNode",
+          "YARN"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "Hive 的元数据存放在 Metastore；Hive 本身不存储数据，数据实际存放在 HDFS 上。"
+      },
+      {
+        "type": "single",
+        "q": "Hadoop 三种安装模式按从简单到完整的演进顺序是？",
+        "options": [
+          "单机 → 伪分布式 → 完全分布式",
+          "伪分布式 → 单机 → 完全分布式",
+          "完全分布式 → 伪分布式 → 单机",
+          "单机 → 完全分布式 → 伪分布式"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "先单机模式体验，再伪分布式（一台机器模拟多节点），最后完全分布式（多台机器集群）。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 YARN 与 Hadoop 生态，说法正确的有？",
+        "options": [
+          "ResourceManager 统一管理集群资源",
+          "NodeManager 管理单节点资源",
+          "YARN 把资源管理与计算框架解耦",
+          "Spark 是 Hadoop 原生四大核心组件之一"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Spark 是独立的内存计算引擎，可运行在 YARN 上，但不属于 Hadoop 原生四大核心组件，D 错。"
       }
     ]
   },
@@ -1252,6 +1415,30 @@ const KP_MODULES = [
         "answer": "机架",
         "after": "放置，提高可靠性。",
         "hint": "不是放在同一台机器上"
+      },
+      {
+        "before": "NameNode 元数据持久化依赖 fsimage 与 edits，其中某一时刻的完整文件系统镜像是",
+        "answer": "fsimage",
+        "after": "。",
+        "hint": "fsimage 镜像 + edits 编辑日志"
+      },
+      {
+        "before": "HDFS 写入流水线中，由",
+        "answer": "DataNode",
+        "after": "逐节点复制数据块，最后返回确认。",
+        "hint": "存储实际数据块的从节点"
+      },
+      {
+        "before": "HDFS 写文件流程：NameNode 分配块 → 客户端建立流水线 → DataNode 逐节点复制 → 返回",
+        "answer": "确认",
+        "after": "。",
+        "hint": "写流程最后一步"
+      },
+      {
+        "before": "DataNode 执行数据块的创建、复制与",
+        "answer": "删除",
+        "after": "，并定期向 NameNode 发送心跳。",
+        "hint": "数据块的三种操作"
       }
     ],
     "quiz": [
@@ -1342,6 +1529,50 @@ const KP_MODULES = [
           2
         ],
         "explain": "NameNode 管元数据，不保存数据块的实际内容；数据块由 DataNode 存储和维护，D 错。"
+      },
+      {
+        "type": "single",
+        "q": "NameNode 的元数据持久化依赖哪两个文件？",
+        "options": [
+          "fsimage 与 edits",
+          "Block 与 DataNode",
+          "fsimage 与 DataNode",
+          "Namespace 与 Block"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "fsimage 是文件系统镜像，edits 是编辑日志，二者配合持久化 NameNode 元数据。"
+      },
+      {
+        "type": "single",
+        "q": "HDFS 写文件的正确流程是？",
+        "options": [
+          "NameNode 分配块 → 建立流水线 → DataNode 逐节点复制 → 返回确认",
+          "客户端直接写所有 DataNode → NameNode 记录",
+          "DataNode 分配块 → NameNode 复制 → 返回确认",
+          "先写 edits → 再写 fsimage → 最后写 Block"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "先由 NameNode 分配块，客户端建立流水线，DataNode 逐节点复制，最后返回确认。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 HDFS 的 Block、副本与机架感知，说法正确的有？",
+        "options": [
+          "Hadoop 2.x/3.x 默认 Block 为 128 MB",
+          "默认保存 3 个副本",
+          "机架感知把副本跨机架放置以提高可靠性",
+          "第一副本总是放在离客户端最远的节点"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "第一副本通常放在上传文件所在节点，而非最远节点，D 错。"
       }
     ]
   },
@@ -1436,6 +1667,30 @@ const KP_MODULES = [
         "answer": "Reduce",
         "after": "任务。",
         "hint": "分区决定去哪个 Reduce"
+      },
+      {
+        "before": "Shuffle 中按 key 把中间结果分发到对应 Reduce 任务的环节叫",
+        "answer": "分区",
+        "after": "（Partition）。",
+        "hint": "Shuffle 三环节：分区、排序、分组"
+      },
+      {
+        "before": "Shuffle 的排序环节保证相同 key 的 value",
+        "answer": "相邻",
+        "after": "，便于后续分组。",
+        "hint": "按 key 排序的结果"
+      },
+      {
+        "before": "并非每个 MapReduce 作业都必须有 Reduce 阶段，可以只有",
+        "answer": "Map",
+        "after": "阶段。",
+        "hint": "Reduce 任务数可由参数指定或默认"
+      },
+      {
+        "before": "MapReduce 适合大规模日志批处理统计等",
+        "answer": "离线",
+        "after": "批量计算，不适合毫秒级在线查询。",
+        "hint": "离线批处理"
       }
     ],
     "quiz": [
@@ -1526,6 +1781,50 @@ const KP_MODULES = [
           3
         ],
         "explain": "MapReduce 适合大规模批处理与离线统计；不适合毫秒级在线查询和实时推送，B、C 错。"
+      },
+      {
+        "type": "single",
+        "q": "每个 MapReduce 作业都必须包含 Reduce 阶段吗？",
+        "options": [
+          "必须，且只能有一个 Reduce",
+          "不一定，可以只有 Map 阶段",
+          "必须有两个 Reduce",
+          "Reduce 阶段可以脱离 Map 单独执行"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Reduce 任务数可由用户参数指定或采用系统默认，并非每个作业都必须有 Reduce 阶段，可以只有 Map。"
+      },
+      {
+        "type": "single",
+        "q": "Shuffle 中按 key 把中间结果分发到对应 Reduce 任务的环节是？",
+        "options": [
+          "分区 Partition",
+          "排序 Sort",
+          "分组 Group",
+          "切片 InputSplit"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "分区按 key 分发到对应 Reduce；排序保证相同 key 相邻；分组把相同 key 的 value 汇成集合。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 MapReduce 适用场景与 Combiner，说法正确的有？",
+        "options": [
+          "适合大规模日志批处理统计",
+          "不适合毫秒级在线查询",
+          "Combiner 在 Map 端做局部聚合以减少网络传输",
+          "Combiner 会显著增加网络传输量"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Combiner 相当于 Map 端的“迷你 Reduce”，做局部聚合、减少网络传输，D 错。"
       }
     ]
   },
@@ -1635,6 +1934,30 @@ const KP_MODULES = [
         ],
         "after": "范围切分为多个 Region。",
         "hint": "切分依据"
+      },
+      {
+        "before": "HBase 单元格的值以",
+        "answer": "字节数组",
+        "after": "形式存储，没有数据类型。",
+        "hint": "Cell 值的存储形式"
+      },
+      {
+        "before": "HBase 时间戳用于区分多版本数据，读取时默认取",
+        "answer": "最新",
+        "after": "版本。",
+        "hint": "多版本默认行为"
+      },
+      {
+        "before": "HBase 概念视图稀疏、多维，空的列",
+        "answer": "不占用",
+        "after": "存储空间。",
+        "hint": "稀疏表的特点"
+      },
+      {
+        "before": "HBase 面向列、支持多版本，适合",
+        "answer": "实时",
+        "after": "随机读写。",
+        "hint": "与 Hive 离线分析的区别"
       }
     ],
     "quiz": [
@@ -1725,6 +2048,50 @@ const KP_MODULES = [
           2
         ],
         "explain": "HBase 构建在 HDFS 上，面向列、支持多版本，适合实时随机读写，D 错。"
+      },
+      {
+        "type": "single",
+        "q": "HBase 中区分同一单元格多个版本、默认读取最新版本的是？",
+        "options": [
+          "时间戳 Timestamp",
+          "行键 RowKey",
+          "列簇 Column Family",
+          "Region"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "四元组中的时间戳用于区分多版本，默认返回最新版本；行键按字典序标识行。"
+      },
+      {
+        "type": "single",
+        "q": "关于 HBase 的概念视图与物理视图，说法正确的是？",
+        "options": [
+          "概念视图稀疏、空列不占空间；物理视图按列簇分别存储",
+          "概念视图稠密，必须填满所有列",
+          "物理视图按行键分别存储为不同 StoreFile",
+          "概念视图与物理视图完全相同"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "概念视图稀疏、多维、面向列，空列不占空间；物理视图按列簇分别存为不同 StoreFile。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 HBase 行键与 Region，说法正确的有？",
+        "options": [
+          "行键按字典序排列",
+          "表按行键范围切分为多个 Region",
+          "Region 由 RegionServer 维护",
+          "Region 由 HMaster 直接响应读写"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "HMaster 负责表结构与 Region 分配，不直接响应读写；维护 Region 并响应读写的是 RegionServer，D 错。"
       }
     ]
   },
@@ -1823,6 +2190,30 @@ const KP_MODULES = [
         "answer": "Spark",
         "after": "。",
         "hint": "内存计算引擎"
+      },
+      {
+        "before": "Hive 的用户接口包括 CLI、JDBC、ODBC 与",
+        "answer": "HWI",
+        "after": "。",
+        "hint": "四种用户接口"
+      },
+      {
+        "before": "向 Hive 分区表加载数据时必须指定",
+        "answer": "分区值",
+        "after": "，例如 class='1班'。",
+        "hint": "LOAD 必带 LOCAL + PARTITION"
+      },
+      {
+        "before": "Hive 面向 OLAP 批处理分析，传统关系数据库主要面向",
+        "answer": "OLTP",
+        "after": "事务处理。",
+        "hint": "分析型 vs 事务型"
+      },
+      {
+        "before": "Hive 不支持完整行级事务更新，传统数据库支持完整",
+        "answer": "ACID",
+        "after": "事务。",
+        "hint": "事务能力对比"
       }
     ],
     "quiz": [
@@ -1913,6 +2304,50 @@ const KP_MODULES = [
           2
         ],
         "explain": "分区字段在建表时就用 PARTITIONED BY 声明，不是加载数据时才声明，D 错；加载时必须指定分区值。"
+      },
+      {
+        "type": "single",
+        "q": "向 Hive 分区表加载数据时，正确的做法是？",
+        "options": [
+          "必须指定分区值，如 class='1班'",
+          "无需指定分区，直接 LOAD 即可",
+          "只能逐行 INSERT",
+          "必须先删除分区再加载"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "分区字段在建表时用 PARTITIONED BY 声明，加载数据时必须指定分区值。"
+      },
+      {
+        "type": "single",
+        "q": "关于 Hive 查询延迟与应用场景，说法正确的是？",
+        "options": [
+          "延迟低，适合 OLTP 事务处理",
+          "延迟较高，面向 OLAP 批处理分析",
+          "延迟与关系数据库完全相同",
+          "支持完整行级事务更新"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Hive 查询延迟较高、面向 OLAP 批处理分析，不支持完整行级事务更新，与传统库 OLTP 不同。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Hive 的用户接口与执行引擎，说法正确的有？",
+        "options": [
+          "用户接口包括 CLI、JDBC、ODBC、HWI",
+          "执行引擎可以是 MapReduce、Tez 或 Spark",
+          "Compiler 负责语法分析并生成执行计划",
+          "Hive 自带分布式存储引擎存储数据"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Hive 本身不存储数据，数据存放在 HDFS 上，D 错。"
       }
     ]
   },
@@ -2009,6 +2444,30 @@ const KP_MODULES = [
         ],
         "after": "。",
         "hint": "任务调度器"
+      },
+      {
+        "before": "RDD 可缓存到内存或磁盘，避免重复计算，加速",
+        "answer": "迭代",
+        "after": "计算。",
+        "hint": "RDD 四大特性之一：可缓存"
+      },
+      {
+        "before": "Spark SQL 处理结构化数据，Spark Streaming 做",
+        "answer": "流计算",
+        "after": "。",
+        "hint": "四大生态组件分工"
+      },
+      {
+        "before": "RDD 的数据被划分为多个",
+        "answer": "Partition",
+        "after": "分布在集群中并行计算。",
+        "hint": "可分区特性"
+      },
+      {
+        "before": "Spark 四级调度单位：Application → Job → Stage →",
+        "answer": "Task",
+        "after": "。",
+        "hint": "从大到小四级"
       }
     ],
     "quiz": [
@@ -2098,6 +2557,50 @@ const KP_MODULES = [
           2
         ],
         "explain": "遇到宽依赖才划分新 Stage，不是窄依赖，D 错；Stage 内可流水线执行，Stage 间靠 Shuffle 传数据。"
+      },
+      {
+        "type": "single",
+        "q": "Spark 生态中负责图计算的组件是？",
+        "options": [
+          "Spark SQL",
+          "Spark Streaming",
+          "MLlib",
+          "GraphX"
+        ],
+        "answer": [
+          3
+        ],
+        "explain": "Spark SQL 处理结构化数据，Spark Streaming 做流计算，MLlib 做机器学习，GraphX 做图计算。"
+      },
+      {
+        "type": "single",
+        "q": "关于 RDD 的可缓存特性，说法正确的是？",
+        "options": [
+          "缓存到内存或磁盘，避免重复计算、加速迭代",
+          "只能缓存到磁盘，不能缓存到内存",
+          "缓存会破坏 RDD 的不可变性",
+          "缓存后无法进行容错恢复"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "RDD 可缓存到内存或磁盘，避免重复计算、加速迭代；缓存不改变不可变性，容错仍依赖 Lineage。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Spark 四级调度与 Stage 间数据传递，说法正确的有？",
+        "options": [
+          "四级单位为 Application → Job → Stage → Task",
+          "Stage 内任务可流水线执行",
+          "Stage 之间必须通过 Shuffle 传递数据",
+          "所有 Stage 之间都无需 Shuffle"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "按宽依赖切分 Stage，Stage 内可流水线执行，Stage 之间必须通过 Shuffle 传递数据，D 错。"
       }
     ]
   },
@@ -2195,6 +2698,30 @@ const KP_MODULES = [
         "answer": "提交",
         "after": "作业，不参与运行时调度。",
         "hint": "提交完就退出"
+      },
+      {
+        "before": "Flink 支持事件时间语义，具备低延迟与高",
+        "answer": "吞吐",
+        "after": "的特点。",
+        "hint": "流处理性能特点"
+      },
+      {
+        "before": "Flink 技术栈部署层支持 Standalone、YARN 与",
+        "answer": "Kubernetes",
+        "after": "。",
+        "hint": "三种部署方式"
+      },
+      {
+        "before": "Flink 的 API 层提供 DataStream 与",
+        "answer": "DataSet",
+        "after": " API。",
+        "hint": "两套 API"
+      },
+      {
+        "before": "Watermark 不用于解决数据倾斜或",
+        "answer": "内存溢出",
+        "after": "问题。",
+        "hint": "Watermark 只处理事件时间与乱序"
       }
     ],
     "quiz": [
@@ -2285,6 +2812,50 @@ const KP_MODULES = [
           2
         ],
         "explain": "Client 只提交作业，不参与运行时调度，也不执行算子和管理 Checkpoint，D 错；JobManager 和 TaskManager 可以是多实例以支持高可用。"
+      },
+      {
+        "type": "single",
+        "q": "Flink 中 Watermark 不用于解决下列哪个问题？",
+        "options": [
+          "乱序事件",
+          "迟到数据",
+          "数据倾斜与内存溢出",
+          "衡量事件时间进展"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "Watermark 衡量事件时间进展、处理乱序事件与迟到数据，不解决数据倾斜或内存溢出。"
+      },
+      {
+        "type": "single",
+        "q": "Flink 技术栈自下而上中，位于核心层之上、库/应用层之下的是？",
+        "options": [
+          "部署层",
+          "API 层（DataStream/DataSet）",
+          "存储层",
+          "调度层"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "自下而上：部署层 → 核心层（流式数据流引擎）→ API 层 → 库/应用层（SQL/CEP/ML/Gelly）。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Flink 的主要特性，说法正确的有？",
+        "options": [
+          "真正的流处理，支持事件时间语义",
+          "低延迟高吞吐",
+          "支持有状态计算与 Exactly-Once 一致性",
+          "故障时需要人工手动恢复"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Flink 支持故障自动恢复，不需要人工手动恢复，D 错。"
       }
     ]
   }
@@ -2777,6 +3348,8 @@ function updateNav(){
   const h = location.hash || '#/';
   const map = {'nav-home': h === '#/', 'nav-kp': h === '#/kp' || h.startsWith('#/kp/'), 'nav-cram': h.startsWith('#/cram'), 'nav-videos': h.startsWith('#/videos')};
   Object.keys(map).forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle('active', map[id]); });
+  const kv = document.getElementById('nav-kpvideo'); if(kv) kv.classList.toggle('active', h.startsWith('#/videos'));
+  const sb = document.getElementById('sidebar'); if(sb) sb.classList.remove('open');
 }
 function toast(msg){
   const el = document.getElementById('toast');
@@ -2831,6 +3404,15 @@ function selectKpVideo(mi, t, play){
   v.scrollIntoView({behavior:'smooth', block:'center'});
 }
 window.selectKpVideo = selectKpVideo;
+function openKpVideo(mi){
+  go('#/videos');
+  setTimeout(() => {
+    selectKpVideo(mi, 0, true);
+    const el = document.getElementById('kpPlayer');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 80);
+}
+window.openKpVideo = openKpVideo;
 
 function stopSpeech(){
   speechToken++;
@@ -2880,6 +3462,7 @@ function renderHome(){
       <p class="qtask">${esc(m.summary)}</p>
       <div class="kp-mini"><span>抽认卡 <b>${s.cardDone}/${s.cardTotal}</b></span><span>挖空 <b>${s.clozeDone}/${s.clozeTotal}</b></span><span>小测 <b>${esc(bestTxt)}</b></span></div>
       <div class="qcard-actions">
+        <button class="btn sm" onclick="openKpVideo(${i})">知识点视频</button>
         <button class="btn primary sm" onclick="openKp(${i},'cards')">抽认卡</button>
         <button class="btn sm" onclick="openKp(${i},'cloze')">挖空速记</button>
         <button class="btn sm" onclick="openKp(${i},'quiz')">章节小测</button>
@@ -2938,11 +3521,31 @@ function renderHome(){
         </div>
       </div>
     </section>
-    <div class="section-title"><h2>选择题知识点 · 七大模块</h2><span class="mini">建议每天 2 章：抽认卡 → 挖空 → 小测 → 错题回看</span></div>
+    <div class="feature-grid">
+      <div class="feature-card" style="--fc:var(--blue)" onclick="openKpVideo(0)">
+        <div class="ficon">▶</div>
+        <h3>各章知识点视频</h3>
+        <p>按考纲逐知识点精讲，7 章全覆盖，云希配音 + 烧录中文字幕，点小节标题直接跳转。</p>
+        <div class="fmeta">7 章视频 · 点击播放 →</div>
+      </div>
+      <div class="feature-card" style="--fc:var(--violet)" onclick="openKp(0,'quiz')">
+        <div class="ficon">✓</div>
+        <h3>章节小测</h3>
+        <p>每章 9 道单选 + 多选，按考试规则计分（每题 2 分，多选少选得 1 分），交卷即看解析。</p>
+        <div class="fmeta">7 章 × 9 题 = 63 题 · 开始自测 →</div>
+      </div>
+      <div class="feature-card" style="--fc:var(--amber)" onclick="openKp(0,'cloze')">
+        <div class="ficon">✎</div>
+        <h3>挖空速记</h3>
+        <p>每章 12 个关键词挖空，填名称、数字、顺序，写错立刻看正确答案，考前快速过一遍。</p>
+        <div class="fmeta">7 章 × 12 空 = 84 空 · 去填空 →</div>
+      </div>
+    </div>
+    <div class="section-title"><h2>选择题知识点 · 七大模块</h2><span class="mini">每章含知识点视频 + 抽认卡 + 挖空速记 + 章节小测</span></div>
     <section class="kp-grid">${kpCards}</section>
     <div class="section-title"><h2>综合应用题 · 选择一道大题开始</h2><span class="mini">先背口诀，再逐级默写，最后练顺序</span></div>
     <section class="cards">${cards}</section>
-    <div class="footer">离线可用 · 进度保存在本机浏览器 · 完整视频在 videos/六大综合题详解.mp4</div>
+    <div class="footer">离线可用 · 进度保存在本机浏览器 · 视频位于 videos/ 目录（含六大综合题详解与 7 章知识点讲解）</div>
   `;
   window.scrollTo(0, 0);
 }
@@ -3631,6 +4234,7 @@ function renderKpHome(){
       <p class="qtask">${esc(m.summary)}</p>
       <div class="kp-mini"><span>抽认卡 <b>${s.cardDone}/${s.cardTotal}</b></span><span>挖空 <b>${s.clozeDone}/${s.clozeTotal}</b></span><span>小测 <b>${esc(bestTxt)}</b></span></div>
       <div class="qcard-actions">
+        <button class="btn sm" onclick="openKpVideo(${i})">知识点视频</button>
         <button class="btn primary sm" onclick="openKp(${i},'cards')">抽认卡</button>
         <button class="btn sm" onclick="openKp(${i},'cloze')">挖空速记</button>
         <button class="btn sm" onclick="openKp(${i},'quiz')">章节小测</button>
@@ -3642,9 +4246,10 @@ function renderKpHome(){
     <section class="hero" style="padding-top:6px">
       <span class="eyebrow">选择题 50 分 · 七大模块</span>
       <h1>看不进书？<span class="grad">边测边背</span></h1>
-      <p class="sub">把老师复习指南拆成 7 个模块：每章 6 张抽认卡 + 8 个挖空 + 章节小测。先在心里回忆，再翻面、填空、作答，立刻知道自己哪里没记住。</p>
+      <p class="sub">把老师复习指南拆成 7 个模块：每章知识点视频 + 6 张抽认卡 + 12 个挖空 + 9 道章节小测。先看视频，再回忆、翻面、填空、作答，立刻知道自己哪里没记住。</p>
       <div class="hero-actions">
-        <button class="btn primary" onclick="openKp(0,'cards')">从模块一抽认卡开始</button>
+        <button class="btn primary" onclick="openKpVideo(0)">从模块一知识点视频开始</button>
+        <button class="btn" onclick="openKp(0,'cards')">抽认卡</button>
         <button class="btn" onclick="openKp(0,'quiz')">直接做章节小测</button>
         <button class="btn ghost" onclick="kpResetAll()">清空知识点进度</button>
       </div>
@@ -3656,9 +4261,9 @@ function renderKpHome(){
       </div>
       <div class="progress-line"><i style="width:${pct}%"></i></div>
       <div class="kp-method">
-        <div class="kp-method-item"><b>① 抽认卡 · 先回忆</b><span>看问题先在脑子里答，再翻面；点“会了”才算掌握，不会的自动放到队尾。</span></div>
-        <div class="kp-method-item"><b>② 挖空速记 · 抓关键词</b><span>把名称、数字、顺序填进去，写错立刻看正确答案，适合考前快速过一遍。</span></div>
-        <div class="kp-method-item"><b>③ 章节小测 · 按考试规则</b><span>单选、多选每题 2 分；多选少选得 1 分，错选 0 分；交卷立刻看解析。</span></div>
+        <div class="kp-method-item"><b>① 知识点视频 · 先听懂</b><span>按考纲逐知识点精讲，云希配音 + 烧录中文字幕，点小节标题直接跳转到对应知识点。</span></div>
+        <div class="kp-method-item"><b>② 抽认卡 + 挖空 · 再记牢</b><span>抽认卡先回忆再翻面；挖空每章 12 个关键词，填名称、数字、顺序，写错立刻看答案。</span></div>
+        <div class="kp-method-item"><b>③ 章节小测 · 按考试规则</b><span>每章 9 题，单选、多选每题 2 分；多选少选得 1 分，错选 0 分；交卷立刻看解析。</span></div>
       </div>
     </section>
     <div class="section-title"><h2>七大模块 · 逐章过关</h2><span class="mini">建议每天 2 章：抽认卡 → 挖空 → 小测 → 错题回看</span></div>
@@ -3693,6 +4298,7 @@ function renderKp(mi, mode){
     return `<a class="kp-mtab${i === mi ? ' active' : ''}" href="#/kp/${i}/${mode}">${String(mm.no).padStart(2, '0')} ${esc(mm.title)}${ms.complete ? '<span class="kp-mtab-dot" title="已通关"></span>' : ''}</a>`;
   }).join('');
   const tabs = `
+    <button class="tab" onclick="openKpVideo(${mi})">▶ 知识点视频</button>
     <button class="tab ${mode === 'cards' ? 'active' : ''}" onclick="openKp(${mi},'cards')">抽认卡 · ${s.cardDone}/${s.cardTotal}</button>
     <button class="tab ${mode === 'cloze' ? 'active' : ''}" onclick="openKp(${mi},'cloze')">挖空速记 · ${s.clozeDone}/${s.clozeTotal}</button>
     <button class="tab ${mode === 'quiz' ? 'active' : ''}" onclick="openKp(${mi},'quiz')">章节小测${s.best ? ' · 最佳 ' + s.best.score + '/' + s.quizTotal : ''}</button>
@@ -4085,6 +4691,22 @@ function route(){
 }
 window.addEventListener('hashchange', () => { stopSpeech(); hideToast(); route(); });
 window.addEventListener('beforeunload', () => { stopSpeech(); });
+(function(){
+  const root = document.documentElement;
+  try { if(localStorage.getItem('bigdata_theme') === 'dark') root.setAttribute('data-theme','dark'); } catch(e){}
+  const btn = document.getElementById('themeBtn');
+  if(btn){
+    const sync = () => { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '切换浅色模式' : '切换深色模式'; };
+    sync();
+    btn.addEventListener('click', () => {
+      if(root.getAttribute('data-theme') === 'dark'){ root.removeAttribute('data-theme'); try{localStorage.setItem('bigdata_theme','light');}catch(e){} }
+      else { root.setAttribute('data-theme','dark'); try{localStorage.setItem('bigdata_theme','dark');}catch(e){} }
+      sync();
+    });
+  }
+  const mb = document.getElementById('menuBtn'), sb = document.getElementById('sidebar');
+  if(mb && sb) mb.addEventListener('click', () => sb.classList.toggle('open'));
+})();
 route();
 </script>
 </body>
