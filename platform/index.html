@@ -1,0 +1,4091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大数据平台技术 · 期末速记</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#070d19; --panel:#101b30; --panel2:#15233d; --line:#253752;
+  --text:#e8eefb; --muted:#9db0cc; --dim:#7387a5;
+  --amber:#fbbf24; --orange:#fb923c; --green:#34d399; --red:#f87171; --blue:#60a5fa; --violet:#a78bfa;
+  --mono:"Cascadia Code","JetBrains Mono","Consolas","SFMono-Regular",monospace;
+}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--text);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(251,191,36,.12), transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, rgba(96,165,250,.12), transparent 60%),
+    var(--bg);
+  line-height:1.65;
+}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(7,13,25,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer;letter-spacing:.2px}
+.logo{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber),var(--orange));color:#231600;font-weight:900;font-size:15px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);padding:7px 12px;border-radius:9px;font-size:14px}
+nav a:hover,nav a.active{color:#fff;background:var(--panel2)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 64px}
+.hero{padding:26px 0 20px}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:1.4px;color:var(--amber);border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,4.5vw,46px);line-height:1.22;margin:0 0 10px;letter-spacing:-.5px}
+.grad{background:linear-gradient(100deg,#fde68a,#fb923c 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:780px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:132px}
+.stat b{display:block;font-size:20px;color:#fff}
+.stat span{font-size:12px;color:var(--muted)}
+.progress-line{height:8px;border-radius:99px;background:#111d31;border:1px solid var(--line);overflow:hidden;margin-top:12px;max-width:560px}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--green));box-shadow:0 0 16px rgba(52,211,153,.35);transition:width .35s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 14px;border-radius:10px;font-size:14px;cursor:pointer;transition:.16s ease;line-height:1.3}
+.btn:hover{border-color:#3d5b88;background:#1b2d4c;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#fbbf24,#fb923c);border-color:transparent;color:#211500;font-weight:800}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.danger{color:#fecaca;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.section-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.section-title h2{margin:0;font-size:21px}
+.section-title .mini,.mini{color:var(--dim);font-size:13px;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.qcard{position:relative;background:linear-gradient(180deg,rgba(21,35,61,.94),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;overflow:hidden}
+.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--orange));opacity:.85}
+.qcard:hover{transform:translateY(-2px);border-color:#38527a;box-shadow:0 18px 42px rgba(0,0,0,.28)}
+.qcard.mastered{border-color:rgba(52,211,153,.42)}
+.qcard.mastered::before{background:var(--green)}
+.qcard-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.qno{font-family:var(--mono);font-size:12px;color:#241800;background:var(--amber);padding:1px 7px;border-radius:6px;font-weight:800}
+.qtitle{font-size:18px;font-weight:800}
+.pill{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:#bbf7d0;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+.qshort{font-family:var(--mono);font-size:12.5px;color:#fde68a;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:6px 9px}
+.qtask{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;color:#c7d6ee;background:rgba(96,165,250,.09);border:1px solid rgba(96,165,250,.2);border-radius:999px;padding:2px 8px}
+.qcard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.qcard-links{font-size:12.5px}
+.qcard-links a{margin-right:12px}
+.panel{background:linear-gradient(180deg,rgba(18,31,53,.95),rgba(12,21,38,.97));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:10px;flex-wrap:wrap}
+.qhead{margin:8px 0 16px}
+.back{display:inline-block;color:var(--muted);font-size:13px;margin-bottom:10px}
+.back:hover{color:#fff}
+.qhead h1{font-size:clamp(23px,3.4vw,32px);margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qhead .qno{font-size:14px;padding:2px 9px}
+.qhead .qshort{display:inline-block;font-size:13px;margin-bottom:8px}
+.qhead .qtaskbox{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#c6d4e9;font-size:14px;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13.5px;transition:.15s}
+.tab:hover{color:#fff;border-color:#3d5b88}
+.tab.active{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5);color:#fde68a;font-weight:700}
+.learn-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px;align-items:start}
+.code-shell{background:#0a1324;border:1px solid #1c2d48;border-radius:12px;overflow:auto;max-height:560px}
+.code-shell.roadmap-shell{max-height:none}
+.code-line{display:flex;gap:12px;padding:3px 14px;font-family:var(--mono);font-size:14px;line-height:1.65;color:#cbd9ee;white-space:pre;border-left:3px solid transparent;min-height:28px;align-items:flex-start}
+.code-line .ln{color:#4e6587;user-select:none;flex:0 0 24px;text-align:right;font-size:12px;line-height:1.9}
+.code-line .code{white-space:pre;flex:1 1 auto}
+.code-line.hl{background:rgba(251,191,36,.12);border-left-color:var(--amber);color:#fff7dd}
+.code-line.hl .ln{color:#fbbf24}
+.code-line.dim{opacity:.92}
+.code-empty{color:var(--dim);padding:18px;font-size:13px}
+.roadmap{display:flex;flex-direction:column;gap:8px;padding:8px}
+.road-item{display:flex;align-items:center;gap:10px;background:#0e1a2e;border:1px solid #1d304e;border-radius:10px;padding:9px 12px;font-size:14px;color:#cbd9ee}
+.road-item .rn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--amber);font-family:var(--mono);font-size:12px;flex:0 0 24px}
+.side-panel .kicker{font-size:12px;letter-spacing:.8px;color:var(--amber);font-weight:800;text-transform:uppercase;margin-bottom:4px}
+.side-panel h3{margin:0 0 8px;font-size:19px;line-height:1.4}
+.side-panel .note{color:#cbd9ee;font-size:14px;line-height:1.75;margin:0 0 12px}
+.side-panel .pitfalls{margin:8px 0 14px;padding-left:18px;color:#fecaca;font-size:13px;line-height:1.75}
+.side-panel .pitfalls li{margin-bottom:4px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps-dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-family:var(--mono);font-size:12px;cursor:pointer;transition:.15s}
+.dot:hover{border-color:var(--amber);color:#fff}
+.dot.done{border-color:rgba(52,211,153,.45);color:#a7f3d0}
+.dot.cur{background:var(--amber);color:#251800;border-color:var(--amber);font-weight:800}
+.cloze-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;padding:11px 12px;border:1px solid #1c2d48;border-radius:11px;background:#0a1324;margin-bottom:9px}
+.cloze-row .ln{color:#4e6587;font-family:var(--mono);font-size:12px;text-align:right;grid-row:1}
+.cloze-code{font-family:var(--mono);font-size:14px;line-height:1.8;color:#cbd9ee;white-space:pre-wrap;overflow-wrap:anywhere;grid-column:2}
+.cloze-row.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.055)}
+.cloze-row.bad{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.06)}
+.cloze-feedback,.hintline{grid-column:2;font-size:12px}
+.cloze-feedback{min-height:0}
+.cloze-row.bad .cloze-feedback{color:#fca5a5}
+.cloze-row.ok .cloze-feedback{color:#86efac}
+.hintline{color:var(--dim)}
+.blank{font-family:var(--mono);font-size:14px;color:#fff7dd;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.45);border-radius:6px;padding:2px 7px;margin:0 3px;outline:none;min-width:60px;max-width:100%}
+.blank:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.14)}
+.blank.ok{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.09);color:#d1fae5}
+.blank.bad{border-color:rgba(248,113,113,.8);background:rgba(248,113,113,.1);color:#fee2e2}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.msg{padding:9px 12px;border-radius:10px;font-size:13.5px;margin:10px 0}
+.msg.ok{color:#bbf7d0;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35)}
+.msg.bad{color:#fecaca;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35)}
+.puzzle-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+.picked-list,.pool{display:flex;flex-direction:column;gap:8px}
+.subhead{font-size:12px;color:var(--dim);letter-spacing:.6px;margin:2px 0 2px;font-weight:700}
+.picked-item{display:flex;gap:10px;align-items:flex-start;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.25);border-radius:10px;padding:9px 11px;font-family:var(--mono);font-size:13.5px;color:#d7f7ea}
+.picked-item .num{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.16);color:#a7f3d0;font-size:11px}
+.picked-item code{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}
+.puzzle-item{text-align:left;border:1px solid #263a5b;background:#0d192d;color:#d7e3f7;border-radius:10px;padding:10px 12px;cursor:pointer;font-family:var(--mono);font-size:13.5px;line-height:1.6;transition:.15s;white-space:pre-wrap;overflow-wrap:anywhere}
+.puzzle-item:hover{border-color:var(--amber);background:#14243e;transform:translateY(-1px)}
+.puzzle-item code{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--dim);font-size:13px;border:1px dashed #2a3e5f;border-radius:10px;padding:14px;text-align:center}
+.vplayer{width:100%;max-height:70vh;border-radius:12px;background:#000;border:1px solid var(--line);display:block}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.video-card h3{margin:0 0 3px;font-size:17px}
+.video-card .vmeta{color:var(--muted);font-size:12.5px;margin-bottom:9px}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:14px}
+.chapter-card{display:flex;align-items:stretch;gap:6px;background:#0c1729;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.chapter-card button{font-family:inherit;cursor:pointer;border:0;background:transparent;color:inherit;text-align:left}
+.chapter-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.chapter-main b{font-size:14px;color:#e8f0ff}
+.chapter-main span{font-size:11.5px;color:var(--dim);font-family:var(--mono);line-height:1.5;overflow-wrap:anywhere}
+.chapter-main:hover b{color:var(--amber)}
+.chapter-var{flex:0 0 auto;align-self:center;font-size:11.5px;color:#fde68a;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:999px;padding:4px 9px}
+.chapter-var:hover{background:rgba(251,191,36,.18)}
+.kp-video-card{cursor:pointer;transition:.15s ease}
+.kp-video-card:hover{border-color:#3d5b88}
+.kp-video-card.active{border-color:rgba(96,165,250,.7);background:rgba(96,165,250,.12);box-shadow:0 0 0 1px rgba(96,165,250,.25)}
+.kp-video-card.active b{color:#bfdbfe}
+.kp-sec{flex-direction:row;align-items:baseline;gap:8px}
+.kp-sec b{font-family:var(--mono);color:#bfdbfe;font-size:12px;white-space:nowrap}
+.kp-sec span{font-family:inherit;font-size:12px;color:#cbd9ee}
+.cram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.cram-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.cram-card h3{margin:0 0 7px;font-size:17px}
+.cram-card .mn{font-family:var(--mono);font-size:12.5px;color:#fde68a;background:rgba(251,191,36,.08);border-radius:8px;padding:7px 9px;margin-bottom:9px;white-space:pre-wrap}
+.cram-card ul{margin:0;padding-left:18px;color:#cbd9ee;font-size:13px;line-height:1.8}
+.footer{margin-top:38px;color:var(--dim);font-size:12.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#f8fafc;color:#0f172a;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:#0c1729;border-radius:5px;padding:1px 5px;color:#d7e3f7}
+.write-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.write-meta b{color:var(--amber)}
+.write-box{display:block;width:100%;background:#0a1324;border:1px solid #24405f;border-radius:11px;color:#e8f0ff;font-family:var(--mono);font-size:13.5px;line-height:1.75;padding:11px 13px;resize:vertical;outline:none;tab-size:2}
+.write-box:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.12)}
+.write-box::placeholder{color:#4e6587}
+.hint-box{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.25);border-radius:11px;padding:10px 13px;margin:0 0 11px;font-size:13.5px;color:#cfe0f7;line-height:1.75}
+.hint-box .hint-steps{margin:6px 0 0;padding-left:20px;color:#b9c9e0}
+.answer-box{margin-top:12px}
+.diff-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+.diff-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.28);border-radius:9px;padding:7px 10px;font-family:var(--mono);font-size:12.5px;line-height:1.65}
+.diff-row .no{color:#fca5a5;text-align:right}
+.diff-you{color:#fecaca;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff-you i{color:#94a3b8}
+.diff-exp{color:#bbf7d0;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.diff-exp code{font-family:inherit;background:rgba(52,211,153,.08);border-radius:5px;padding:1px 4px}
+.recall-list{display:flex;flex-direction:column;gap:12px}
+.recall-item{border:1px solid #1d304e;border-radius:12px;padding:11px 12px;background:#0b1528}
+.recall-item.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.04)}
+.recall-item.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.04)}
+.recall-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.recall-head .rn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--amber);font-family:var(--mono);font-size:11.5px;flex:0 0 22px}
+.recall-head b{font-size:14.5px}
+.recall-head .mini{margin-left:auto}
+.recall-item .note{margin:0 0 8px;color:#b9c9e0;font-size:13px;line-height:1.7}
+.recall-item .write-box{font-size:13px}
+.recall-feedback{font-size:12.5px;margin-top:7px}
+.recall-feedback.ok{color:#86efac}
+.recall-feedback.bad{color:#fca5a5}
+.kp-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(96,165,250,.13),rgba(167,139,250,.09));border:1px solid rgba(96,165,250,.36);border-radius:18px;padding:18px 20px;margin:18px 0 6px}
+.kp-banner .eyebrow{margin-bottom:8px;color:#bfdbfe;border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.1)}
+.kp-banner h2{margin:0 0 6px;font-size:21px;line-height:1.4}
+.kp-banner p{margin:0;color:var(--muted);font-size:13.5px;max-width:760px;line-height:1.72}
+.kp-banner-actions{display:flex;gap:9px;flex-wrap:wrap}
+.kp-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.kp-method-item{background:rgba(16,27,48,.78);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.kp-method-item b{display:block;font-size:14px;color:#e8f0ff;margin-bottom:4px}
+.kp-method-item span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
+.kp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.kp-card{position:relative;background:linear-gradient(180deg,rgba(19,32,57,.95),rgba(11,21,39,.97));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;overflow:hidden}
+.kp-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--violet));opacity:.9}
+.kp-card:hover{transform:translateY(-2px);border-color:#38527a;box-shadow:0 18px 42px rgba(0,0,0,.28)}
+.kp-card.mastered{border-color:rgba(52,211,153,.42)}
+.kp-card.mastered::before{background:var(--green)}
+.kp-mini{display:flex;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:2px}
+.kp-mini span{background:#0c1729;border:1px solid var(--line);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.kp-mini b{color:#e8f0ff;font-family:var(--mono)}
+.kp-summary{margin:10px 0 0;color:#cbd9ee;font-size:14px;line-height:1.75;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.kp-mtabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 2px}
+.kp-mtab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:5px 11px;border-radius:999px;font-size:12.5px;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.kp-mtab:hover{color:#fff;border-color:#3d5b88}
+.kp-mtab.active{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.58);color:#dbeafe;font-weight:700}
+.kp-mtab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kp-progress-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 14px;font-size:13px;color:var(--muted)}
+.kp-progress-row b{color:#fff}
+.kp-progress-row .progress-line{margin:0;flex:1 1 200px;max-width:none}
+.flash{position:relative;min-height:292px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:linear-gradient(150deg,#122442,#0a1324 72%);border:1px solid #2e4a73;border-radius:18px;padding:24px 26px;cursor:pointer;outline:none;transition:.18s ease;box-shadow:0 18px 40px rgba(0,0,0,.24)}
+.flash:hover,.flash:focus{border-color:rgba(251,191,36,.62);box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.flash.flipped{background:linear-gradient(150deg,rgba(52,211,153,.12),rgba(10,19,36,.97) 72%);border-color:rgba(52,211,153,.48)}
+.flash-top{position:absolute;left:24px;right:24px;top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flash-tag{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#231600;background:linear-gradient(135deg,#fbbf24,#fb923c);padding:2px 9px;border-radius:999px}
+.flash.flipped .flash-tag{background:linear-gradient(135deg,#34d399,#22c55e);color:#052e1e}
+.flash-front{font-size:clamp(20px,2.2vw,27px);font-weight:800;line-height:1.55;color:#fff;text-align:center;padding:22px 4px 4px;white-space:pre-wrap}
+.flash-back{font-size:clamp(15.5px,1.55vw,18.5px);line-height:1.82;color:#dff7ec;padding:24px 2px 2px;white-space:pre-wrap}
+.kp-card-tip{margin:12px 0 0;color:var(--dim);font-size:12.5px}
+.kp-done{text-align:center;padding:26px 16px 20px}
+.kp-done .big{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.kp-done .big span{color:var(--green)}
+.kp-done p{color:var(--muted);margin:0 0 16px;font-size:14px}
+.kp-done .actions{justify-content:center}
+.kp-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1px solid #263b5d;background:#0b1629;color:#dbe6f7;border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.6;cursor:pointer;transition:.15s;margin-top:8px}
+.kp-opt:hover{border-color:var(--blue);background:#12203a}
+.kp-opt .opt-key{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(96,165,250,.14);color:#bfdbfe;font-family:var(--mono);font-size:12px;font-weight:700;margin-top:1px}
+.kp-opt .opt-text{flex:1;min-width:0}
+.kp-opt .opt-mark{flex:0 0 auto;font-size:12px;font-weight:700;margin-top:3px;white-space:nowrap}
+.kp-opt.sel{border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.1);color:#fff8de}
+.kp-opt.sel .opt-key{background:var(--amber);color:#231600}
+.kp-opt.ok{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.1);color:#d1fae5}
+.kp-opt.ok .opt-key{background:var(--green);color:#052e1e}
+.kp-opt.bad{border-color:rgba(248,113,113,.7);background:rgba(248,113,113,.1);color:#fee2e2}
+.kp-opt.bad .opt-key{background:var(--red);color:#450a0a}
+.kp-quiz-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.kp-qtype{font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:700}
+.kp-qtype.single{color:#bfdbfe;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.35)}
+.kp-qtype.multi{color:#fde68a;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35)}
+.kp-quiz-dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.kp-qdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#0c1729;color:var(--dim);font-family:var(--mono);font-size:11px}
+.kp-qdot.cur{border-color:var(--amber);color:#fde68a;background:rgba(251,191,36,.12)}
+.kp-qdot.ok{border-color:rgba(52,211,153,.5);color:#86efac;background:rgba(52,211,153,.08)}
+.kp-qdot.partial{border-color:rgba(251,191,36,.55);color:#fde68a;background:rgba(251,191,36,.08)}
+.kp-qdot.bad{border-color:rgba(248,113,113,.55);color:#fca5a5;background:rgba(248,113,113,.08)}
+.kp-quiz-q{font-size:19px;font-weight:800;line-height:1.58;color:#fff;margin:0 0 6px}
+.kp-quiz-hint{font-size:12.5px;color:var(--dim);margin:4px 0 2px}
+.kp-explain{margin-top:12px;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.75}
+.kp-explain.ok{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);color:#d1fae5}
+.kp-explain.partial{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.38);color:#fef3c7}
+.kp-explain.bad{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.38);color:#fee2e2}
+.kp-explain b{color:#fff}
+.kp-result-hero{text-align:center;padding:8px 10px 14px}
+.kp-result-hero .score{font-family:var(--mono);font-size:44px;font-weight:900;line-height:1.1;color:var(--amber)}
+.kp-result-hero .score small{font-size:18px;color:var(--muted);font-weight:600}
+.kp-result-hero .grade{font-size:18px;font-weight:800;color:#fff;margin:6px 0 4px}
+.kp-result-hero p{color:var(--muted);font-size:13.5px;margin:0}
+.kp-review{margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.kp-review-item{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#0b1629;font-size:13.5px;line-height:1.72}
+.kp-review-item .rq{font-weight:700;color:#e8f0ff;margin-bottom:4px}
+.kp-review-item .ry{color:#fca5a5}
+.kp-review-item .rc{color:#86efac}
+.kp-review-item .re{color:#cbd9ee;margin-top:3px}
+@media(max-width:860px){
+  .learn-grid,.puzzle-wrap{grid-template-columns:1fr}
+  .write-box{font-size:12.5px}
+  .code-shell{max-height:420px}
+  .wrap{padding:18px 14px 50px}
+  .topbar-in{padding:9px 14px}
+  .code-line{font-size:12.5px;padding:3px 10px;gap:8px}
+  .cloze-code{font-size:12.5px}
+  .blank{font-size:12.5px}
+  .kp-method{grid-template-columns:1fr}
+  .kp-banner{padding:15px}
+  .flash{min-height:230px;padding:20px 16px}
+  .flash-top{left:16px;right:16px;top:13px}
+  .kp-quiz-q{font-size:17px}
+  .kp-opt{font-size:13.5px;padding:10px 11px}
+  .kp-card{padding:15px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" onclick="go('#/')"><span class="logo">大</span><span>大数据平台技术 · 期末速记</span></div>
+    <nav>
+      <a href="#/" id="nav-home">首页</a>
+      <a href="#/kp" id="nav-kp">知识点速记</a>
+      <a href="#/cram" id="nav-cram">考前速记</a>
+      <a href="#/videos" id="nav-videos">讲解视频</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<div id="toast" class="toast"></div>
+<script>
+const QUESTIONS = [
+  {
+    "id": "hdfs",
+    "no": 1,
+    "title": "HDFS 命令",
+    "short": "建 → 传 → 看 → 数",
+    "mnemonic": "建目录 → 传文件 → 看前 5 行 → 数行数",
+    "triggers": [
+      "递归创建目录",
+      "上传文件",
+      "查看前 5 行",
+      "统计行数"
+    ],
+    "task": "本地当前目录有 access.log，HDFS 目录 /user/hadoop/logs/2026 尚未创建。请写出命令：递归创建该目录；将 access.log 上传到该目录；查看上传文件的前 5 行；统计上传文件的行数。",
+    "intro": {
+      "note": "口诀：建 → 传 → 看 → 数。题干四个动作，刚好对应四条命令。",
+      "say": "第一题，HDFS 命令。口诀是建、传、看、数。看到递归创建目录、上传文件、查看前五行、统计行数，就按这四步写。"
+    },
+    "steps": [
+      {
+        "title": "① 递归创建目录",
+        "lines": [
+          "hdfs dfs -mkdir -p /user/hadoop/logs/2026"
+        ],
+        "note": "看到“递归创建目录” → hdfs dfs -mkdir -p；路径写到 2026 结束，不要带文件名。",
+        "say": "第一步，递归创建目录。先写 hdfs dfs，再写 mkdir 减 p，后面只写目录路径，到 2026 结束，不要带文件名。"
+      },
+      {
+        "title": "② 上传本地文件",
+        "lines": [
+          "hdfs dfs -put access.log /user/hadoop/logs/2026/"
+        ],
+        "note": "put 后面：先写本地源文件 access.log，再写 HDFS 目标目录（末尾加 /）。",
+        "say": "第二步，上传本地文件。hdfs dfs 减 put，后面先写本地文件 access.log，再写 HDFS 目录，目录末尾加斜杠。"
+      },
+      {
+        "title": "③ 查看前 5 行",
+        "lines": [
+          "hdfs dfs -cat /user/hadoop/logs/2026/access.log | head -n 5"
+        ],
+        "note": "cat 后必须写完整 HDFS 文件路径；管道交给 head -n 5，不能只写 head 5。",
+        "say": "第三步，查看前五行。先 cat，再加完整的 HDFS 文件路径，然后通过管道交给 head，注意要写减 n 五。"
+      },
+      {
+        "title": "④ 统计行数",
+        "lines": [
+          "hdfs dfs -cat /user/hadoop/logs/2026/access.log | wc -l"
+        ],
+        "note": "同样先 cat 完整路径，再通过管道交给 wc -l。",
+        "say": "第四步，统计行数。同样先 cat 完整路径，再通过管道交给 wc 减 l。"
+      },
+      {
+        "title": "⑤ 易错点复盘",
+        "lines": [],
+        "note": "mkdir 不是 makir；cat 后不能空着；head -n 5；wc -l 别漏；目录路径不要写文件名。",
+        "say": "最后检查易错点：mkdir 不要拼错，cat 后面必须接完整路径，head 要带减 n，统计行数别漏了 wc 减 l，目录路径不要写文件名。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "hdfs dfs ",
+        "answer": "-mkdir -p",
+        "after": " /user/hadoop/logs/2026",
+        "hint": "递归创建目录的参数"
+      },
+      {
+        "before": "hdfs dfs ",
+        "answer": "-put",
+        "after": " access.log /user/hadoop/logs/2026/",
+        "hint": "上传文件"
+      },
+      {
+        "before": "hdfs dfs ",
+        "answer": "-cat /user/hadoop/logs/2026/access.log",
+        "after": " | head -n 5",
+        "hint": "查看前 5 行"
+      },
+      {
+        "before": "hdfs dfs ",
+        "answer": "-cat /user/hadoop/logs/2026/access.log",
+        "after": " | wc -l",
+        "hint": "统计行数"
+      }
+    ],
+    "puzzle": [
+      "hdfs dfs -mkdir -p /user/hadoop/logs/2026",
+      "hdfs dfs -put access.log /user/hadoop/logs/2026/",
+      "hdfs dfs -cat /user/hadoop/logs/2026/access.log | head -n 5",
+      "hdfs dfs -cat /user/hadoop/logs/2026/access.log | wc -l"
+    ],
+    "pitfalls": [
+      "mkdir 不要拼成 makir",
+      "mkdir 的路径到 .../2026 结束，不要带文件名",
+      "-put 目标写目录（末尾 /）",
+      "-cat 后面必须接完整 HDFS 路径",
+      "head 写 -n 5；统计行数用 wc -l"
+    ]
+  },
+  {
+    "id": "hbase",
+    "no": 2,
+    "title": "HBase Shell",
+    "short": "建表带列簇，put 五段，get 两参数",
+    "mnemonic": "create 表 + 列簇 → put 五段（含命令）→ get 两参数",
+    "triggers": [
+      "创建表",
+      "列簇",
+      "向行键插入",
+      "查询该行"
+    ],
+    "task": "创建表 student，包含列簇 info 和 score；向行键 S001 插入 info:name=LiMing、info:age=19、score:math=95；查询该行数据。",
+    "intro": {
+      "note": "口诀：建表带列簇，put 五段，get 两参数。HBase Shell 不是 SQL，全程用单引号。",
+      "say": "第二题，HBase Shell。口诀是建表带列簇，put 五段，get 两参数。注意它是 Shell 命令，不是 SQL。"
+    },
+    "steps": [
+      {
+        "title": "① 建表：表名 + 列簇",
+        "lines": [
+          "create 'student', 'info', 'score'"
+        ],
+        "note": "create 后依次写表名和所有列簇，每项都用单引号。",
+        "say": "第一步，建表。写 create，后面依次写表名 student，以及列簇 info 和 score，每一项都用单引号。"
+      },
+      {
+        "title": "② put 五段式：插入 name",
+        "lines": [
+          "put 'student', 'S001', 'info:name', 'LiMing'"
+        ],
+        "note": "put 五段（含命令本身）：put + 表名 + 行键 + 列簇:列限定符 + 值；列簇和列之间用冒号。",
+        "say": "第二步，插入 name。put 一共五段，也就是 put 命令加上四个参数：表名、行键、列簇冒号列名、值。这里是 info 冒号 name，值 LiMing。"
+      },
+      {
+        "title": "③ 同样格式：插入 age 和 math",
+        "lines": [
+          "put 'student', 'S001', 'info:age', '19'",
+          "put 'student', 'S001', 'score:math', '95'"
+        ],
+        "note": "列限定符 age、math 无需预先定义；列簇 info、score 必须已在建表时定义。",
+        "say": "第三步，用同样的 put 五段式插入 age 和 math。注意列限定符不需要预先定义，但列簇 info 和 score 已经在建表时定义。"
+      },
+      {
+        "title": "④ 查询整行",
+        "lines": [
+          "get 'student', 'S001'"
+        ],
+        "note": "get 两个参数：表名、行键，返回该行所有列（连同 get 命令共三段）。",
+        "say": "第四步，查询该行。get 只有两个参数：表名和行键 S001，就能查出整行数据。"
+      },
+      {
+        "title": "⑤ 易错点复盘",
+        "lines": [],
+        "note": "不要写 SQL 的 CREATE TABLE；全部单引号；列簇:列限定符用冒号；put 五段，get 两参数。",
+        "say": "易错点：不要写 SQL 的 create table；每条命令都用单引号；列簇和列限定符之间是冒号；put 是五段，get 是两个参数。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "create ",
+        "answer": "'student', 'info', 'score'",
+        "after": "",
+        "hint": "表名 + 两个列簇，都用单引号"
+      },
+      {
+        "before": "put ",
+        "answer": "'student', 'S001', 'info:name', 'LiMing'",
+        "after": "",
+        "hint": "put 五段式：表、行键、info:name、值"
+      },
+      {
+        "before": "put 'student', 'S001', 'info:age', ",
+        "answer": "'19'",
+        "after": "",
+        "hint": "值加单引号"
+      },
+      {
+        "before": "put 'student', 'S001', ",
+        "answer": "'score:math'",
+        "after": ", '95'",
+        "hint": "列簇:列名，score:math"
+      },
+      {
+        "before": "get ",
+        "answer": "'student', 'S001'",
+        "after": "",
+        "hint": "表名、行键"
+      }
+    ],
+    "puzzle": [
+      "create 'student', 'info', 'score'",
+      "put 'student', 'S001', 'info:name', 'LiMing'",
+      "put 'student', 'S001', 'info:age', '19'",
+      "put 'student', 'S001', 'score:math', '95'",
+      "get 'student', 'S001'"
+    ],
+    "pitfalls": [
+      "HBase Shell 不是 SQL，不要写 CREATE TABLE",
+      "表名、列簇、行键、列名、值全部用单引号",
+      "列簇和列限定符之间用冒号：info:name",
+      "put 五段（含命令）：put、表、行键、列簇:列、值",
+      "get 两参数：表、行键（连同 get 共三段）"
+    ]
+  },
+  {
+    "id": "hive",
+    "no": 3,
+    "title": "HiveQL 分区表",
+    "short": "建 → 装 → 查",
+    "mnemonic": "建（字段+分区+分隔符）→ 装（LOAD + PARTITION）→ 查（WHERE 分区+条件）",
+    "triggers": [
+      "创建内部表",
+      "分区字段",
+      "逗号分隔",
+      "加载到分区",
+      "查询"
+    ],
+    "task": "创建内部表 sales_dw（id STRING、amount DOUBLE、city STRING），按 dt STRING 分区，字段之间以逗号分隔；将本地 /data/sales.csv 加载到分区 dt='2026-12-01'；查询该分区中 amount >= 100 的记录。",
+    "intro": {
+      "note": "口诀：建（字段+分区+分隔符）→ 装（LOAD + PARTITION）→ 查（WHERE 分区 + 条件）。",
+      "say": "第三题，HiveQL 分区表。口诀是建、装、查。字段写在表名后的括号里，分区字段单独写在 partitioned by 里，加载数据时必须指定分区。"
+    },
+    "steps": [
+      {
+        "title": "① 建表：字段 + 分区字段",
+        "lines": [
+          "CREATE TABLE sales_dw (id STRING, amount DOUBLE, city STRING)",
+          "PARTITIONED BY (dt STRING)"
+        ],
+        "note": "表字段与分区字段分开写：dt 不写在字段列表里，而是放在 PARTITIONED BY 中。",
+        "say": "第一步，建表并声明分区。create table sales_dw，括号内写 id、amount、city 三个字段；然后用 partitioned by 单独声明分区字段 dt。"
+      },
+      {
+        "title": "② 指定字段分隔符",
+        "lines": [
+          "ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';"
+        ],
+        "note": "字段以逗号分隔 → ROW FORMAT DELIMITED FIELDS TERMINATED BY ','。",
+        "say": "第二步，指定字段分隔符。写 row format delimited fields terminated by，本题是逗号，所以写单引号逗号，最后加分号。"
+      },
+      {
+        "title": "③ 加载本地文件",
+        "lines": [
+          "LOAD DATA LOCAL INPATH '/data/sales.csv' INTO TABLE sales_dw"
+        ],
+        "note": "LOCAL 表示本地文件；INPATH 写路径；INTO TABLE 写目标表。",
+        "say": "第三步，加载数据。load data local inpath，后面写本地文件路径，再写 into table sales_dw。"
+      },
+      {
+        "title": "④ 指定分区",
+        "lines": [
+          "PARTITION (dt='2026-12-01');"
+        ],
+        "note": "分区表加载必须写 PARTITION (dt='...')，值要与查询条件一致。",
+        "say": "第四步，指定分区。分区表加载必须写 partition，括号里 dt 等于 2026 减 12 减 01。"
+      },
+      {
+        "title": "⑤ 查询",
+        "lines": [
+          "SELECT * FROM sales_dw WHERE dt='2026-12-01' AND amount >= 100;"
+        ],
+        "note": "WHERE 先带分区条件 dt='2026-12-01'，再加业务条件 amount >= 100。",
+        "say": "第五步，查询。select 星号 from sales_dw，where 后面先写分区条件 dt 等于 2026 减 12 减 01，再加 amount 大于等于 100。"
+      },
+      {
+        "title": "⑥ 易错点复盘",
+        "lines": [],
+        "note": "分区字段不要混进表字段；分隔符别写错；LOAD 必须带 LOCAL 和 PARTITION；查询要带分区条件。",
+        "say": "易错点：分区字段不要混进表字段；分隔符别写错；load 必须带 local 和 partition；查询要带上分区条件。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "",
+        "answer": "CREATE TABLE sales_dw",
+        "after": " (id STRING, amount DOUBLE, city STRING)",
+        "hint": "建表：表名 sales_dw"
+      },
+      {
+        "before": "",
+        "answer": "PARTITIONED BY",
+        "after": " (dt STRING)",
+        "hint": "声明分区字段"
+      },
+      {
+        "before": "",
+        "answer": "ROW FORMAT DELIMITED FIELDS TERMINATED BY",
+        "after": " ',';",
+        "hint": "指定字段分隔符"
+      },
+      {
+        "before": "",
+        "answer": "LOAD DATA LOCAL INPATH",
+        "after": " '/data/sales.csv'",
+        "hint": "加载本地文件"
+      },
+      {
+        "before": "INTO TABLE sales_dw ",
+        "answer": "PARTITION (dt='2026-12-01');",
+        "after": "",
+        "hint": "指定分区值"
+      },
+      {
+        "before": "",
+        "answer": "SELECT * FROM sales_dw",
+        "after": " WHERE dt='2026-12-01' AND amount >= 100;",
+        "hint": "查询该分区"
+      }
+    ],
+    "puzzle": [
+      "CREATE TABLE sales_dw (id STRING, amount DOUBLE, city STRING)",
+      "PARTITIONED BY (dt STRING)",
+      "ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';",
+      "LOAD DATA LOCAL INPATH '/data/sales.csv' INTO TABLE sales_dw",
+      "PARTITION (dt='2026-12-01');",
+      "SELECT * FROM sales_dw WHERE dt='2026-12-01' AND amount >= 100;"
+    ],
+    "pitfalls": [
+      "分区字段 dt 写在 PARTITIONED BY 中，不写在表字段括号里",
+      "分隔符：逗号 ','；制表符 '\\t'",
+      "LOAD DATA 别漏 LOCAL；INTO TABLE 后写表名",
+      "加载分区表必须写 PARTITION (dt='...')",
+      "查询 WHERE 记得带上分区条件"
+    ]
+  },
+  {
+    "id": "mapreduce",
+    "no": 4,
+    "title": "MapReduce 统计",
+    "short": "选字段 → 写键值 → 累加 → 提交",
+    "mnemonic": "Map 选字段写 (key, 1/数值) → Reduce 累加 → hadoop jar 提交",
+    "triggers": [
+      "每行两列",
+      "统计次数 / 求和",
+      "补全 map/reduce",
+      "提交作业与查看结果"
+    ],
+    "task": "输入文件每行格式为“用户ID 商品ID”（空格分隔），统计每个商品ID的被购买次数。补全 map() 与 reduce() 核心代码，并写出提交作业与查看结果的命令。",
+    "intro": {
+      "note": "口诀：选字段 → 写键值 → 累加 → 提交。统计商品 ID，就是每行第 2 个字段 f[1]；计数固定写 1。",
+      "say": "第四题，MapReduce 统计商品购买次数。口诀是选字段、写键值、累加、提交。题目统计商品 ID，也就是每行的第二个字段 f 中括号 1，计数固定写 1。"
+    },
+    "steps": [
+      {
+        "title": "① Mapper：读取并切分",
+        "lines": [
+          "protected void map(LongWritable key, Text value, Context context)",
+          "        throws IOException, InterruptedException {",
+          "    String line = value.toString().trim();",
+          "    if (line.isEmpty()) return;",
+          "    String[] f = line.split(\"\\\\s+\");",
+          "    if (f.length < 2) return;"
+        ],
+        "note": "trim 去空白 → split(\"\\\\s+\") 按空白切分 → 字段不足 2 个就跳过。",
+        "say": "第一步，Mapper 读取每一行并切分。先用 trim 去掉首尾空白，再用 split 按空白字符切分；如果字段不足两列就直接跳过。"
+      },
+      {
+        "title": "② Map 输出：选字段写键值",
+        "lines": [
+          "    context.write(new Text(f[1]), new IntWritable(1));",
+          "}"
+        ],
+        "note": "统计谁就把它放进 Text：这里是商品 ID f[1]；计数写 new IntWritable(1)。",
+        "say": "第二步，写出中间键值对。题目统计商品 ID，所以把 f 中括号 1 放进 Text，作为键；值写 IntWritable 1。"
+      },
+      {
+        "title": "③ Reducer：累加求和",
+        "lines": [
+          "protected void reduce(Text key, Iterable<IntWritable> values, Context context)",
+          "        throws IOException, InterruptedException {",
+          "    int sum = 0;",
+          "    for (IntWritable v : values) {",
+          "        sum += v.get();",
+          "    }",
+          "    context.write(key, new IntWritable(sum));",
+          "}"
+        ],
+        "note": "sum=0 → for 循环 v.get() 累加 → 输出 (key, sum)。",
+        "say": "第三步，Reducer 累加。定义 sum 等于零，用 for 循环遍历 values，把 v.get() 加到 sum，最后写出 key 和 IntWritable 类型的 sum。"
+      },
+      {
+        "title": "④ 提交作业 + 查看结果",
+        "lines": [
+          "hadoop jar ShopCount.jar ShopCount input output",
+          "hdfs dfs -cat output/part-r-00000"
+        ],
+        "note": "hadoop jar 包 主类 input output；结果文件：output/part-r-00000。",
+        "say": "第四步，提交作业并查看结果。hadoop jar 后面依次写 jar 包、主类名、输入目录和输出目录；输出结果用 hdfs dfs 减 cat 查看 output 目录下的 part 减 r 减 00000 文件。"
+      },
+      {
+        "title": "⑤ 易错点复盘",
+        "lines": [],
+        "note": "统计字段别选错；计数写 1，求和才解析数值；输出用 IntWritable；输出目录必须不存在。",
+        "say": "易错点：统计字段别选错，计数写 1，求和才解析数值；Reducer 输出要用 IntWritable；输出目录必须不存在；查看结果用 part 减 r 减 00000。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "    context.write(new Text(",
+        "answer": "f[1]",
+        "after": "), new IntWritable(1));",
+        "hint": "统计商品 ID：每行第 2 个字段"
+      },
+      {
+        "before": "    int sum = 0; for (IntWritable v : values) { sum += ",
+        "answer": "v.get()",
+        "after": "; }",
+        "hint": "取出 IntWritable 中的整数"
+      },
+      {
+        "before": "    context.write(key, new IntWritable(",
+        "answer": "sum",
+        "after": "));",
+        "hint": "累加结果"
+      },
+      {
+        "before": "hadoop jar ShopCount.jar ",
+        "answer": "ShopCount",
+        "after": " input output",
+        "hint": "主类名，与 jar 包同名"
+      },
+      {
+        "before": "hdfs dfs -cat ",
+        "answer": "output/part-r-00000",
+        "after": "",
+        "hint": "Reduce 输出文件"
+      }
+    ],
+    "puzzle": [
+      "String[] f = line.split(\"\\\\s+\");",
+      "context.write(new Text(f[1]), new IntWritable(1));",
+      "int sum = 0; for (IntWritable v : values) { sum += v.get(); }",
+      "context.write(key, new IntWritable(sum));",
+      "hadoop jar ShopCount.jar ShopCount input output",
+      "hdfs dfs -cat output/part-r-00000"
+    ],
+    "pitfalls": [
+      "Map 任务数由 InputSplit 数量决定，不是节点数",
+      "统计谁就取对应 f[下标]：商品 ID 是 f[1]",
+      "计数写 1；求和写 Integer.parseInt(f[1])，并捕获异常",
+      "Reduce 输出必须包成 new IntWritable(sum)",
+      "提交：hadoop jar 包 主类 input output",
+      "查看：hdfs dfs -cat output/part-r-00000；输出目录需不存在"
+    ]
+  },
+  {
+    "id": "spark",
+    "no": 5,
+    "title": "Spark RDD",
+    "short": "join → mapValues → sortByKey",
+    "mnemonic": "join 找公共 key → mapValues 改 value → sortByKey 升序输出",
+    "triggers": [
+      "两个 RDD",
+      "join",
+      "相同 key 的 value 求和",
+      "按 key 升序输出"
+    ],
+    "task": "已知 rdd1 = sc.parallelize(Seq((\"a\",10),(\"b\",20),(\"c\",30)))，rdd2 = sc.parallelize(Seq((\"b\",5),(\"c\",7),(\"d\",1)))。使用 join 求相同 key 的 value 之和，并按 key 升序输出。写出 Scala 核心代码。",
+    "intro": {
+      "note": "口诀：join → mapValues → sortByKey。mapValues 只改 value，不改 key。",
+      "say": "第五题，Spark RDD。口诀是 join、mapValues、sortByKey。先用 join 求出相同 key，再用 mapValues 把两个值相加，最后按 key 升序输出。"
+    },
+    "steps": [
+      {
+        "title": "① join + mapValues 求和",
+        "lines": [
+          "val result = rdd1.join(rdd2).mapValues { case (x, y) => x + y }"
+        ],
+        "note": "join 只保留两边都有的 key；mapValues 只改 value：case (x, y) => x + y。",
+        "say": "第一步，连接并求和。rdd1 点 join rdd2，只保留两个 RDD 都有的 key；然后 mapValues，只修改 value，用 case x 逗号 y 得到 x 加 y。"
+      },
+      {
+        "title": "② 排序 + 输出",
+        "lines": [
+          "result.sortByKey().collect().foreach(println)"
+        ],
+        "note": "sortByKey() 默认升序；collect() 收集到 Driver；foreach(println) 逐行打印。",
+        "say": "第二步，排序并输出。sortByKey 默认按 key 升序；collect 把结果收集到 Driver；foreach println 逐行打印。"
+      },
+      {
+        "title": "③ 易错点复盘",
+        "lines": [],
+        "note": "join 只保留公共 key；mapValues 不要写成 map；sortByKey 默认升序；若考词频 Top3 用 reduceByKey + sortBy + take(3)。",
+        "say": "易错点：join 只保留公共 key；mapValues 不要写成 map；sortByKey 默认升序；如果题目要求词频 Top3，就用 reduceByKey 聚合后再 sortBy 取前三。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "val result = rdd1.",
+        "answer": "join(rdd2)",
+        "after": ".mapValues { case (x, y) => x + y }",
+        "hint": "保留两边都有的 key"
+      },
+      {
+        "before": "val result = rdd1.join(rdd2).mapValues { case (x, y) => ",
+        "answer": "x + y",
+        "after": " }",
+        "hint": "相同 key 的 value 求和"
+      },
+      {
+        "before": "result.",
+        "answer": "sortByKey()",
+        "after": ".collect().foreach(println)",
+        "hint": "按 key 升序排序"
+      }
+    ],
+    "puzzle": [
+      "rdd1.join(rdd2)",
+      ".mapValues { case (x, y) => x + y }",
+      ".sortByKey()",
+      ".collect().foreach(println)"
+    ],
+    "pitfalls": [
+      "join 只保留两个 RDD 都有的 key",
+      "mapValues 只改 value，不改 key",
+      "sortByKey() 默认升序；降序用 sortByKey(false)",
+      "collect 是 Action，会触发计算；foreach(println) 输出",
+      "词频 Top3：flatMap → map((_,1)) → reduceByKey(_+_) → sortBy { case (k,v) => (-v,k) } → take(3)"
+    ]
+  },
+  {
+    "id": "flink",
+    "no": 6,
+    "title": "Flink DataStream",
+    "short": "环境 → 源 → 切 → 打1 → keyBy → sum → print → execute",
+    "mnemonic": "env → fromElements → flatMap → map((_,1)) → keyBy(_._1) → sum(1) → print → execute",
+    "triggers": [
+      "DataStream",
+      "统计单词次数",
+      "fromElements",
+      "Scala 核心代码"
+    ],
+    "task": "使用 Flink DataStream（Scala）统计输入中每个单词出现的次数。输入流由 StreamExecutionEnvironment 的 fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\") 得到，写出核心代码。",
+    "intro": {
+      "note": "口诀：环境 → 源 → 切 → 打 1 → keyBy → sum → print → execute。",
+      "say": "第六题，Flink DataStream 词频统计。口诀是：环境、源、切分、打一、keyBy、sum、print、execute。"
+    },
+    "steps": [
+      {
+        "title": "① 执行环境 + 数据源",
+        "lines": [
+          "val env = StreamExecutionEnvironment.getExecutionEnvironment",
+          "val stream = env.fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\")"
+        ],
+        "note": "getExecutionEnvironment 获取流执行环境；fromElements 把多行字符串变成输入流。",
+        "say": "第一步，创建执行环境并构造数据源。getExecutionEnvironment 获取流执行环境；fromElements 把三行字符串变成输入流。"
+      },
+      {
+        "title": "② 切分单词",
+        "lines": [
+          "stream.flatMap(_.split(\"\\\\s+\"))"
+        ],
+        "note": "flatMap 把一行拆成多个单词；split 用正则 \"\\\\s+\" 按空白切分。",
+        "say": "第二步，切分单词。flatMap 把一行拆成多个单词，split 使用双反斜杠 s 加号按空白字符切分。"
+      },
+      {
+        "title": "③ 变成 (word, 1)",
+        "lines": [
+          "  .map((_, 1))"
+        ],
+        "note": "map 把每个单词映射成二元组 (word, 1)。",
+        "say": "第三步，把每个单词变成二元组。map 括号下划线逗号一，表示单词和计数 1。"
+      },
+      {
+        "title": "④ 按单词分组并累加",
+        "lines": [
+          "  .keyBy(_._1)",
+          "  .sum(1)"
+        ],
+        "note": "keyBy(_._1) 按第一个字段（单词）分组；sum(1) 对第二个字段计数求和。",
+        "say": "第四步，分组并累加。keyBy 下划线点下划线 1，按第一个字段也就是单词分组；sum 括号 1，对第二个字段计数求和。"
+      },
+      {
+        "title": "⑤ 输出并触发执行",
+        "lines": [
+          "  .print()",
+          "env.execute(\"wordcount\")"
+        ],
+        "note": "print() 输出；env.execute(\"wordcount\") 触发作业执行，不能漏。",
+        "say": "第五步，输出并触发执行。print 打印结果，最后必须写 env 点 execute，括号里给作业起名 wordcount。"
+      },
+      {
+        "title": "⑥ 易错点复盘",
+        "lines": [],
+        "note": "Flink 用 keyBy + sum，不是 reduceByKey；sum(1) 里的 1 是字段位置；split 用双反斜杠；最后必须 env.execute。",
+        "say": "易错点：Flink 用 keyBy 加 sum，不是 reduceByKey；sum 括号里是字段位置 1；split 注意双反斜杠；最后不要漏掉 env 点 execute。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "val env = ",
+        "answer": "StreamExecutionEnvironment.getExecutionEnvironment",
+        "after": "",
+        "hint": "获取流执行环境"
+      },
+      {
+        "before": "stream.",
+        "answer": "flatMap",
+        "after": "(_.split(\"\\\\s+\"))",
+        "hint": "一行拆成多个单词"
+      },
+      {
+        "before": "  .map(",
+        "answer": "(_, 1)",
+        "after": ")",
+        "hint": "单词映射成 (word, 1)"
+      },
+      {
+        "before": "  .keyBy(",
+        "answer": "_._1",
+        "after": ")",
+        "hint": "按第一个字段（单词）分组"
+      },
+      {
+        "before": "  .sum(",
+        "answer": "1",
+        "after": ")",
+        "hint": "对计数求和（第二个字段）"
+      },
+      {
+        "before": "  .",
+        "answer": "print",
+        "after": "()",
+        "hint": "输出结果"
+      },
+      {
+        "before": "env.execute(",
+        "answer": "\"wordcount\"",
+        "after": ")",
+        "hint": "带引号的作业名"
+      }
+    ],
+    "puzzle": [
+      "val env = StreamExecutionEnvironment.getExecutionEnvironment",
+      "val stream = env.fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\")",
+      "stream.flatMap(_.split(\"\\\\s+\"))",
+      "  .map((_, 1))",
+      "  .keyBy(_._1)",
+      "  .sum(1)",
+      "  .print()",
+      "env.execute(\"wordcount\")"
+    ],
+    "pitfalls": [
+      "Flink 用 keyBy(_._1) + sum(1)，不是 reduceByKey",
+      "sum(1) 的 1 表示对第 2 个字段（索引 1）求和",
+      "split 的正则写 \"\\\\s+\"",
+      "print() 后必须 env.execute(\"wordcount\")",
+      "Spark 用 reduceByKey + Action；Flink 用 keyBy + sum + execute"
+    ]
+  }
+];
+const BIG_VIDEO = {
+  "src": "videos/六大综合题详解.mp4",
+  "subtitle": "videos/六大综合题详解.srt",
+  "burned": true,
+  "poster": "videos/posters/big-cover.png",
+  "duration": 1207.9,
+  "voice": "zh-CN-YunxiNeural",
+  "method": 31.63,
+  "outro": 1161.96,
+  "chapters": {
+    "hdfs": 79.94,
+    "hbase": 299.32,
+    "hive": 480.85,
+    "mapreduce": 686.56,
+    "spark": 875.95,
+    "flink": 999.87
+  },
+  "variants": {
+    "hdfs": 272.75,
+    "hbase": 458.36,
+    "hive": 658.0,
+    "mapreduce": 854.81,
+    "spark": 976.59,
+    "flink": 1139.59
+  },
+  "order": [
+    "hdfs",
+    "hbase",
+    "hive",
+    "mapreduce",
+    "spark",
+    "flink"
+  ]
+};
+const KP_MODULES = [
+  {
+    "id": "hadoop",
+    "no": 1,
+    "title": "Hadoop 生态",
+    "short": "HDFS 存、YARN 管、MapReduce 算、HBase 列式库",
+    "summary": "Hadoop 用四层分工处理海量数据：HDFS 负责存储，YARN 负责资源管理与任务调度，MapReduce 负责批处理计算，HBase 是构建在 HDFS 上的列式数据库；Hive 架在 HDFS 与 MapReduce 之上，提供类 SQL 的数据仓库能力。",
+    "source": "复习指南 · 模块一 · Hadoop 生态",
+    "cards": [
+      {
+        "q": "Hadoop 四大核心组件分别在哪一层、负责什么？",
+        "a": "HDFS（存储层）：分布式文件系统，保存海量数据；YARN（资源层）：资源管理与任务调度；MapReduce（计算层）：分而治之的批处理计算模型；HBase（数据层）：构建在 HDFS 上的分布式列式数据库。"
+      },
+      {
+        "q": "Hive 建立在什么之上？它自己存储数据吗？",
+        "a": "Hive 建立在 HDFS 与 MapReduce 之上，提供类 SQL 的数据仓库能力；Hive 本身不存储数据，数据实际存放在 HDFS 上，表结构等元数据放在 Metastore。"
+      },
+      {
+        "q": "Hadoop 的优势和典型适用场景是什么？",
+        "a": "高可靠性、高扩展性、成本低，适合大规模批处理；不适合实时、低延迟的交互式查询。"
+      },
+      {
+        "q": "Hadoop 的三种安装模式按什么顺序演进？",
+        "a": "单机模式 → 伪分布式模式 → 完全分布式模式。"
+      },
+      {
+        "q": "YARN 引入的意义是什么？ResourceManager 与 NodeManager 如何分工？",
+        "a": "ResourceManager 统一管理集群资源，NodeManager 管理单节点；YARN 把资源管理与计算框架解耦，让一套集群可以运行 MapReduce、Spark 等多种计算引擎。"
+      },
+      {
+        "q": "Spark 属于 Hadoop 的四大核心组件吗？",
+        "a": "不属于。Hadoop 四大核心组件是 HDFS、YARN、MapReduce、HBase；Spark 是独立的内存计算引擎，可以运行在 YARN 上，但不是 Hadoop 原生核心组件。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "HDFS 位于 Hadoop 的",
+        "answer": "存储",
+        "after": "层，负责分布式文件存储。",
+        "hint": "四个核心组件分层：存储、资源、计算、数据"
+      },
+      {
+        "before": "YARN 负责",
+        "answer": "资源",
+        "after": "管理与任务调度，把资源管理与计算框架解耦。",
+        "hint": "资源层"
+      },
+      {
+        "before": "MapReduce 是分而治之的",
+        "answer": "批处理",
+        "after": "计算模型。",
+        "hint": "计算层"
+      },
+      {
+        "before": "HBase 是构建在 HDFS 上的分布式",
+        "answer": "列式",
+        "after": "数据库。",
+        "hint": "数据层，面向列"
+      },
+      {
+        "before": "Hadoop 安装模式：单机模式 → ",
+        "answer": "伪分布式",
+        "after": "模式 → 完全分布式模式。",
+        "hint": "从单机到集群的过渡"
+      },
+      {
+        "before": "Hadoop 适合大规模批处理，不适合",
+        "answer": "实时",
+        "after": "低延迟交互式查询。",
+        "hint": "批处理的反面"
+      },
+      {
+        "before": "YARN 中",
+        "answer": "ResourceManager",
+        "alts": [
+          "Resource Manager"
+        ],
+        "after": "统一管理集群资源，NodeManager 管理单节点。",
+        "hint": "集群资源的老大"
+      },
+      {
+        "before": "Hive 建立在 HDFS 与",
+        "answer": "MapReduce",
+        "after": "之上，提供类 SQL 的数据仓库能力。",
+        "hint": "Hadoop 的批处理引擎"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "下列不属于 Hadoop 四大核心组件的是？",
+        "options": [
+          "Spark",
+          "HDFS",
+          "YARN",
+          "MapReduce"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "Hadoop 四大核心组件是 HDFS、YARN、MapReduce、HBase；Spark 是独立的内存计算引擎，可以运行在 YARN 上，但不属于 Hadoop 原生四大核心组件。"
+      },
+      {
+        "type": "single",
+        "q": "在 Hadoop 生态中，负责资源管理与任务调度的是？",
+        "options": [
+          "HDFS",
+          "YARN",
+          "HBase",
+          "Hive"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "YARN 是资源层：ResourceManager 统一管理集群资源，NodeManager 管理单节点，使资源管理与计算框架解耦。"
+      },
+      {
+        "type": "single",
+        "q": "构建在 HDFS 之上、面向列且支持多版本的分布式数据库是？",
+        "options": [
+          "Hive",
+          "MapReduce",
+          "HBase",
+          "YARN"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "HBase 是构建在 HDFS 上的分布式列式数据库，适合实时随机读写；Hive 是数据仓库，MapReduce 是批处理计算模型。"
+      },
+      {
+        "type": "single",
+        "q": "关于 Hadoop 的特点与适用场景，说法错误的是？",
+        "options": [
+          "高可靠性，适合保存海量数据",
+          "高扩展性，可横向扩展集群",
+          "成本较低，适合大规模批处理",
+          "适合毫秒级实时低延迟交互式查询"
+        ],
+        "answer": [
+          3
+        ],
+        "explain": "Hadoop 适合大规模批处理；实时、低延迟的交互式查询不是它的强项。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Hadoop 生态组件，下列说法正确的有？",
+        "options": [
+          "HDFS 提供分布式文件存储",
+          "YARN 将资源管理与计算框架解耦",
+          "Hive 本身不存储数据，数据实际在 HDFS 上",
+          "HBase 只能做离线批处理，不支持随机读写"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "HBase 构建在 HDFS 上，面向列、支持多版本，适合实时随机读写，D 错。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Hadoop 安装模式与 YARN，说法正确的有？",
+        "options": [
+          "安装模式包括单机模式、伪分布式模式、完全分布式模式",
+          "ResourceManager 负责统一管理集群资源",
+          "NodeManager 负责管理单节点",
+          "一个 YARN 集群只能运行 MapReduce 一种计算框架"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "YARN 把资源管理和计算框架解耦，一套集群可以运行 MapReduce、Spark、Flink 等多种计算引擎，D 错。"
+      }
+    ]
+  },
+  {
+    "id": "hdfs",
+    "no": 2,
+    "title": "HDFS",
+    "short": "NameNode 管元数据，DataNode 存 Block；默认 128MB、3 副本、流水线写",
+    "summary": "HDFS 是主从架构的分布式文件系统：NameNode 管命名空间与元数据，DataNode 存数据块并定期发心跳；写入通过流水线复制，副本借助机架感知跨机架放置。",
+    "source": "复习指南 · 模块一 · HDFS",
+    "cards": [
+      {
+        "q": "HDFS 中 NameNode 和 DataNode 各负责什么？",
+        "a": "NameNode（主节点）：管理文件系统命名空间（目录树）、保存文件到数据块的映射关系、依赖 fsimage + edits 持久化；DataNode（从节点）：存储实际的数据块（Block）、定期向 NameNode 发送心跳、执行数据块的创建、复制与删除。"
+      },
+      {
+        "q": "HDFS 写文件的完整流程是什么？",
+        "a": "NameNode 分配块 → 客户端建立流水线 → DataNode 逐节点复制 → 返回确认。"
+      },
+      {
+        "q": "HDFS 的 Block 默认大小、副本数和第一副本位置？",
+        "a": "Hadoop 2.x/3.x 默认 Block 大小为 128 MB；副本默认 3 个；第一副本通常放在上传文件所在节点。"
+      },
+      {
+        "q": "什么是机架感知？HDFS 写入采用什么复制方式？",
+        "a": "机架感知是把副本跨机架放置，提高可靠性；写入采用流水线复制：客户端建立流水线后，DataNode 逐节点复制，最后返回确认。"
+      },
+      {
+        "q": "SecondaryNameNode 是 NameNode 的热备吗？",
+        "a": "不是。SecondaryNameNode 负责合并 fsimage 与 edits，不能当作 NameNode 的热备。"
+      },
+      {
+        "q": "NameNode 的元数据持久化依赖哪两个文件？",
+        "a": "fsimage（文件系统镜像）与 edits（编辑日志）。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "HDFS 中",
+        "answer": "NameNode",
+        "after": "负责管理文件系统命名空间和文件到数据块的映射。",
+        "hint": "主节点，管元数据"
+      },
+      {
+        "before": "DataNode 存储实际的数据块，并定期向 NameNode 发送",
+        "answer": "心跳",
+        "after": "。",
+        "hint": "让主节点知道它还活着"
+      },
+      {
+        "before": "Hadoop 2.x/3.x 中，HDFS 的 Block 默认大小为",
+        "answer": "128",
+        "after": "MB。",
+        "hint": "一个数字，单位是 MB"
+      },
+      {
+        "before": "HDFS 默认保存",
+        "answer": "3",
+        "after": "个副本。",
+        "hint": "数字"
+      },
+      {
+        "before": "第一副本通常放在上传文件所在",
+        "answer": "节点",
+        "after": "。",
+        "hint": "就近写入"
+      },
+      {
+        "before": "HDFS 写入采用",
+        "answer": "流水线",
+        "after": "复制，客户端建立流水线后由 DataNode 逐节点复制。",
+        "hint": "写流程的关键词"
+      },
+      {
+        "before": "SecondaryNameNode 不是 NameNode 的热备，它负责合并 fsimage 与",
+        "answer": "edits",
+        "after": "。",
+        "hint": "编辑日志的英文名"
+      },
+      {
+        "before": "HDFS 通过机架感知，把副本跨",
+        "answer": "机架",
+        "after": "放置，提高可靠性。",
+        "hint": "不是放在同一台机器上"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "HDFS 中负责管理文件系统命名空间和元数据的是？",
+        "options": [
+          "DataNode",
+          "NameNode",
+          "SecondaryNameNode",
+          "RegionServer"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "NameNode 是主节点，管理文件系统命名空间（目录树）和文件到数据块的映射；DataNode 存储实际数据块；RegionServer 是 HBase 的组件。"
+      },
+      {
+        "type": "single",
+        "q": "Hadoop 2.x/3.x 中，HDFS 默认 Block 大小和副本数分别是？",
+        "options": [
+          "64 MB、2 个",
+          "128 MB、3 个",
+          "128 MB、2 个",
+          "64 MB、3 个"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Hadoop 2.x/3.x 默认 Block 大小为 128 MB，默认副本数为 3 个。"
+      },
+      {
+        "type": "single",
+        "q": "关于 SecondaryNameNode，说法正确的是？",
+        "options": [
+          "是 NameNode 的热备，可随时接管",
+          "负责合并 fsimage 与 edits",
+          "负责存储实际的数据块",
+          "负责向 NameNode 发送心跳"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "SecondaryNameNode 负责合并 fsimage 与 edits，不是 NameNode 的热备；存储数据块和发送心跳的都是 DataNode。"
+      },
+      {
+        "type": "single",
+        "q": "HDFS 写文件时采用的数据复制方式是？",
+        "options": [
+          "客户端直接写 NameNode 的磁盘",
+          "流水线复制",
+          "只写一个副本，读时临时计算",
+          "随机写入任意 DataNode"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "HDFS 写流程：NameNode 分配块 → 客户端建立流水线 → DataNode 逐节点复制 → 返回确认，即流水线复制。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 HDFS 写流程与副本策略，说法正确的有？",
+        "options": [
+          "NameNode 负责分配数据块",
+          "第一副本通常放在上传文件所在节点",
+          "通过机架感知跨机架放置副本，提高可靠性",
+          "客户端需要把文件直接写入 NameNode 的本地磁盘"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "NameNode 只负责分配块和元数据管理，实际数据由客户端写入 DataNode 流水线，不写入 NameNode 本地磁盘，D 错。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 NameNode 与 DataNode 的分工，说法正确的有？",
+        "options": [
+          "NameNode 管理文件系统目录树和文件到块的映射",
+          "DataNode 定期向 NameNode 发送心跳",
+          "DataNode 执行数据块的创建、复制与删除",
+          "NameNode 负责保存所有数据块的实际内容"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "NameNode 管元数据，不保存数据块的实际内容；数据块由 DataNode 存储和维护，D 错。"
+      }
+    ]
+  },
+  {
+    "id": "mapreduce",
+    "no": 3,
+    "title": "MapReduce",
+    "short": "InputSplit → Map → Shuffle → Reduce；Shuffle = 分区 → 排序 → 分组",
+    "summary": "MapReduce 按“输入切片 → Map → Shuffle → Reduce”完成批处理；Shuffle 负责分区、排序、分组，Combiner 在 Map 端做局部聚合以减少网络传输。",
+    "source": "复习指南 · 模块二 · MapReduce",
+    "cards": [
+      {
+        "q": "MapReduce 一次完整作业包含哪四个阶段？",
+        "a": "输入切片 InputSplit → Map → Shuffle → Reduce。"
+      },
+      {
+        "q": "什么决定 Map 任务的数量？",
+        "a": "InputSplit 的数量决定 Map 任务数，可以通过调整切片大小来改变；Map 任务数不等于集群节点数。"
+      },
+      {
+        "q": "Shuffle 包含哪三个环节？各做什么？",
+        "a": "分区 Partition：按 key 分发到对应的 Reduce 任务；排序 Sort：按 key 排序，保证相同 key 相邻；分组 Group：把相同 key 的 value 汇成集合。"
+      },
+      {
+        "q": "Combiner 的作用和位置是什么？",
+        "a": "Combiner 可在 Map 端做局部聚合，减少网络传输，相当于 Map 端的“迷你 Reduce”。"
+      },
+      {
+        "q": "每个 MapReduce 作业都必须有 Reduce 阶段吗？",
+        "a": "不是。Reduce 任务数可以由用户参数指定或采用系统默认；并非每个作业都必须有 Reduce 阶段，可以只有 Map 阶段。"
+      },
+      {
+        "q": "MapReduce 适合和不适合哪些场景？",
+        "a": "适合大规模日志批处理统计等离线批量计算；不适合毫秒级在线查询和实时推送。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "MapReduce 作业流程：输入切片 → Map → ",
+        "answer": "Shuffle",
+        "after": " → Reduce。",
+        "hint": "横跨 Map 与 Reduce 的洗牌阶段"
+      },
+      {
+        "before": "Map 任务数由",
+        "answer": "InputSplit",
+        "alts": [
+          "输入切片",
+          "Input Split"
+        ],
+        "after": "的数量决定，而不是集群节点数。",
+        "hint": "输入切分"
+      },
+      {
+        "before": "Shuffle 的排序环节按",
+        "answer": "key",
+        "alts": [
+          "键"
+        ],
+        "after": "排序，保证相同 key 相邻。",
+        "hint": "中间结果的键"
+      },
+      {
+        "before": "Shuffle 中把相同 key 的 value 汇成集合的环节叫",
+        "answer": "分组",
+        "alts": [
+          "Group"
+        ],
+        "after": "。",
+        "hint": "Group"
+      },
+      {
+        "before": "Combiner 可以在 Map 端做局部",
+        "answer": "聚合",
+        "after": "，减少网络传输。",
+        "hint": "先合并、少传输"
+      },
+      {
+        "before": "Reduce 任务数可以由用户参数指定，也可以采用系统",
+        "answer": "默认",
+        "after": "。",
+        "hint": "不是由节点数决定"
+      },
+      {
+        "before": "MapReduce 适合大规模日志批处理统计，不适合",
+        "answer": "毫秒",
+        "after": "级在线查询。",
+        "hint": "时间单位"
+      },
+      {
+        "before": "Shuffle 的分区环节按 key 把中间结果分发到对应的",
+        "answer": "Reduce",
+        "after": "任务。",
+        "hint": "分区决定去哪个 Reduce"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "MapReduce 中决定 Map 任务数量的是？",
+        "options": [
+          "集群节点数",
+          "InputSplit 的数量",
+          "Reduce 任务的数量",
+          "HDFS 副本数"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Map 任务数由 InputSplit 数量决定，可调整切片大小；不等于节点数。"
+      },
+      {
+        "type": "single",
+        "q": "Shuffle 三个环节的正确顺序是？",
+        "options": [
+          "排序 → 分区 → 分组",
+          "分区 → 排序 → 分组",
+          "分组 → 排序 → 分区",
+          "分区 → 分组 → 排序"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Shuffle：分区 Partition（按 key 分发到 Reduce）→ 排序 Sort（相同 key 相邻）→ 分组 Group（相同 key 的 value 汇成集合）。"
+      },
+      {
+        "type": "single",
+        "q": "在 Map 端做局部聚合、减少网络传输的组件是？",
+        "options": [
+          "Combiner",
+          "Partitioner",
+          "InputFormat",
+          "OutputFormat"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "Combiner 可在 Map 端做局部聚合，减少网络传输；分区由 Partitioner 负责，不是局部聚合。"
+      },
+      {
+        "type": "single",
+        "q": "关于 Reduce 任务，说法正确的是？",
+        "options": [
+          "每个作业都必须有 Reduce 阶段",
+          "Reduce 任务数只能由系统固定",
+          "可由用户参数指定，也允许没有 Reduce 阶段",
+          "Reduce 数量由 InputSplit 数量决定"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "Reduce 任务数由用户参数指定或系统默认；并非每个作业都必须有 Reduce 阶段。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Shuffle，说法正确的有？",
+        "options": [
+          "包括分区、排序、分组三个环节",
+          "分区按 key 分发到对应 Reduce 任务",
+          "排序保证相同 key 相邻",
+          "分组把相同 key 的 value 汇成集合"
+        ],
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explain": "四项都是 Shuffle 的职责：分区决定去向，排序让相同 key 相邻，分组把 value 汇成集合。"
+      },
+      {
+        "type": "multi",
+        "q": "下列场景中，适合使用 MapReduce 的有？",
+        "options": [
+          "大规模日志批处理统计",
+          "毫秒级在线查询",
+          "实时消息推送",
+          "海量历史数据的离线批量统计"
+        ],
+        "answer": [
+          0,
+          3
+        ],
+        "explain": "MapReduce 适合大规模批处理与离线统计；不适合毫秒级在线查询和实时推送，B、C 错。"
+      }
+    ]
+  },
+  {
+    "id": "hbase",
+    "no": 4,
+    "title": "HBase",
+    "short": "四元组 = 行键 + 列簇 + 列限定符 + 时间戳；Client 找 ZooKeeper，读写找 RegionServer",
+    "summary": "HBase 是构建在 HDFS 上的列式数据库：四元组定位单元格，行键按字典序，列簇是物理存储单位；RegionServer 维护 Region 并直接响应读写。",
+    "source": "复习指南 · 模块三 · HBase 数据模型与架构",
+    "cards": [
+      {
+        "q": "HBase 的四元组如何定位一个单元格？",
+        "a": "行键 RowKey + 列簇 Column Family + 列限定符 Qualifier + 时间戳 Timestamp；Cell 由四元组唯一确定，值以字节数组存储。"
+      },
+      {
+        "q": "行键、列簇、列限定符、时间戳各有什么特点？",
+        "a": "行键：唯一标识一行，按字典序排列；列簇：需预先定义，是物理存储单位；列限定符：列簇下的具体列，无需预先定义；时间戳：区分多版本数据，默认取最新版本。"
+      },
+      {
+        "q": "HBase 的概念视图与物理视图有什么区别？",
+        "a": "概念视图是稀疏、多维、面向列的表，同一行可有任意多列，空列不占空间；物理视图按列簇分别存储为不同的 StoreFile，同一列簇的数据在物理上存储在一起。"
+      },
+      {
+        "q": "HBase 的四类组件如何分工？",
+        "a": "Client：访问入口；ZooKeeper：维护集群状态、保存 HBase 元数据表位置、协助选主与故障发现；HMaster：管理表结构、Region 分配与 Schema 变更，不直接响应读写；RegionServer：维护 Region，响应客户端读写请求。"
+      },
+      {
+        "q": "客户端读写 HBase 的完整路径是什么？",
+        "a": "Client 先访问 ZooKeeper 定位元数据，再直接与 RegionServer 读写；HMaster 不直接响应读写请求。"
+      },
+      {
+        "q": "HBase 表如何划分 Region？适合什么场景？",
+        "a": "表按行键范围切分为多个 Region，由 RegionServer 负责维护；行键字典序决定数据的物理排列顺序。HBase 面向列、支持多版本，适合实时随机读写。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "HBase 单元格由行键、列簇、",
+        "answer": "列限定符",
+        "alts": [
+          "Qualifier",
+          "列限定符 Qualifier"
+        ],
+        "after": "和时间戳四元组唯一确定。",
+        "hint": "列簇下的具体列"
+      },
+      {
+        "before": "HBase 行键唯一标识一行，并按",
+        "answer": "字典序",
+        "alts": [
+          "字典"
+        ],
+        "after": "排列。",
+        "hint": "不是按数值大小"
+      },
+      {
+        "before": "HBase 中需要预先定义、并且是物理存储单位的是",
+        "answer": "列簇",
+        "alts": [
+          "列族",
+          "Column Family"
+        ],
+        "after": "。",
+        "hint": "四元组的第二个"
+      },
+      {
+        "before": "HBase 物理视图按",
+        "answer": "列簇",
+        "alts": [
+          "列族"
+        ],
+        "after": "分别存储为不同的 StoreFile。",
+        "hint": "同一列簇在物理上在一起"
+      },
+      {
+        "before": "HBase 中维护 Region 并直接响应客户端读写请求的是",
+        "answer": "RegionServer",
+        "alts": [
+          "Region Server"
+        ],
+        "after": "。",
+        "hint": "不是 HMaster"
+      },
+      {
+        "before": "HBase 客户端先访问",
+        "answer": "ZooKeeper",
+        "alts": [
+          "Zookeeper",
+          "ZK"
+        ],
+        "after": "定位元数据，再直接与 RegionServer 读写。",
+        "hint": "保存元数据表位置"
+      },
+      {
+        "before": "HMaster 负责管理表结构与",
+        "answer": "Region",
+        "after": "分配，不直接响应读写请求。",
+        "hint": "表按行键范围切出来的单元"
+      },
+      {
+        "before": "HBase 表按",
+        "answer": "行键",
+        "alts": [
+          "RowKey",
+          "Row Key"
+        ],
+        "after": "范围切分为多个 Region。",
+        "hint": "切分依据"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "下列不属于 HBase 四元组定位单元格要素的是？",
+        "options": [
+          "行键",
+          "列簇",
+          "时间戳",
+          "Region"
+        ],
+        "answer": [
+          3
+        ],
+        "explain": "四元组是行键 + 列簇 + 列限定符 + 时间戳；Region 是按行键范围切分出的数据分区，不是单元格定位要素。"
+      },
+      {
+        "type": "single",
+        "q": "关于 HBase 列簇与列限定符，说法正确的是？",
+        "options": [
+          "列簇和列限定符都必须预先定义",
+          "列簇需预先定义，且是物理存储单位",
+          "列限定符需预先定义，列簇不用",
+          "列簇就是行键的别名"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "列簇需预先定义，是物理存储单位；列限定符是列簇下的具体列，无需预先定义。"
+      },
+      {
+        "type": "single",
+        "q": "HBase 中维护 Region 并响应客户端读写请求的是？",
+        "options": [
+          "HMaster",
+          "ZooKeeper",
+          "RegionServer",
+          "NameNode"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "RegionServer 维护 Region 并响应客户端读写；HMaster 管表结构、Region 分配和 Schema 变更，不直接响应读写。"
+      },
+      {
+        "type": "single",
+        "q": "关于 HBase 的物理视图，说法正确的是？",
+        "options": [
+          "所有列的数据存在同一个文件中",
+          "按列簇分别存储为不同的 StoreFile",
+          "按行键范围存成不同文件",
+          "数据保存在本地文件系统而不是 HDFS"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "HBase 物理视图按列簇分别存储为不同的 StoreFile，同一列簇的数据物理上存储在一起；HBase 构建在 HDFS 上。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 HBase 客户端访问与组件分工，说法正确的有？",
+        "options": [
+          "Client 先访问 ZooKeeper 定位元数据",
+          "Client 定位元数据后直接与 RegionServer 读写",
+          "HMaster 直接响应每一次客户端读写请求",
+          "ZooKeeper 保存 HBase 元数据表位置并协助选主"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "explain": "HMaster 负责表结构、Region 分配与 Schema 变更，不直接响应读写，C 错；读写请求由 RegionServer 响应。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 HBase 数据模型与特点，说法正确的有？",
+        "options": [
+          "行键按字典序排列",
+          "时间戳区分多版本，默认取最新版本",
+          "概念视图稀疏，空列不占空间",
+          "只能做离线批处理，不支持随机读写"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "HBase 构建在 HDFS 上，面向列、支持多版本，适合实时随机读写，D 错。"
+      }
+    ]
+  },
+  {
+    "id": "hive",
+    "no": 5,
+    "title": "Hive",
+    "short": "接口 → Driver → Compiler → 执行引擎 → HDFS；Metastore 存元数据，HA 靠 ZooKeeper",
+    "summary": "Hive 把类 SQL 的 HiveQL 经 Driver、Compiler 转成 MapReduce/Tez/Spark 作业在 HDFS 上执行；Metastore 存元数据，Hive 本身不存数据。",
+    "source": "复习指南 · 模块四 · Hive 架构与辨析",
+    "cards": [
+      {
+        "q": "一条 HiveQL 从用户接口到 HDFS 的执行路径是什么？",
+        "a": "用户接口（CLI / JDBC / ODBC / HWI）→ Driver → Compiler（语法分析、生成执行计划）→ 执行引擎（MapReduce / Tez / Spark）→ HDFS。"
+      },
+      {
+        "q": "Hive 的 Metastore 存什么？Hive 自己存储数据吗？",
+        "a": "Metastore 存储表结构、字段类型、分区信息等元数据；Hive 本身不存储数据，数据实际存放在 HDFS 上。"
+      },
+      {
+        "q": "Hive HA 如何实现？有哪些常见误区？",
+        "a": "通过 ZooKeeper 协调多个 HiveServer 实例，客户端能感知可用节点，某实例失效时切换到其他实例。Hive HA 不依赖 HDFS 副本机制实现；查询结果也不是直接从内存返回、不访问 HDFS。"
+      },
+      {
+        "q": "内部表与外部表在删除时有什么区别？",
+        "a": "内部表（管理表）：删除表时，元数据与数据一起删除；外部表：删除表只删除元数据，HDFS 上的数据保留。"
+      },
+      {
+        "q": "Hive 分区表如何声明和加载数据？",
+        "a": "分区字段在建表时用 PARTITIONED BY 声明，数据按分区目录组织；加载数据时必须指定分区值，例如 class='1班'。"
+      },
+      {
+        "q": "Hive 与传统关系数据库有哪些区别？",
+        "a": "存储：Hive 用 HDFS，传统库用本地文件系统/存储引擎；查询延迟：Hive 较高、适合批处理，传统库低、适合交互式查询；主要场景：Hive 面向 OLAP 分析，传统库面向 OLTP 事务处理；事务：Hive 不支持完整行级事务更新，传统库支持完整 ACID 事务。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "一条 HiveQL 依次经过：用户接口 → Driver → ",
+        "answer": "Compiler",
+        "alts": [
+          "编译器"
+        ],
+        "after": " → 执行引擎。",
+        "hint": "语法分析、生成执行计划"
+      },
+      {
+        "before": "Hive 的",
+        "answer": "Metastore",
+        "after": "元数据仓库存储表结构、字段类型、分区信息等。",
+        "hint": "存的是元数据，不是数据本身"
+      },
+      {
+        "before": "Hive 本身不存储数据，数据实际存放在",
+        "answer": "HDFS",
+        "after": "上。",
+        "hint": "Hadoop 分布式文件系统"
+      },
+      {
+        "before": "HiveQL 查询延迟较高，面向",
+        "answer": "OLAP",
+        "alts": [
+          "联机分析处理"
+        ],
+        "after": "批处理分析。",
+        "hint": "与 OLTP 相对"
+      },
+      {
+        "before": "Hive HA 通过",
+        "answer": "ZooKeeper",
+        "alts": [
+          "Zookeeper",
+          "ZK"
+        ],
+        "after": "协调多个 HiveServer 实例，实现客户端故障切换。",
+        "hint": "协调选主与状态"
+      },
+      {
+        "before": "删除",
+        "answer": "外部",
+        "after": "表时只删除元数据，HDFS 上的数据保留。",
+        "hint": "与内部表（管理表）对比"
+      },
+      {
+        "before": "Hive 分区字段在建表时用",
+        "answer": "PARTITIONED BY",
+        "alts": [
+          "PARTITIONEDBY",
+          "partitioned by"
+        ],
+        "after": "声明。",
+        "hint": "建表 SQL 关键字"
+      },
+      {
+        "before": "Hive 的执行引擎可以是 MapReduce、Tez 或",
+        "answer": "Spark",
+        "after": "。",
+        "hint": "内存计算引擎"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "一条 HiveQL 的正确执行路径是？",
+        "options": [
+          "用户接口 → Driver → Compiler → 执行引擎 → HDFS",
+          "Driver → 用户接口 → HDFS → Compiler",
+          "HDFS → Compiler → 用户接口 → Driver",
+          "用户接口 → HDFS → 执行引擎 → Compiler"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "HiveQL 执行路径：用户接口（CLI/JDBC/ODBC/HWI）→ Driver → Compiler → 执行引擎（MapReduce/Tez/Spark）→ HDFS。"
+      },
+      {
+        "type": "single",
+        "q": "Hive 的 Metastore 存储的是什么？",
+        "options": [
+          "实际数据文件",
+          "表结构、字段类型、分区信息等元数据",
+          "HDFS 的数据块副本",
+          "YARN 的容器日志"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Metastore 是元数据仓库，存表结构、字段类型、分区信息等元数据；实际数据在 HDFS 上，Hive 本身不存数据。"
+      },
+      {
+        "type": "single",
+        "q": "关于 Hive 内部表与外部表，说法正确的是？",
+        "options": [
+          "删除内部表只删元数据，数据保留",
+          "删除外部表只删元数据，HDFS 数据保留",
+          "删除外部表时元数据和数据一起删除",
+          "内部表和外部表删表效果完全相同"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "内部表（管理表）删除时元数据与数据一起删除；外部表只删除元数据，HDFS 上的数据保留。"
+      },
+      {
+        "type": "single",
+        "q": "关于 Hive HA，说法正确的是？",
+        "options": [
+          "依赖 HDFS 副本机制实现",
+          "通过 ZooKeeper 协调多个 HiveServer，客户端可感知并切换可用节点",
+          "查询结果直接从内存返回，不需要访问 HDFS",
+          "只能部署一个 HiveServer 实例"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Hive HA 通过 ZooKeeper 协调多个 HiveServer 实例，某实例失效时客户端切换到其他实例；它不依赖 HDFS 副本机制，查询仍会访问 HDFS。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Hive 与传统关系数据库的区别，说法正确的有？",
+        "options": [
+          "Hive 的数据存储在 HDFS 上",
+          "Hive 查询延迟较高，适合批处理分析",
+          "传统关系数据库面向 OLTP 事务处理",
+          "Hive 支持完整的行级事务更新和 ACID 事务"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Hive 不支持完整的行级事务更新，面向 OLAP 批处理分析；传统关系数据库面向 OLTP，支持完整 ACID 事务，D 错。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Hive 架构与分区表，说法正确的有？",
+        "options": [
+          "执行引擎可以是 MapReduce、Tez 或 Spark",
+          "数据按分区目录组织",
+          "加载数据时必须指定分区值，如 class='1班'",
+          "分区字段是在加载数据时才用 PARTITIONED BY 声明"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "分区字段在建表时就用 PARTITIONED BY 声明，不是加载数据时才声明，D 错；加载时必须指定分区值。"
+      }
+    ]
+  },
+  {
+    "id": "spark",
+    "no": 6,
+    "title": "Spark RDD",
+    "short": "RDD 不可变、可分区、Lineage 容错、可缓存；Transformation 惰性，Action 触发；宽依赖切 Stage",
+    "summary": "Spark 以 RDD 为核心：转换算子惰性记录、行动算子触发执行；窄依赖可流水线计算，遇到宽依赖切分新 Stage，Stage 之间靠 Shuffle 传数据。",
+    "source": "复习指南 · 模块五 · Spark RDD 与依赖调度",
+    "cards": [
+      {
+        "q": "RDD 的四个核心特性是什么？",
+        "a": "不可变：RDD 一旦创建不可修改，只能通过转换生成新的 RDD；可分区：数据划分为多个 Partition 分布在集群中并行计算；Lineage 容错：记录生成过程的有向无环图，分区丢失时据此重算；可缓存：可缓存到内存或磁盘，避免重复计算，加速迭代。"
+      },
+      {
+        "q": "Transformation 与 Action 有什么区别？各举 3 个例子？",
+        "a": "Transformation（转换，惰性）：map、filter、flatMap、reduceByKey、join、keyBy 等，只记录计算逻辑，遇到 Action 才真正执行；Action（行动，触发执行）：count、collect、take、reduce、foreach、print 等，触发作业执行并返回结果或产生副作用。"
+      },
+      {
+        "q": "Spark 相对 MapReduce 的核心优势是什么？",
+        "a": "基于内存计算，迭代计算效率更高；运行速度快、易用性强、通用性强，支持多种部署模式。"
+      },
+      {
+        "q": "Spark 的四个生态组件分别负责什么？",
+        "a": "Spark SQL 处理结构化数据；Spark Streaming 做流计算；MLlib 做机器学习；GraphX 做图计算。"
+      },
+      {
+        "q": "窄依赖与宽依赖有什么区别？哪个是划分 Stage 的依据？",
+        "a": "窄依赖：父 RDD 的一个分区只被子 RDD 的一个分区依赖，可流水线计算，不产生 Shuffle；宽依赖：父 RDD 的一个分区被子 RDD 的多个分区依赖，必须 Shuffle，是划分新 Stage 的依据。"
+      },
+      {
+        "q": "Spark 的四级调度单位和 DAG 调度流程是什么？Stage 内与 Stage 间如何传数据？",
+        "a": "四级调度单位：Application → Job → Stage → Task。DAG 流程：根据依赖关系构建 DAG → 按宽依赖切分 Stage → 每个 Stage 含多个可并行 Task → DAG Scheduler 把 Stage 提交给 TaskScheduler。Stage 内任务可流水线执行，Stage 之间必须通过 Shuffle 传递数据。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "RDD 一旦创建就不可修改，只能通过转换生成新的 RDD，这体现了 RDD 的",
+        "answer": "不可变",
+        "after": "性。",
+        "hint": "四个特性之一"
+      },
+      {
+        "before": "Transformation 是",
+        "answer": "惰性",
+        "alts": [
+          "lazy"
+        ],
+        "after": "操作，只记录计算逻辑，遇到 Action 才真正执行。",
+        "hint": "不急着算"
+      },
+      {
+        "before": "Spark 中",
+        "answer": "宽",
+        "after": "依赖会产生 Shuffle，并作为划分新 Stage 的依据。",
+        "hint": "与窄依赖相对"
+      },
+      {
+        "before": "宽依赖中，父 RDD 的一个分区会被子 RDD 的",
+        "answer": "多",
+        "after": "个分区依赖。",
+        "hint": "窄依赖是一对一"
+      },
+      {
+        "before": "Spark 四级调度单位：Application → Job → ",
+        "answer": "Stage",
+        "after": " → Task。",
+        "hint": "按宽依赖切出来的阶段"
+      },
+      {
+        "before": "RDD 分区丢失时，可依据",
+        "answer": "Lineage",
+        "alts": [
+          "血缘"
+        ],
+        "after": "记录的重算过程恢复数据。",
+        "hint": "容错机制"
+      },
+      {
+        "before": "Spark 中",
+        "answer": "MLlib",
+        "alts": [
+          "Mllib"
+        ],
+        "after": "用于机器学习，GraphX 用于图计算。",
+        "hint": "Spark 的机器学习库"
+      },
+      {
+        "before": "DAG Scheduler 按宽依赖切分 Stage 后，把 Stage 提交给",
+        "answer": "TaskScheduler",
+        "alts": [
+          "Task Scheduler"
+        ],
+        "after": "。",
+        "hint": "任务调度器"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "下列算子中，属于 Action（行动算子）的是？",
+        "options": [
+          "map",
+          "filter",
+          "collect",
+          "flatMap"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "collect 是 Action，会触发作业执行并收集结果；map、filter、flatMap 都是 Transformation（惰性）。"
+      },
+      {
+        "type": "single",
+        "q": "Spark 中划分新 Stage 的依据是？",
+        "options": [
+          "窄依赖",
+          "宽依赖",
+          "Action 的数量",
+          "Partition 的大小"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "遇到宽依赖才划分新的 Stage；窄依赖可流水线执行，不产生 Shuffle，不是划分 Stage 的依据。"
+      },
+      {
+        "type": "single",
+        "q": "关于 RDD 的特性，说法错误的是？",
+        "options": [
+          "RDD 一旦创建就不可修改",
+          "RDD 可以划分为多个 Partition 并行计算",
+          "分区丢失时可依据 Lineage 重新计算",
+          "RDD 创建后可以原地任意修改数据"
+        ],
+        "answer": [
+          3
+        ],
+        "explain": "RDD 具有不可变性，创建后不能原地修改，只能通过转换生成新的 RDD，D 错。"
+      },
+      {
+        "type": "single",
+        "q": "Spark 相对 MapReduce 在迭代计算上效率更高的主要原因是？",
+        "options": [
+          "每次迭代都写回 HDFS 磁盘",
+          "基于内存计算，减少磁盘读写",
+          "不支持 DAG 调度",
+          "只能运行在单机模式"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Spark 基于内存计算，中间结果可缓存到内存或磁盘，避免反复读写磁盘，适合迭代计算。"
+      },
+      {
+        "type": "multi",
+        "q": "下列算子中，属于 Transformation（转换算子）的有？",
+        "options": [
+          "map",
+          "reduceByKey",
+          "collect",
+          "take"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "map、reduceByKey 是 Transformation，惰性记录计算逻辑；collect、take 是 Action，会触发执行。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Spark 依赖、Stage 与 DAG，说法正确的有？",
+        "options": [
+          "窄依赖不产生 Shuffle，可流水线计算",
+          "宽依赖必须 Shuffle",
+          "Stage 之间必须通过 Shuffle 传递数据",
+          "遇到窄依赖就划分新的 Stage"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "遇到宽依赖才划分新 Stage，不是窄依赖，D 错；Stage 内可流水线执行，Stage 间靠 Shuffle 传数据。"
+      }
+    ]
+  },
+  {
+    "id": "flink",
+    "no": 7,
+    "title": "Flink",
+    "short": "Watermark 管乱序与迟到，Checkpoint 管状态恢复；JobManager 协调，TaskManager 执行",
+    "summary": "Flink 是真正的流处理引擎：Watermark 处理事件时间与乱序数据，Checkpoint 周期性保存状态快照；JobManager 协调调度，TaskManager 执行算子。",
+    "source": "复习指南 · 模块六 · Flink 核心机制与架构",
+    "cards": [
+      {
+        "q": "Watermark 的作用是什么？它不解决什么问题？",
+        "a": "Watermark 衡量事件时间进展，处理乱序事件与迟到数据；它不解决数据倾斜或内存溢出。"
+      },
+      {
+        "q": "Checkpoint、State Backend、Savepoint 分别是什么？",
+        "a": "Checkpoint：周期性状态快照，故障发生时恢复到一致状态；State Backend：状态存储后端，决定状态与 Checkpoint 的存放方式；Savepoint：手动触发的状态快照，用于升级、迁移与运维。"
+      },
+      {
+        "q": "Flink 的 Exactly-Once 正确含义是什么？常见错误理解有哪些？",
+        "a": "即使发生故障，每条数据对状态的影响也只被计算一次。不是“每条数据只被处理一次”，也不是“系统只输出一次结果”；故障恢复时数据可能被重放，但 Checkpoint 保证状态不被重复更新。"
+      },
+      {
+        "q": "Flink 的主要特性有哪些？",
+        "a": "真正的流处理，支持事件时间语义，低延迟高吞吐；支持有状态计算与精确一次（Exactly-Once）一致性；故障自动恢复。"
+      },
+      {
+        "q": "JobManager、TaskManager、Client 的分工是什么？",
+        "a": "JobManager：协调分布式执行，负责任务调度与 Checkpoint 管理，可配置多实例实现高可用；TaskManager：执行数据流算子，承担具体计算任务，并向 JobManager 汇报状态；Client：只负责提交作业，不参与运行时调度。"
+      },
+      {
+        "q": "Flink 的技术栈自下而上分为哪四层？",
+        "a": "部署层：Standalone / YARN / Kubernetes；核心层：流式数据流引擎；API 层：DataStream / DataSet API；库/应用层：SQL / CEP / ML / Gelly。"
+      }
+    ],
+    "cloze": [
+      {
+        "before": "Flink 中",
+        "answer": "Watermark",
+        "alts": [
+          "水位线"
+        ],
+        "after": "用于衡量事件时间进展，处理乱序事件和迟到数据。",
+        "hint": "不是 Checkpoint"
+      },
+      {
+        "before": "Flink 的",
+        "answer": "Checkpoint",
+        "alts": [
+          "检查点"
+        ],
+        "after": "是周期性状态快照，故障时用于恢复到一致状态。",
+        "hint": "自动、周期性"
+      },
+      {
+        "before": "Flink 中手动触发、用于升级、迁移与运维的状态快照是",
+        "answer": "Savepoint",
+        "alts": [
+          "保存点"
+        ],
+        "after": "。",
+        "hint": "手动触发"
+      },
+      {
+        "before": "Flink 的",
+        "answer": "State Backend",
+        "alts": [
+          "状态后端",
+          "StateBackend"
+        ],
+        "after": "决定状态和 Checkpoint 的存放方式。",
+        "hint": "状态存储后端"
+      },
+      {
+        "before": "Exactly-Once 指故障时每条数据对",
+        "answer": "状态",
+        "after": "的影响也只被计算一次。",
+        "hint": "不是“只处理一次”"
+      },
+      {
+        "before": "Flink 中负责协调分布式执行、任务调度与 Checkpoint 管理的是",
+        "answer": "JobManager",
+        "after": "。",
+        "hint": "可以多实例高可用"
+      },
+      {
+        "before": "Flink 中执行数据流算子、向 JobManager 汇报状态的是",
+        "answer": "TaskManager",
+        "after": "。",
+        "hint": "真正执行算子的组件"
+      },
+      {
+        "before": "Flink 中 Client 只负责",
+        "answer": "提交",
+        "after": "作业，不参与运行时调度。",
+        "hint": "提交完就退出"
+      }
+    ],
+    "quiz": [
+      {
+        "type": "single",
+        "q": "Flink 中用于衡量事件时间进展、处理乱序事件与迟到数据的是？",
+        "options": [
+          "Checkpoint",
+          "Watermark",
+          "Savepoint",
+          "State Backend"
+        ],
+        "answer": [
+          1
+        ],
+        "explain": "Watermark 衡量事件时间进展，处理乱序与迟到数据；Checkpoint 是状态快照，Savepoint 是手动快照，State Backend 决定状态存放方式。"
+      },
+      {
+        "type": "single",
+        "q": "关于 Flink 的 Exactly-Once，理解正确的是？",
+        "options": [
+          "每条数据只被处理一次",
+          "系统只输出一次结果",
+          "故障时每条数据对状态的影响只被计算一次",
+          "故障恢复后数据绝对不会被重放"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "Exactly-Once 指即使发生故障，每条数据对状态的影响也只被计算一次。故障恢复时数据可能被重放，但 Checkpoint 保证状态不重复更新；它不是“只处理一次”或“只输出一次”。"
+      },
+      {
+        "type": "single",
+        "q": "Flink 中负责执行数据流算子、并向 JobManager 汇报状态的是？",
+        "options": [
+          "Client",
+          "JobManager",
+          "TaskManager",
+          "ResourceManager"
+        ],
+        "answer": [
+          2
+        ],
+        "explain": "TaskManager 执行数据流算子并汇报状态；JobManager 负责协调、调度与 Checkpoint 管理；Client 只提交作业。"
+      },
+      {
+        "type": "single",
+        "q": "Flink 技术栈自下而上的正确顺序是？",
+        "options": [
+          "部署层 → 核心层 → API 层 → 库/应用层",
+          "核心层 → 部署层 → API 层 → 库/应用层",
+          "库/应用层 → API 层 → 核心层 → 部署层",
+          "API 层 → 核心层 → 部署层 → 库/应用层"
+        ],
+        "answer": [
+          0
+        ],
+        "explain": "自下而上：部署层（Standalone/YARN/Kubernetes）→ 核心层（流式数据流引擎）→ API 层（DataStream/DataSet API）→ 库/应用层（SQL/CEP/ML/Gelly）。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Flink 的状态与容错，说法正确的有？",
+        "options": [
+          "Checkpoint 是周期性状态快照，故障时恢复到一致状态",
+          "State Backend 决定状态与 Checkpoint 的存放方式",
+          "Savepoint 是手动触发的状态快照，用于升级、迁移与运维",
+          "Watermark 用于解决数据倾斜和内存溢出"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Watermark 解决的是乱序事件与迟到数据的事件时间处理，不是数据倾斜或内存溢出，D 错。"
+      },
+      {
+        "type": "multi",
+        "q": "关于 Flink 的架构与组件分工，说法正确的有？",
+        "options": [
+          "JobManager 负责协调分布式执行、任务调度与 Checkpoint 管理",
+          "TaskManager 执行数据流算子并向 JobManager 汇报状态",
+          "Client 只负责提交作业，不参与运行时调度",
+          "Client 直接执行数据流算子并管理 Checkpoint"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explain": "Client 只提交作业，不参与运行时调度，也不执行算子和管理 Checkpoint，D 错；JobManager 和 TaskManager 可以是多实例以支持高可用。"
+      }
+    ]
+  }
+];
+const KP_VIDEO = {
+  "voice": "zh-CN-YunxiNeural",
+  "modules": [
+    {
+      "id": "hadoop",
+      "no": 1,
+      "title": "Hadoop 生态",
+      "short": "HDFS 存、YARN 管、MapReduce 算、HBase 列式库",
+      "src": "videos/kp/01-hadoop.mp4",
+      "subtitle": "videos/kp/01-hadoop.srt",
+      "poster": "videos/posters/kp-01-hadoop.png",
+      "burned": true,
+      "duration": 404.2,
+      "scenes": 9,
+      "sections": [
+        {
+          "heading": "Hadoop 生态",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "四大核心组件：存、管、算、库",
+          "t": 31.7,
+          "kind": "points"
+        },
+        {
+          "heading": "Hive 和 Spark 放在哪儿？",
+          "t": 83.37,
+          "kind": "points"
+        },
+        {
+          "heading": "YARN：资源管理和计算框架解耦",
+          "t": 129.88,
+          "kind": "points"
+        },
+        {
+          "heading": "三种安装模式：从单机到完全分布式",
+          "t": 170.8,
+          "kind": "flow"
+        },
+        {
+          "heading": "Hadoop 的强项和短板",
+          "t": 214.81,
+          "kind": "points"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 256.16,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 304.01,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 356.09,
+          "kind": "recap"
+        }
+      ]
+    },
+    {
+      "id": "hdfs",
+      "no": 2,
+      "title": "HDFS",
+      "short": "NameNode 管元数据，DataNode 存 Block；默认 128MB、3 副本、流水线写",
+      "src": "videos/kp/02-hdfs.mp4",
+      "subtitle": "videos/kp/02-hdfs.srt",
+      "poster": "videos/posters/kp-02-hdfs.png",
+      "burned": true,
+      "duration": 408.9,
+      "scenes": 9,
+      "sections": [
+        {
+          "heading": "HDFS",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "NameNode 与 DataNode 怎么分工？",
+          "t": 35.13,
+          "kind": "table"
+        },
+        {
+          "heading": "写文件四步：分配 → 流水线 → 复制 → 确认",
+          "t": 83.66,
+          "kind": "flow"
+        },
+        {
+          "heading": "Block、副本与机架感知",
+          "t": 135.69,
+          "kind": "points"
+        },
+        {
+          "heading": "SecondaryNameNode 不是热备！",
+          "t": 190.48,
+          "kind": "points"
+        },
+        {
+          "heading": "读文件、心跳与容错",
+          "t": 236.13,
+          "kind": "points"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 284.7,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 328.91,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 364.33,
+          "kind": "recap"
+        }
+      ]
+    },
+    {
+      "id": "mapreduce",
+      "no": 3,
+      "title": "MapReduce",
+      "short": "InputSplit → Map → Shuffle → Reduce；Shuffle = 分区 → 排序 → 分组",
+      "src": "videos/kp/03-mapreduce.mp4",
+      "subtitle": "videos/kp/03-mapreduce.srt",
+      "poster": "videos/posters/kp-03-mapreduce.png",
+      "burned": true,
+      "duration": 438.7,
+      "scenes": 10,
+      "sections": [
+        {
+          "heading": "MapReduce",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "作业四阶段：切片 → Map → Shuffle → Reduce",
+          "t": 29.11,
+          "kind": "flow"
+        },
+        {
+          "heading": "Map 任务数由 InputSplit 决定",
+          "t": 80.23,
+          "kind": "points"
+        },
+        {
+          "heading": "Shuffle 三步：分区 → 排序 → 分组",
+          "t": 122.08,
+          "kind": "flow"
+        },
+        {
+          "heading": "Combiner：Map 端的“迷你 Reduce”",
+          "t": 170.87,
+          "kind": "points"
+        },
+        {
+          "heading": "Reduce 不是每个作业都必须有",
+          "t": 220.45,
+          "kind": "points"
+        },
+        {
+          "heading": "MapReduce 适合什么、不适合什么？",
+          "t": 263.74,
+          "kind": "table"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 306.46,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 350.26,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 393.48,
+          "kind": "recap"
+        }
+      ]
+    },
+    {
+      "id": "hbase",
+      "no": 4,
+      "title": "HBase",
+      "short": "四元组 = 行键 + 列簇 + 列限定符 + 时间戳；Client 找 ZooKeeper，读写找 RegionServer",
+      "src": "videos/kp/04-hbase.mp4",
+      "subtitle": "videos/kp/04-hbase.srt",
+      "poster": "videos/posters/kp-04-hbase.png",
+      "burned": true,
+      "duration": 431.8,
+      "scenes": 9,
+      "sections": [
+        {
+          "heading": "HBase",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "四元组：唯一确定一个单元格",
+          "t": 36.26,
+          "kind": "table"
+        },
+        {
+          "heading": "稀疏、多版本、按列簇存",
+          "t": 87.79,
+          "kind": "points"
+        },
+        {
+          "heading": "读写路径：先找 ZooKeeper，再找 RegionServer",
+          "t": 137.01,
+          "kind": "flow"
+        },
+        {
+          "heading": "Client、ZooKeeper、HMaster、RegionServer",
+          "t": 191.49,
+          "kind": "table"
+        },
+        {
+          "heading": "Region 与 HBase 的适用场景",
+          "t": 241.24,
+          "kind": "points"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 293.17,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 339.63,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 387.63,
+          "kind": "recap"
+        }
+      ]
+    },
+    {
+      "id": "hive",
+      "no": 5,
+      "title": "Hive",
+      "short": "接口 → Driver → Compiler → 执行引擎 → HDFS；Metastore 存元数据，HA 靠 ZooKeeper",
+      "src": "videos/kp/05-hive.mp4",
+      "subtitle": "videos/kp/05-hive.srt",
+      "poster": "videos/posters/kp-05-hive.png",
+      "burned": true,
+      "duration": 482.4,
+      "scenes": 10,
+      "sections": [
+        {
+          "heading": "Hive",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "一条 HiveQL 的执行路径",
+          "t": 31.03,
+          "kind": "flow"
+        },
+        {
+          "heading": "组件与元数据：谁存什么？",
+          "t": 84.48,
+          "kind": "table"
+        },
+        {
+          "heading": "内部表 vs 外部表：只看删表时",
+          "t": 133.32,
+          "kind": "table"
+        },
+        {
+          "heading": "分区表：PARTITIONED BY 建表就声明",
+          "t": 182.54,
+          "kind": "points"
+        },
+        {
+          "heading": "Hive 与传统关系数据库的区别",
+          "t": 233.8,
+          "kind": "points"
+        },
+        {
+          "heading": "Hive HA：靠 ZooKeeper 协调，不是 HDFS 副本",
+          "t": 292.09,
+          "kind": "points"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 338.62,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 389.71,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 432.0,
+          "kind": "recap"
+        }
+      ]
+    },
+    {
+      "id": "spark",
+      "no": 6,
+      "title": "Spark RDD",
+      "short": "RDD 不可变、可分区、Lineage 容错、可缓存；Transformation 惰性，Action 触发；宽依赖切 Stage",
+      "src": "videos/kp/06-spark.mp4",
+      "subtitle": "videos/kp/06-spark.srt",
+      "poster": "videos/posters/kp-06-spark.png",
+      "burned": true,
+      "duration": 484.6,
+      "scenes": 10,
+      "sections": [
+        {
+          "heading": "Spark RDD",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "RDD 的四个核心特性",
+          "t": 30.86,
+          "kind": "points"
+        },
+        {
+          "heading": "Transformation 与 Action 的区别",
+          "t": 86.85,
+          "kind": "table"
+        },
+        {
+          "heading": "从 DAG 到 Task：调度流程四步",
+          "t": 141.47,
+          "kind": "flow"
+        },
+        {
+          "heading": "窄依赖 vs 宽依赖：谁切 Stage？",
+          "t": 195.85,
+          "kind": "table"
+        },
+        {
+          "heading": "四级调度单位与 Stage 数据传输",
+          "t": 243.58,
+          "kind": "points"
+        },
+        {
+          "heading": "Spark 的四大模块和优势",
+          "t": 292.54,
+          "kind": "points"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 343.51,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 393.79,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 436.6,
+          "kind": "recap"
+        }
+      ]
+    },
+    {
+      "id": "flink",
+      "no": 7,
+      "title": "Flink",
+      "short": "Watermark 管乱序与迟到，Checkpoint 管状态恢复；JobManager 协调，TaskManager 执行",
+      "src": "videos/kp/07-flink.mp4",
+      "subtitle": "videos/kp/07-flink.srt",
+      "poster": "videos/posters/kp-07-flink.png",
+      "burned": true,
+      "duration": 504.8,
+      "scenes": 10,
+      "sections": [
+        {
+          "heading": "Flink",
+          "t": 0.0,
+          "kind": "cover"
+        },
+        {
+          "heading": "Watermark：跟事件时间、乱序和迟到有关",
+          "t": 33.29,
+          "kind": "points"
+        },
+        {
+          "heading": "Checkpoint、Savepoint、State Backend",
+          "t": 83.76,
+          "kind": "table"
+        },
+        {
+          "heading": "Checkpoint 怎么做一致性快照？",
+          "t": 139.73,
+          "kind": "flow"
+        },
+        {
+          "heading": "Exactly-Once 保证的是“状态影响只算一次”",
+          "t": 194.47,
+          "kind": "points"
+        },
+        {
+          "heading": "JobManager、TaskManager、Client 怎么分工？",
+          "t": 244.68,
+          "kind": "table"
+        },
+        {
+          "heading": "Flink 技术栈：自下而上四层",
+          "t": 295.15,
+          "kind": "flow"
+        },
+        {
+          "heading": "五个最容易选错的点",
+          "t": 350.23,
+          "kind": "traps"
+        },
+        {
+          "heading": "随堂自测：3 道题检验一下",
+          "t": 397.15,
+          "kind": "quiz"
+        },
+        {
+          "heading": "本章一页纸复盘",
+          "t": 447.98,
+          "kind": "recap"
+        }
+      ]
+    }
+  ],
+  "order": [
+    "hadoop",
+    "hdfs",
+    "mapreduce",
+    "hbase",
+    "hive",
+    "spark",
+    "flink"
+  ]
+};
+
+const STORE_KEY = 'bigdata_bigq_progress_v1';
+let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}};
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if(raw){ const parsed = JSON.parse(raw); if(parsed && typeof parsed === 'object'){ store = Object.assign(store, parsed); } }
+} catch(e) {}
+['mastered','clozeDone','writeDone','recallDone','wrong'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
+function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) {} }
+function markMastered(id){ if(!store.mastered[id]){ store.mastered[id] = true; saveStore(); } }
+
+const KP_KEY = 'bigdata_kp_progress_v1';
+let kp = {cards:{}, cloze:{}, quizBest:{}};
+try {
+  const raw = localStorage.getItem(KP_KEY);
+  if(raw){ const parsed = JSON.parse(raw); if(parsed && typeof parsed === 'object'){ kp = Object.assign(kp, parsed); } }
+} catch(e) {}
+['cards','cloze','quizBest'].forEach(k => { if(!kp[k] || typeof kp[k] !== 'object') kp[k] = {}; });
+function saveKp(){ try { localStorage.setItem(KP_KEY, JSON.stringify(kp)); } catch(e) {} }
+
+let ui = {key:'', qi:0, mode:'learn', step:-1, auto:false, timer:null, clozeVals:[], clozeRes:null, puzzle:null,
+  writeText:'', writeRes:null, writeHint:false, writeReveal:false,
+  recallVals:[], recallRes:null, recallHint:false};
+let kpUi = {key:'', renderedKey:'', mi:0, mode:'cards', flipped:false, cardQueue:[], cardDone:false,
+  clozeVals:[], clozeRes:null, quiz:null};
+let speechToken = 0;
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function go(hash){
+  if(location.hash === hash){ route(); } else { location.hash = hash; }
+}
+window.go = go;
+function openMode(qi, mode){ go('#/q/' + qi + '/' + mode); }
+window.openMode = openMode;
+
+function updateNav(){
+  const h = location.hash || '#/';
+  const map = {'nav-home': h === '#/', 'nav-kp': h === '#/kp' || h.startsWith('#/kp/'), 'nav-cram': h.startsWith('#/cram'), 'nav-videos': h.startsWith('#/videos')};
+  Object.keys(map).forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle('active', map[id]); });
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function hideToast(){
+  clearTimeout(toast._t);
+  const el = document.getElementById('toast');
+  if(el) el.classList.remove('show');
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(Number(sec) || 0));
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+function seekVideo(id, t, play){
+  const v = document.getElementById(id);
+  if(!v) return;
+  try { v.currentTime = Number(t) || 0; } catch(e) {}
+  if(play){ const p = v.play(); if(p && p.catch){ p.catch(() => {}); } }
+  v.scrollIntoView({behavior:'smooth', block:'center'});
+}
+window.seekVideo = seekVideo;
+function selectKpVideo(mi, t, play){
+  const v = document.getElementById('kpPlayer');
+  const m = (KP_VIDEO && KP_VIDEO.modules) ? KP_VIDEO.modules[mi] : null;
+  if(!v || !m) return;
+  if(v.getAttribute('data-src') !== m.src){
+    v.setAttribute('data-src', m.src);
+    v.poster = m.poster || '';
+    v.src = m.src;
+    v.load();
+  }
+  const title = document.getElementById('kpVideoTitle');
+  if(title) title.textContent = '0' + m.no + ' · ' + m.title + '　约 ' + fmtTime(m.duration) + ' · ' + m.scenes + ' 个知识点场景';
+  const dl = document.getElementById('kpVideoSrt');
+  if(dl) dl.href = m.subtitle || '';
+  const secs = document.getElementById('kpVideoSections');
+  if(secs){
+    secs.innerHTML = (m.sections || []).map(s =>
+      `<button class="chapter-main kp-sec" onclick="seekVideo('kpPlayer', ${s.t}, true)"><b>${fmtTime(s.t)}</b><span>${esc(s.heading)}</span></button>`
+    ).join('');
+  }
+  document.querySelectorAll('.kp-video-card').forEach((el, i) => el.classList.toggle('active', i === mi));
+  const doSeek = () => {
+    try { v.currentTime = Number(t) || 0; } catch(e) {}
+    if(play){ const p = v.play(); if(p && p.catch){ p.catch(() => {}); } }
+  };
+  if(v.readyState >= 1) doSeek(); else v.addEventListener('loadedmetadata', doSeek, {once: true});
+  v.scrollIntoView({behavior:'smooth', block:'center'});
+}
+window.selectKpVideo = selectKpVideo;
+
+function stopSpeech(){
+  speechToken++;
+  ui.auto = false;
+  if(ui.timer){ clearTimeout(ui.timer); ui.timer = null; }
+  if('speechSynthesis' in window){ try { window.speechSynthesis.cancel(); } catch(e) {} }
+}
+function speak(text, onEnd){
+  const my = ++speechToken;
+  if(!('speechSynthesis' in window)){
+    if(onEnd){ ui.timer = setTimeout(() => { if(my === speechToken && onEnd) onEnd(); }, 5500); }
+    return;
+  }
+  try { window.speechSynthesis.cancel(); } catch(e) {}
+  const u = new SpeechSynthesisUtterance(String(text));
+  u.lang = 'zh-CN';
+  u.rate = 1.05;
+  let done = false;
+  const finish = () => {
+    if(done) return;
+    done = true;
+    if(my === speechToken && onEnd) onEnd();
+  };
+  u.onend = finish;
+  u.onerror = finish;
+  const est = Math.min(45000, 6000 + String(text).length * 220);
+  ui.timer = setTimeout(finish, est);
+  try { window.speechSynthesis.speak(u); } catch(e) { finish(); }
+}
+
+/* ---------- Dashboard ---------- */
+function masteredCount(){ return QUESTIONS.filter(q => store.mastered[q.id]).length; }
+
+function renderHome(){
+  const n = masteredCount();
+  const pct = Math.round(n / QUESTIONS.length * 100);
+  const kt = kpTotals();
+  const kpCards = KP_MODULES.map((m, i) => {
+    const s = kpModuleStats(m);
+    const bestTxt = s.best ? s.best.score + '/' + s.quizTotal : '未测';
+    return `<article class="kp-card ${s.complete ? 'mastered' : ''}">
+      <div class="qcard-top">
+        <span class="qno">模块 0${m.no}</span><span class="qtitle">${esc(m.title)}</span>
+        ${s.complete ? '<span class="pill ok">已通关</span>' : ''}
+      </div>
+      <div class="qshort">${esc(m.short)}</div>
+      <p class="qtask">${esc(m.summary)}</p>
+      <div class="kp-mini"><span>抽认卡 <b>${s.cardDone}/${s.cardTotal}</b></span><span>挖空 <b>${s.clozeDone}/${s.clozeTotal}</b></span><span>小测 <b>${esc(bestTxt)}</b></span></div>
+      <div class="qcard-actions">
+        <button class="btn primary sm" onclick="openKp(${i},'cards')">抽认卡</button>
+        <button class="btn sm" onclick="openKp(${i},'cloze')">挖空速记</button>
+        <button class="btn sm" onclick="openKp(${i},'quiz')">章节小测</button>
+      </div>
+    </article>`;
+  }).join('');
+  const cards = QUESTIONS.map((q, i) => {
+    const ok = !!store.mastered[q.id];
+    const taskShort = q.task.length > 68 ? q.task.slice(0, 68) + '…' : q.task;
+    return `<article class="qcard ${ok ? 'mastered' : ''}">
+      <div class="qcard-top">
+        <span class="qno">0${q.no}</span><span class="qtitle">${esc(q.title)}</span>
+        ${ok ? '<span class="pill ok">已掌握</span>' : ''}
+      </div>
+      <div class="qshort">${esc(q.short)}</div>
+      <p class="qtask">${esc(taskShort)}</p>
+      <div class="chips">${q.triggers.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+      <div class="qcard-actions">
+        <button class="btn primary sm" onclick="openMode(${i},'learn')">逐步讲解</button>
+        <button class="btn sm" onclick="openMode(${i},'cloze')">挖空默写</button>
+        <button class="btn sm" onclick="openMode(${i},'recall')">逐行默写</button>
+        <button class="btn sm" onclick="openMode(${i},'write')">白纸默写</button>
+        <button class="btn sm" onclick="openMode(${i},'puzzle')">顺序拼图</button>
+      </div>
+      <div class="qcard-links"><a href="#/q/${i}/video">看本题视频</a></div>
+    </article>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <section class="hero">
+      <span class="eyebrow">综合应用题 · 6 题 × 5 分 = 30 分</span>
+      <h1>六大题，<span class="grad">五步背下来</span></h1>
+      <p class="sub">看逐步讲解 → 挖空默写 → 逐行默写 → 白纸默写 → 顺序拼图。覆盖 HDFS、HBase、HiveQL、MapReduce、Spark、Flink 六个高频综合题，全部基于模拟卷 A 标准答案整理。</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="randomLearn()">随机抽一题</button>
+        <button class="btn" onclick="go('#/kp')">知识点速记 · 选择题</button>
+        <button class="btn" onclick="go('#/cram')">考前速记</button>
+        <button class="btn ghost" onclick="go('#/videos')">看讲解视频</button>
+        <button class="btn ghost" onclick="resetProgress()">清空进度</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${n} / ${QUESTIONS.length}</b><span>已掌握题目</span></div>
+        <div class="stat"><b>${pct}%</b><span>学习进度</span></div>
+        <div class="stat"><b>6 题</b><span>口诀 + 模板 + 易错点</span></div>
+      </div>
+      <div class="progress-line"><i style="width:${pct}%"></i></div>
+      <div class="kp-banner">
+        <div>
+          <span class="eyebrow">选择题 50 分 · 七大模块</span>
+          <h2>看不进书？用「抽认卡 + 挖空 + 章节小测」背知识点</h2>
+          <p>覆盖 Hadoop 生态、HDFS、MapReduce、HBase、Hive、Spark、Flink。先回忆再看答案，背完马上做题。已会抽认卡 ${kt.cardsDone}/${kt.cards} · 挖空写对 ${kt.clozeDone}/${kt.cloze} · 已测 ${kt.quizDone}/${KP_MODULES.length} 章。</p>
+        </div>
+        <div class="kp-banner-actions">
+          <button class="btn primary" onclick="go('#/kp')">进入知识点速记</button>
+          <button class="btn" onclick="openKp(0,'cards')">从模块一开始</button>
+        </div>
+      </div>
+    </section>
+    <div class="section-title"><h2>选择题知识点 · 七大模块</h2><span class="mini">建议每天 2 章：抽认卡 → 挖空 → 小测 → 错题回看</span></div>
+    <section class="kp-grid">${kpCards}</section>
+    <div class="section-title"><h2>综合应用题 · 选择一道大题开始</h2><span class="mini">先背口诀，再逐级默写，最后练顺序</span></div>
+    <section class="cards">${cards}</section>
+    <div class="footer">离线可用 · 进度保存在本机浏览器 · 完整视频在 videos/六大综合题详解.mp4</div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function randomLearn(){
+  const i = Math.floor(Math.random() * QUESTIONS.length);
+  openMode(i, 'learn');
+  toast('随机抽到：第 ' + (i + 1) + ' 题 ' + QUESTIONS[i].title);
+}
+function resetProgress(){
+  if(!confirm('确定清空已掌握进度、知识点记录和错题记录吗？')) return;
+  store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}};
+  saveStore();
+  kp = {cards:{}, cloze:{}, quizBest:{}};
+  saveKp();
+  renderHome();
+  toast('进度已清空');
+}
+
+/* ---------- Question page ---------- */
+function renderQuestion(qi, mode){
+  const q = QUESTIONS[qi];
+  ui.qi = qi;
+  ui.mode = mode;
+  const key = qi + ':' + mode;
+  if(ui.key !== key){
+    stopSpeech();
+    ui.key = key;
+    ui.step = -1;
+    ui.auto = false;
+    ui.clozeVals = [];
+    ui.clozeRes = null;
+    ui.puzzle = null;
+    ui.writeText = '';
+    ui.writeRes = null;
+    ui.writeHint = false;
+    ui.writeReveal = false;
+    ui.recallVals = [];
+    ui.recallRes = null;
+    ui.recallHint = false;
+    if(mode === 'cloze'){ ui.clozeVals = Array(q.cloze.length).fill(''); }
+    if(mode === 'puzzle'){ startPuzzleData(q); }
+    if(mode === 'recall'){ ui.recallVals = q.steps.map(() => ''); }
+  }
+  const mastered = !!store.mastered[q.id];
+  const tabs = [
+    ['learn', '逐步讲解'],
+    ['cloze', '挖空默写'],
+    ['recall', '逐行默写'],
+    ['write', '白纸默写'],
+    ['puzzle', '顺序拼图'],
+    ['video', '讲解视频']
+  ].map(([m, label]) => `<button class="tab ${mode === m ? 'active' : ''}" onclick="openMode(${qi},'${m}')">${label}</button>`).join('');
+
+  let body = '';
+  if(mode === 'learn') body = learnHTML(q);
+  else if(mode === 'cloze') body = clozeHTML(q);
+  else if(mode === 'recall') body = recallHTML(q);
+  else if(mode === 'write') body = writeHTML(q);
+  else if(mode === 'puzzle') body = puzzleHTML(q);
+  else body = videoHTML(q);
+
+  document.getElementById('app').innerHTML = `
+    <a class="back" href="#/">← 返回首页</a>
+    <section class="qhead">
+      <h1><span class="qno">0${q.no}</span>${esc(q.title)} ${mastered ? '<span class="pill ok">已掌握</span>' : ''}</h1>
+      <div class="qshort">${esc(q.short)}</div>
+      <div class="qtaskbox"><b>题干：</b>${esc(q.task)}</div>
+      <div class="tabs">${tabs}</div>
+    </section>
+    ${body}
+  `;
+  if(mode === 'video'){
+    const v = document.getElementById('qPlayer');
+    const start = (BIG_VIDEO.chapters && BIG_VIDEO.chapters[q.id]) || 0;
+    if(v){
+      const seek = () => { try { v.currentTime = start; } catch(e) {} };
+      if(v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, {once:true});
+    }
+  }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Learn mode ---------- */
+function currentLearnText(q){
+  return ui.step < 0 ? q.intro.say : q.steps[ui.step].say;
+}
+function learnHTML(q){
+  const total = q.steps.length;
+  const step = ui.step;
+  let codeHTML = '';
+  let stepObj = null;
+  let lines = [];
+  let curStart = -1, curCount = 0;
+
+  if(step < 0){
+    stepObj = {title:'题目速览', note:q.intro.note, lines:[]};
+    const road = q.steps.map((s, i) => `<div class="road-item"><span class="rn">${i + 1}</span><span>${esc(s.title)}</span></div>`).join('');
+    codeHTML = `<div class="code-shell roadmap-shell">
+      <div style="padding:12px 14px 2px;color:var(--dim);font-size:12.5px">本题步骤地图（按顺序记）</div>
+      <div class="roadmap">${road}</div>
+    </div>`;
+  } else {
+    for(let i = 0; i <= step; i++){
+      const s = q.steps[i];
+      if(i === step){ curStart = lines.length; curCount = s.lines.length; }
+      lines.push(...s.lines);
+    }
+    stepObj = q.steps[step];
+    codeHTML = `<div class="code-shell">${lines.map((ln, i) => {
+      const hl = (i >= curStart && i < curStart + curCount) ? ' hl' : '';
+      return `<div class="code-line${hl}"><span class="ln">${String(i + 1).padStart(2, '0')}</span><span class="code">${esc(ln)}</span></div>`;
+    }).join('')}</div>`;
+  }
+
+  const dots = q.steps.map((s, i) => `<button class="dot ${i === step ? 'cur' : ''} ${i < step ? 'done' : ''}" onclick="jumpStep(${i})" title="${esc(s.title)}">${i + 1}</button>`).join('');
+  const isLast = step >= total - 1;
+  const k = step < 0 ? '总览' : `第 ${step + 1} / ${total} 步`;
+  const pitfallHTML = (step >= 0 && stepObj.lines.length === 0) ? `<ul class="pitfalls">${q.pitfalls.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
+
+  return `
+    <div class="learn-grid">
+      <section class="panel">
+        <div class="panel-title"><span>${step < 0 ? '步骤地图' : '参考代码（逐步出现）'}</span><span class="mini">${esc(q.mnemonic)}</span></div>
+        ${codeHTML}
+        <div class="steps-dots">${dots}</div>
+      </section>
+      <aside class="panel side-panel">
+        <div class="kicker">${k}</div>
+        <h3>${esc(stepObj.title)}</h3>
+        <p class="note">${esc(stepObj.note)}</p>
+        ${pitfallHTML}
+        <div class="controls">
+          <button class="btn" onclick="learnPrev()" ${step <= -1 ? 'disabled' : ''}>上一步</button>
+          <button class="btn primary" onclick="learnNext()">${step < 0 ? '开始讲解' : (isLast ? '重新开始' : '下一步')}</button>
+          <button class="btn" onclick="toggleAuto()">${ui.auto ? '停止播放' : '自动播放'}</button>
+          <button class="btn ghost" onclick="speakCurrent()">朗读本步</button>
+        </div>
+        <p class="mini" style="margin:12px 0 0">自动播放会调用浏览器语音朗读；如果设备没有中文语音，会按固定节奏翻页。也可以直接看下方视频。</p>
+      </aside>
+    </div>
+  `;
+}
+function learnNext(){
+  const q = QUESTIONS[ui.qi];
+  stopSpeech();
+  if(ui.step >= q.steps.length - 1) ui.step = -1;
+  else ui.step++;
+  renderQuestion(ui.qi, 'learn');
+}
+function learnPrev(){
+  if(ui.step <= -1) return;
+  stopSpeech();
+  ui.step--;
+  renderQuestion(ui.qi, 'learn');
+}
+function jumpStep(i){
+  stopSpeech();
+  ui.step = i;
+  renderQuestion(ui.qi, 'learn');
+}
+function speakCurrent(){
+  const q = QUESTIONS[ui.qi];
+  stopSpeech();
+  renderQuestion(ui.qi, 'learn');
+  speak(currentLearnText(q));
+}
+function toggleAuto(){
+  if(ui.auto){
+    stopSpeech();
+    renderQuestion(ui.qi, 'learn');
+    return;
+  }
+  ui.auto = true;
+  renderQuestion(ui.qi, 'learn');
+  playCurrentAndAdvance();
+}
+function playCurrentAndAdvance(){
+  if(!ui.auto) return;
+  const qi = ui.qi;
+  const q = QUESTIONS[qi];
+  const text = currentLearnText(q);
+  speak(text, () => {
+    if(!ui.auto || ui.qi !== qi) return;
+    if(ui.step < q.steps.length - 1){
+      ui.step++;
+      renderQuestion(qi, 'learn');
+      setTimeout(() => { if(ui.auto) playCurrentAndAdvance(); }, 400);
+    } else {
+      ui.auto = false;
+      renderQuestion(qi, 'learn');
+    }
+  });
+}
+
+/* ---------- Cloze mode ---------- */
+function normAnswer(s){
+  return String(s)
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/\s+/g, ' ')
+    .replace(/\s*,\s*/g, ', ')
+    .trim()
+    .replace(/[;；]$/, '')
+    .toLowerCase();
+}
+function clozeHTML(q){
+  const rows = q.cloze.map((it, i) => {
+    const res = ui.clozeRes ? ui.clozeRes[i] : null;
+    const cls = res === true ? ' ok' : (res === false ? ' bad' : '');
+    const width = Math.max(8, Math.min(72, it.answer.length * 0.95 + 2));
+    const val = ui.clozeVals[i] || '';
+    let fb = '';
+    if(res === true) fb = '正确';
+    else if(res === false) fb = `正确答案：<code>${esc(it.answer)}</code>`;
+    return `<div class="cloze-row${cls}">
+      <span class="ln">${String(i + 1).padStart(2, '0')}</span>
+      <div class="cloze-code"><span>${esc(it.before)}</span><input class="blank${cls}" style="width:${width}ch" value="${esc(val)}" oninput="clozeInput(${i}, this.value)" spellcheck="false" autocomplete="off" autocapitalize="off"><span>${esc(it.after)}</span></div>
+      ${fb ? `<div class="cloze-feedback">${fb}</div>` : ''}
+      <div class="hintline">提示：${esc(it.hint)}</div>
+    </div>`;
+  }).join('');
+  let banner = '';
+  if(ui.clozeRes){
+    const all = ui.clozeRes.every(Boolean);
+    if(all) banner = '<div class="msg ok">全部正确，已标记为“已掌握”。可以返回首页看看进度，或者去练顺序拼图。</div>';
+    else banner = '<div class="msg bad">还有空没写对，标红的下面显示了正确答案，记一下再点一次检查。</div>';
+  }
+  return `<section class="panel">
+    <div class="panel-title"><span>挖空默写</span><span class="mini">在空格里输入命令关键部分（大小写不敏感，忽略多余空格）</span></div>
+    ${rows}
+    ${banner}
+    <div class="actions">
+      <button class="btn primary" onclick="checkCloze()">检查答案</button>
+      <button class="btn" onclick="showCloze()">显示答案</button>
+      <button class="btn ghost" onclick="clearCloze()">清空重写</button>
+      <span class="mini">提示：HBase 的值也要带单引号</span>
+    </div>
+  </section>`;
+}
+function clozeInput(i, val){
+  ui.clozeVals[i] = val;
+}
+function checkCloze(){
+  const q = QUESTIONS[ui.qi];
+  ui.clozeRes = q.cloze.map((it, i) => normAnswer(ui.clozeVals[i] || '') === normAnswer(it.answer));
+  const all = ui.clozeRes.every(Boolean);
+  if(all){
+    markMastered(q.id);
+    store.clozeDone[q.id] = (store.clozeDone[q.id] || 0) + 1;
+    saveStore();
+    toast('全对！已标记为掌握');
+  } else {
+    store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
+    saveStore();
+    toast('还有空没写对，看看标红处的正确答案');
+  }
+  renderQuestion(ui.qi, 'cloze');
+}
+function showCloze(){
+  const q = QUESTIONS[ui.qi];
+  ui.clozeVals = q.cloze.map(it => it.answer);
+  ui.clozeRes = null;
+  renderQuestion(ui.qi, 'cloze');
+  toast('已填入标准答案，点击“检查答案”可自测');
+}
+function clearCloze(){
+  const q = QUESTIONS[ui.qi];
+  ui.clozeVals = Array(q.cloze.length).fill('');
+  ui.clozeRes = null;
+  renderQuestion(ui.qi, 'cloze');
+}
+
+/* ---------- White-paper & step recall dictation ---------- */
+function questionLines(q){
+  const out = [];
+  q.steps.forEach(s => { s.lines.forEach(l => out.push(l)); });
+  return out;
+}
+function questionRecallSteps(q){
+  return q.steps.map((s, i) => ({s, i})).filter(x => x.s.lines.length > 0);
+}
+function normCode(s){
+  return String(s)
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/，/g, ',')
+    .replace(/：/g, ':')
+    .replace(/；/g, ';')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([\[\](),=*:<>+|{}])\s*/g, '$1')
+    .trim()
+    .replace(/;+$/g, '')
+    .toLowerCase();
+}
+function splitAnswerLines(text){
+  return String(text || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+}
+function gradeLines(userText, expectedLines){
+  const user = splitAnswerLines(userText);
+  const exp = expectedLines.slice();
+  if(user.length === exp.length && user.every((u, i) => normCode(u) === normCode(exp[i]))){
+    return {ok:true, rows:[]};
+  }
+  const squash = arr => arr.map(normCode).join('').replace(/[\s;]+/g, '');
+  if(user.length && squash(user) === squash(exp)){
+    return {ok:true, rows:[]};
+  }
+  const rows = [];
+  for(let i = 0; i < Math.max(user.length, exp.length); i++){
+    const u = user[i] !== undefined ? user[i] : '';
+    const e = exp[i] !== undefined ? exp[i] : '';
+    if(!(u !== '' && e !== '' && normCode(u) === normCode(e))){
+      rows.push({i: i + 1, user: u, expected: e});
+    }
+  }
+  return {ok:false, rows};
+}
+function diffRowsHTML(rows){
+  return `<div class="diff-list">${rows.map(r => `<div class="diff-row">
+    <span class="no">${r.i}</span>
+    <div>
+      <div class="diff-you">${r.user ? esc(r.user) : '<i>（这一行没写）</i>'}</div>
+      <div class="diff-exp">${r.expected ? '正确：<code>' + esc(r.expected) + '</code>' : '多写了这一行'}</div>
+    </div>
+  </div>`).join('')}</div>`;
+}
+function writeInput(v){ ui.writeText = v; }
+function toggleWriteHint(){ ui.writeHint = !ui.writeHint; renderQuestion(ui.qi, 'write'); }
+function toggleWriteReveal(){ ui.writeReveal = !ui.writeReveal; renderQuestion(ui.qi, 'write'); }
+function clearWrite(){ ui.writeText = ''; ui.writeRes = null; ui.writeReveal = false; renderQuestion(ui.qi, 'write'); }
+function checkWrite(){
+  const q = QUESTIONS[ui.qi];
+  if(!ui.writeText.trim()){ toast('先在空白处默写，再点对照批改'); return; }
+  const exp = questionLines(q);
+  const res = gradeLines(ui.writeText, exp);
+  ui.writeRes = res;
+  if(res.ok){
+    markMastered(q.id);
+    store.writeDone[q.id] = (store.writeDone[q.id] || 0) + 1;
+    saveStore();
+    toast('白纸默写全对！已标记为掌握');
+  } else {
+    store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
+    saveStore();
+    toast('还有 ' + res.rows.length + ' 行没对上，看看对照结果');
+  }
+  renderQuestion(ui.qi, 'write');
+}
+function writeHTML(q){
+  const exp = questionLines(q);
+  const hint = ui.writeHint ? `<div class="hint-box">
+      <div><b>口诀：</b>${esc(q.short)}</div>
+      <div><b>展开：</b>${esc(q.mnemonic)}</div>
+      <ol class="hint-steps">${q.steps.map(s => `<li>${esc(s.title)}</li>`).join('')}</ol>
+    </div>` : '';
+  const reveal = ui.writeReveal ? `<div class="answer-box">
+      <div class="subhead">标准答案（共 ${exp.length} 行）</div>
+      <div class="code-shell">${exp.map((ln, i) => `<div class="code-line"><span class="ln">${String(i + 1).padStart(2, '0')}</span><span class="code">${esc(ln)}</span></div>`).join('')}</div>
+    </div>` : '';
+  let feedback = '';
+  if(ui.writeRes){
+    if(ui.writeRes.ok) feedback = '<div class="msg ok">全部正确，已标记为“已掌握”。考场上也要能不看提示写出来。</div>';
+    else feedback = `<div class="msg bad">还有 ${ui.writeRes.rows.length} 行没对上（参考答案共 ${exp.length} 行）。下面是对照，改完再批改一次。</div>${diffRowsHTML(ui.writeRes.rows)}`;
+  }
+  return `<section class="panel">
+    <div class="panel-title"><span>白纸默写</span><span class="mini">只看题干，按顺序把整题答案完整写出来；每行一条命令或代码</span></div>
+    ${hint}
+    <div class="write-meta"><span>参考答案共 <b>${exp.length}</b> 行</span><span class="mini">大小写、多余空格、换行位置不同都不扣分；写不出来先点“提示（步骤标题）”，实在卡住再看“显示标准答案”</span></div>
+    <textarea id="writeBox" class="write-box" rows="${Math.min(14, Math.max(7, exp.length + 3))}" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="在空白处默写整题答案，每行一条命令或代码……" oninput="writeInput(this.value)">${esc(ui.writeText)}</textarea>
+    ${feedback}
+    ${reveal}
+    <div class="actions">
+      <button class="btn primary" onclick="checkWrite()">对照批改</button>
+      <button class="btn" onclick="toggleWriteHint()">${ui.writeHint ? '收起提示' : '提示（步骤标题）'}</button>
+      <button class="btn" onclick="toggleWriteReveal()">${ui.writeReveal ? '收起标准答案' : '显示标准答案'}</button>
+      <button class="btn ghost" onclick="clearWrite()">清空重写</button>
+    </div>
+  </section>`;
+}
+function recallInput(i, v){ ui.recallVals[i] = v; }
+function toggleRecallHint(){ ui.recallHint = !ui.recallHint; renderQuestion(ui.qi, 'recall'); }
+function showRecall(){
+  const q = QUESTIONS[ui.qi];
+  ui.recallVals = q.steps.map(s => s.lines.join('\n'));
+  ui.recallRes = null;
+  renderQuestion(ui.qi, 'recall');
+  toast('已填入标准答案，可以先看一遍再清空重写');
+}
+function clearRecall(){
+  const q = QUESTIONS[ui.qi];
+  ui.recallVals = q.steps.map(() => '');
+  ui.recallRes = null;
+  renderQuestion(ui.qi, 'recall');
+}
+function checkRecall(){
+  const q = QUESTIONS[ui.qi];
+  const items = questionRecallSteps(q);
+  if(!items.some(x => (ui.recallVals[x.i] || '').trim())){ toast('先默写，再点对照批改'); return; }
+  const res = {};
+  let okCount = 0;
+  items.forEach(x => {
+    const r = gradeLines(ui.recallVals[x.i] || '', x.s.lines);
+    res[x.i] = r;
+    if(r.ok) okCount++;
+  });
+  ui.recallRes = res;
+  if(okCount === items.length){
+    markMastered(q.id);
+    store.recallDone[q.id] = (store.recallDone[q.id] || 0) + 1;
+    saveStore();
+    toast('逐行默写全对！已标记为掌握');
+  } else {
+    store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
+    saveStore();
+    toast('做对 ' + okCount + ' / ' + items.length + ' 步，看看标红处的对照');
+  }
+  renderQuestion(ui.qi, 'recall');
+}
+function recallHTML(q){
+  const items = questionRecallSteps(q);
+  let okCount = 0;
+  const blocks = items.map((x, k) => {
+    const r = ui.recallRes ? ui.recallRes[x.i] : null;
+    if(r && r.ok) okCount++;
+    const cls = r ? (r.ok ? ' ok' : ' bad') : '';
+    const val = ui.recallVals[x.i] || '';
+    let fb = '';
+    if(r && r.ok) fb = '<div class="recall-feedback ok">✓ 正确</div>';
+    else if(r) fb = `<div class="recall-feedback bad">✗ 有 ${r.rows.length} 行没对上，对照一下：</div>${diffRowsHTML(r.rows)}`;
+    return `<div class="recall-item${cls}">
+      <div class="recall-head"><span class="rn">${k + 1}</span><b>${esc(x.s.title)}</b><span class="mini">共 ${x.s.lines.length} 行</span></div>
+      ${ui.recallHint ? `<p class="note">${esc(x.s.note)}</p>` : ''}
+      <textarea class="write-box" rows="${Math.max(2, Math.min(8, x.s.lines.length))}" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="默写这一步的 ${x.s.lines.length} 行完整内容……" oninput="recallInput(${x.i}, this.value)">${esc(val)}</textarea>
+      ${fb}
+    </div>`;
+  }).join('');
+  let banner = '';
+  if(ui.recallRes){
+    if(okCount === items.length) banner = `<div class="msg ok">全部 ${items.length} 步都写对了，已标记为“已掌握”。</div>`;
+    else banner = `<div class="msg bad">做对 ${okCount} / ${items.length} 步。标红的步骤下面有对照，改完再批改一次。</div>`;
+  }
+  return `<section class="panel">
+    <div class="panel-title"><span>逐行默写</span><span class="mini">看步骤标题，默写每一步的完整命令或代码；记不清可以点提示</span></div>
+    ${banner}
+    <div class="recall-list">${blocks}</div>
+    <div class="actions">
+      <button class="btn primary" onclick="checkRecall()">对照批改</button>
+      <button class="btn" onclick="toggleRecallHint()">${ui.recallHint ? '收起提示' : '显示提示'}</button>
+      <button class="btn" onclick="showRecall()">填入标准答案</button>
+      <button class="btn ghost" onclick="clearRecall()">清空重写</button>
+    </div>
+  </section>`;
+}
+
+/* ---------- Puzzle mode ---------- */
+function shuffleArray(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startPuzzleData(q){
+  let order = q.puzzle.map((_, i) => i);
+  for(let tries = 0; tries < 20; tries++){
+    shuffleArray(order);
+    if(q.puzzle.length <= 1 || !order.every((v, i) => v === i)) break;
+  }
+  ui.puzzle = {order, picked:[], done:false, msg:''};
+  ui.puzzle.qid = q.id;
+}
+function puzzleHTML(q){
+  if(!ui.puzzle || ui.puzzle.qid !== q.id) startPuzzleData(q);
+  const p = ui.puzzle;
+  const remaining = p.order.filter(i => !p.picked.includes(i));
+  const pickedHTML = p.picked.length
+    ? p.picked.map((idx, pos) => `<div class="picked-item"><span class="num">${pos + 1}</span><code>${esc(q.puzzle[idx])}</code></div>`).join('')
+    : '<div class="empty">还没有选择。从右侧选出第 1 行。</div>';
+  const poolHTML = remaining.length
+    ? remaining.map(idx => `<button class="puzzle-item" onclick="clickPuzzle(${idx})"><code>${esc(q.puzzle[idx])}</code></button>`).join('')
+    : '<div class="msg ok">排序完成，全部正确！已标记为“已掌握”。</div>';
+  return `<section class="panel">
+    <div class="panel-title"><span>顺序拼图</span><span class="mini">按正确书写顺序，依次点击代码块</span></div>
+    <p class="mini" style="margin:0 0 12px">第 ${Math.min(p.picked.length + 1, q.puzzle.length)} 块应该放什么？点错不会扣分，但会提示你重想一下。</p>
+    ${p.msg ? `<div class="msg bad">${esc(p.msg)}</div>` : ''}
+    <div class="puzzle-wrap">
+      <div>
+        <div class="subhead">已选（正确顺序）</div>
+        <div class="picked-list">${pickedHTML}</div>
+      </div>
+      <div>
+        <div class="subhead">待选（打乱顺序）</div>
+        <div class="pool">${poolHTML}</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="resetPuzzle()">重新打乱</button>
+    </div>
+  </section>`;
+}
+function clickPuzzle(idx){
+  const q = QUESTIONS[ui.qi];
+  const p = ui.puzzle;
+  if(!p || p.done) return;
+  const expect = p.picked.length;
+  if(idx === expect){
+    p.picked.push(idx);
+    p.msg = '';
+    if(p.picked.length === q.puzzle.length){
+      p.done = true;
+      markMastered(q.id);
+      toast('排序全对！已标记为掌握');
+    }
+  } else {
+    p.msg = '顺序不对，再想想：下一步应该选第 ' + (expect + 1) + ' 块。';
+    store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
+    saveStore();
+  }
+  renderQuestion(ui.qi, 'puzzle');
+}
+function resetPuzzle(){
+  const q = QUESTIONS[ui.qi];
+  startPuzzleData(q);
+  renderQuestion(ui.qi, 'puzzle');
+}
+
+/* ---------- Video mode ---------- */
+function videoHTML(q){
+  const start = (BIG_VIDEO.chapters && BIG_VIDEO.chapters[q.id]) || 0;
+  const vstart = BIG_VIDEO.variants ? BIG_VIDEO.variants[q.id] : undefined;
+  const mins = Math.round((BIG_VIDEO.duration || 0) / 60);
+  return `<section class="panel">
+    <div class="panel-title"><span>本题讲解视频</span><span class="mini">${esc(BIG_VIDEO.src)} · 本题从 ${fmtTime(start)} 开始</span></div>
+    <video class="vplayer" id="qPlayer" controls preload="metadata" poster="${esc(BIG_VIDEO.poster)}" src="${esc(BIG_VIDEO.src)}"></video>
+    <div class="actions">
+      <button class="btn primary sm" onclick="seekVideo('qPlayer', ${start}, true)">播放本题（${fmtTime(start)}）</button>
+      ${vstart !== undefined ? `<button class="btn sm" onclick="seekVideo('qPlayer', ${vstart}, true)">看变式迁移（${fmtTime(vstart)}）</button>` : ''}
+      <button class="btn ghost sm" onclick="go('#/videos')">视频总目录</button>
+    </div>
+    <p class="mini" style="margin:12px 0 0">整段视频约 ${mins} 分钟（一个视频讲完 6 道题 + 通用方法 + 每题变式 + 考前口诀），中文字幕已烧录进画面，任何播放器都会直接显示；另附字幕文件：<a href="${esc(BIG_VIDEO.subtitle || '')}" download>下载 SRT</a>。如果无法内嵌播放，可以直接打开文件：<a href="${esc(BIG_VIDEO.src)}" target="_blank">${esc(BIG_VIDEO.src)}</a>（需要浏览器支持 MP4 / H.264）。</p>
+  </section>`;
+}
+
+/* ---------- Cram page ---------- */
+function renderCram(){
+  const cards = QUESTIONS.map(q => `<article class="cram-card">
+    <h3>0${q.no} · ${esc(q.title)}</h3>
+    <div class="mn">口诀：${esc(q.short)}\n${esc(q.mnemonic)}</div>
+    <ul>${q.pitfalls.slice(0, 5).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+  </article>`).join('');
+  document.getElementById('app').innerHTML = `
+    <span class="eyebrow">考前 5 分钟</span>
+    <div class="section-title" style="margin-top:6px"><h2>六道大题 · 口诀与易错点速览</h2></div>
+    <div class="cram-grid">${cards}</div>
+    <div class="section-title"><h2>考场动作</h2></div>
+    <section class="panel">
+      <ul class="pitfalls" style="color:#cbd9ee">
+        <li>先圈题干动作词：创建 / 上传 / 查询 / 统计 / 排序 / 输出。</li>
+        <li>HDFS 按“建传看数”；HBase 记住“建表带列簇、put 五段、get 两段”。</li>
+        <li>Hive 分区字段单独写；LOAD 必带 LOCAL + PARTITION；查询 WHERE 带分区条件。</li>
+        <li>MapReduce：统计谁就把谁放 Text，计数写 1，累加用 v.get()，最后输出 IntWritable。</li>
+        <li>Spark：join 只保留公共 key；mapValues 改 value；sortByKey 默认升序。</li>
+        <li>Flink：keyBy 分组 + sum(1) + print + env.execute，最后一行千万别漏。</li>
+      </ul>
+    </section>
+    <div class="footer"><a href="#/">返回首页练题</a></div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Videos page ---------- */
+function renderVideos(){
+  const dv = BIG_VIDEO.duration || 0;
+  const rows = QUESTIONS.map(q => {
+    const st = (BIG_VIDEO.chapters && BIG_VIDEO.chapters[q.id]) || 0;
+    const vt = BIG_VIDEO.variants ? BIG_VIDEO.variants[q.id] : undefined;
+    return `<article class="chapter-card" id="chapter-${q.id}">
+      <button class="chapter-main" onclick="seekVideo('bigPlayer', ${st}, true)">
+        <b>0${q.no} · ${esc(q.title)}</b>
+        <span>${esc(q.short)}</span>
+        <span>正题 ${fmtTime(st)}${vt !== undefined ? ' · 变式 ' + fmtTime(vt) : ''}</span>
+      </button>
+      ${vt !== undefined ? `<button class="chapter-var" onclick="seekVideo('bigPlayer', ${vt}, true)">变式</button>` : ''}
+    </article>`;
+  }).join('');
+  const kpMods = (KP_VIDEO && KP_VIDEO.modules) || [];
+  const kpCards = kpMods.map((m, i) => `
+    <article class="chapter-card kp-video-card" onclick="selectKpVideo(${i}, 0, true)">
+      <button class="chapter-main" type="button">
+        <b>0${m.no} · ${esc(m.title)}</b>
+        <span>${esc(m.short)}</span>
+        <span>约 ${fmtTime(m.duration)} · ${m.scenes} 个知识点场景</span>
+      </button>
+    </article>`).join('');
+  const kpBlock = kpMods.length ? `
+    <section class="panel" style="margin-top:18px">
+      <div class="panel-title"><span>各章知识点讲解视频</span><span class="mini">共 ${kpMods.length} 章 · 云希配音 · 中文字幕已烧录 · 点击章节切换</span></div>
+      <video class="vplayer" id="kpPlayer" controls preload="metadata"></video>
+      <p class="mini" style="margin:10px 0 0" id="kpVideoTitle"></p>
+      <p class="mini" style="margin:6px 0 0">按考纲逐知识点精讲，含易错点辨析与随堂自测。独立字幕文件：<a id="kpVideoSrt" href="" download>下载当前章节 SRT</a>。点下方章节卡片切换视频，点小节标题直接跳转。</p>
+      <div class="chapter-grid" id="kpVideoSections" style="margin-top:12px"></div>
+      <div class="chapter-grid" style="margin-top:12px">${kpCards}</div>
+    </section>` : '';
+  document.getElementById('app').innerHTML = `
+    <span class="eyebrow">讲解视频 · 六大综合题 + 七章知识点 · 离线 MP4</span>
+    <div class="section-title" style="margin-top:6px"><h2>六大综合题完整详解</h2><span class="mini">约 ${Math.round(dv / 60)} 分钟 · 一个视频讲完 · 点击章节直接跳转</span></div>
+    <section class="panel">
+      <div class="panel-title"><span>六大综合题详解</span><span class="mini">${esc(BIG_VIDEO.src)} · ${fmtTime(dv)}</span></div>
+      <video class="vplayer" id="bigPlayer" controls preload="metadata" poster="${esc(BIG_VIDEO.poster)}" src="${esc(BIG_VIDEO.src)}"></video>
+      <p class="mini" style="margin:10px 0 0">内容顺序：开场五步做题法 → 六道题逐行讲解 → 每题变式迁移 → 考前六句口诀。点下面任意章节，视频会跳到对应位置并播放。中文字幕已直接烧录进画面，不需要 CC 或外挂字幕；另附独立字幕文件：<a href="${esc(BIG_VIDEO.subtitle || '')}" download>下载 SRT</a>。</p>
+      <div class="chapter-grid">
+        <article class="chapter-card">
+          <button class="chapter-main" onclick="seekVideo('bigPlayer', 0, true)">
+            <b>开篇 · 五步做题法</b>
+            <span>读题圈动作 → 套口诀 → 回忆骨架 → 补参数 → 查易错</span>
+            <span>0:00${BIG_VIDEO.method ? ' · 方法 ' + fmtTime(BIG_VIDEO.method) : ''}</span>
+          </button>
+        </article>
+        ${rows}
+        <article class="chapter-card">
+          <button class="chapter-main" onclick="seekVideo('bigPlayer', ${BIG_VIDEO.outro || 0}, true)">
+            <b>结尾 · 六句口诀速记</b>
+            <span>考前 1 分钟：六题口诀连背，回网站做默写和拼图</span>
+            <span>${fmtTime(BIG_VIDEO.outro || 0)}</span>
+          </button>
+        </article>
+      </div>
+    </section>
+    ${kpBlock}
+    <div class="footer"><a href="#/">返回首页练题</a></div>
+  `;
+  if(kpMods.length) selectKpVideo(0, 0, false);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Knowledge point active recall ---------- */
+function kpModuleStats(m){
+  const known = kp.cards[m.id] || {};
+  const doneCloze = kp.cloze[m.id] || {};
+  const cardDone = m.cards.filter((_, i) => !!known[i]).length;
+  const clozeDone = m.cloze.filter((_, i) => !!doneCloze[i]).length;
+  const best = kp.quizBest[m.id] || null;
+  const quizTotal = m.quiz.length * 2;
+  const complete = cardDone === m.cards.length && clozeDone === m.cloze.length && !!best && best.score === quizTotal;
+  return {cardDone, cardTotal: m.cards.length, clozeDone, clozeTotal: m.cloze.length, best, quizTotal, complete};
+}
+function kpTotals(){
+  let cards = 0, cardsDone = 0, cloze = 0, clozeDone = 0, quizDone = 0;
+  KP_MODULES.forEach(m => {
+    const s = kpModuleStats(m);
+    cards += s.cardTotal; cardsDone += s.cardDone;
+    cloze += s.clozeTotal; clozeDone += s.clozeDone;
+    if(s.best) quizDone++;
+  });
+  return {cards, cardsDone, cloze, clozeDone, quizDone};
+}
+function openKp(mi, mode){ go('#/kp/' + mi + '/' + (mode || 'cards')); }
+window.openKp = openKp;
+function kpSelectedLetters(sel){
+  return sel.slice().sort((a, b) => a - b).map(i => String.fromCharCode(65 + i)).join('、');
+}
+function kpCorrectLetters(q){
+  return q.answer.slice().sort((a, b) => a - b).map(i => String.fromCharCode(65 + i)).join('、');
+}
+function kpResetAll(){
+  if(!confirm('确定清空知识点速记的抽认卡、挖空和小测记录吗？')) return;
+  kp = {cards:{}, cloze:{}, quizBest:{}};
+  saveKp();
+  renderKpHome();
+  toast('知识点进度已清空');
+}
+
+function renderKpHome(){
+  const t = kpTotals();
+  const pct = Math.round((t.cardsDone + t.clozeDone) / Math.max(1, t.cards + t.cloze) * 100);
+  const moduleCards = KP_MODULES.map((m, i) => {
+    const s = kpModuleStats(m);
+    const bestTxt = s.best ? s.best.score + '/' + s.quizTotal : '未测';
+    return `<article class="kp-card ${s.complete ? 'mastered' : ''}">
+      <div class="qcard-top">
+        <span class="qno">模块 0${m.no}</span><span class="qtitle">${esc(m.title)}</span>
+        ${s.complete ? '<span class="pill ok">已通关</span>' : ''}
+      </div>
+      <div class="qshort">${esc(m.short)}</div>
+      <p class="qtask">${esc(m.summary)}</p>
+      <div class="kp-mini"><span>抽认卡 <b>${s.cardDone}/${s.cardTotal}</b></span><span>挖空 <b>${s.clozeDone}/${s.clozeTotal}</b></span><span>小测 <b>${esc(bestTxt)}</b></span></div>
+      <div class="qcard-actions">
+        <button class="btn primary sm" onclick="openKp(${i},'cards')">抽认卡</button>
+        <button class="btn sm" onclick="openKp(${i},'cloze')">挖空速记</button>
+        <button class="btn sm" onclick="openKp(${i},'quiz')">章节小测</button>
+      </div>
+    </article>`;
+  }).join('');
+  document.getElementById('app').innerHTML = `
+    <a class="back" href="#/">← 返回首页</a>
+    <section class="hero" style="padding-top:6px">
+      <span class="eyebrow">选择题 50 分 · 七大模块</span>
+      <h1>看不进书？<span class="grad">边测边背</span></h1>
+      <p class="sub">把老师复习指南拆成 7 个模块：每章 6 张抽认卡 + 8 个挖空 + 章节小测。先在心里回忆，再翻面、填空、作答，立刻知道自己哪里没记住。</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="openKp(0,'cards')">从模块一抽认卡开始</button>
+        <button class="btn" onclick="openKp(0,'quiz')">直接做章节小测</button>
+        <button class="btn ghost" onclick="kpResetAll()">清空知识点进度</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${t.cardsDone} / ${t.cards}</b><span>抽认卡已会</span></div>
+        <div class="stat"><b>${t.clozeDone} / ${t.cloze}</b><span>挖空已写对</span></div>
+        <div class="stat"><b>${t.quizDone} / ${KP_MODULES.length}</b><span>章节已测</span></div>
+        <div class="stat"><b>${pct}%</b><span>知识点进度</span></div>
+      </div>
+      <div class="progress-line"><i style="width:${pct}%"></i></div>
+      <div class="kp-method">
+        <div class="kp-method-item"><b>① 抽认卡 · 先回忆</b><span>看问题先在脑子里答，再翻面；点“会了”才算掌握，不会的自动放到队尾。</span></div>
+        <div class="kp-method-item"><b>② 挖空速记 · 抓关键词</b><span>把名称、数字、顺序填进去，写错立刻看正确答案，适合考前快速过一遍。</span></div>
+        <div class="kp-method-item"><b>③ 章节小测 · 按考试规则</b><span>单选、多选每题 2 分；多选少选得 1 分，错选 0 分；交卷立刻看解析。</span></div>
+      </div>
+    </section>
+    <div class="section-title"><h2>七大模块 · 逐章过关</h2><span class="mini">建议每天 2 章：抽认卡 → 挖空 → 小测 → 错题回看</span></div>
+    <section class="kp-grid">${moduleCards}</section>
+    <div class="footer">内容依据老师《期末复习指南》整理 · 进度保存在本机浏览器 · <a href="#/">去看六道综合大题</a></div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function renderKp(mi, mode){
+  const m = KP_MODULES[mi];
+  if(!m){ renderKpHome(); return; }
+  const key = mi + ':' + mode;
+  kpUi.mi = mi;
+  kpUi.mode = mode;
+  if(kpUi.key !== key){
+    kpUi.key = key;
+    kpUi.flipped = false;
+    kpUi.cardDone = false;
+    kpUi.cardQueue = [];
+    kpUi.clozeVals = m.cloze.map(() => '');
+    kpUi.clozeRes = null;
+    kpUi.quiz = null;
+    if(mode === 'cards') initKpCards(m, false);
+    if(mode === 'quiz') kpUi.quiz = newKpQuiz();
+  }
+  const isNewView = kpUi.renderedKey !== key;
+  kpUi.renderedKey = key;
+  const s = kpModuleStats(m);
+  const mtabs = KP_MODULES.map((mm, i) => {
+    const ms = kpModuleStats(mm);
+    return `<a class="kp-mtab${i === mi ? ' active' : ''}" href="#/kp/${i}/${mode}">${String(mm.no).padStart(2, '0')} ${esc(mm.title)}${ms.complete ? '<span class="kp-mtab-dot" title="已通关"></span>' : ''}</a>`;
+  }).join('');
+  const tabs = `
+    <button class="tab ${mode === 'cards' ? 'active' : ''}" onclick="openKp(${mi},'cards')">抽认卡 · ${s.cardDone}/${s.cardTotal}</button>
+    <button class="tab ${mode === 'cloze' ? 'active' : ''}" onclick="openKp(${mi},'cloze')">挖空速记 · ${s.clozeDone}/${s.clozeTotal}</button>
+    <button class="tab ${mode === 'quiz' ? 'active' : ''}" onclick="openKp(${mi},'quiz')">章节小测${s.best ? ' · 最佳 ' + s.best.score + '/' + s.quizTotal : ''}</button>
+  `;
+  let body = '';
+  if(mode === 'cards') body = kpCardsHTML(m);
+  else if(mode === 'cloze') body = kpClozeHTML(m);
+  else body = kpQuizHTML(m);
+  document.getElementById('app').innerHTML = `
+    <a class="back" href="#/kp">← 返回知识点总览</a>
+    <section class="qhead">
+      <h1><span class="qno">模块 0${m.no}</span>${esc(m.title)} ${s.complete ? '<span class="pill ok">已通关</span>' : ''}</h1>
+      <div class="qshort">${esc(m.short)}</div>
+      <p class="kp-summary"><b>本章在讲什么：</b>${esc(m.summary)}</p>
+      <div class="kp-mtabs">${mtabs}</div>
+      <div class="tabs">${tabs}</div>
+    </section>
+    ${body}
+  `;
+  if(isNewView) window.scrollTo(0, 0);
+}
+
+function initKpCards(m, forceAll){
+  const known = kp.cards[m.id] || {};
+  const all = m.cards.map((_, i) => i);
+  const unknown = all.filter(i => !known[i]);
+  kpUi.cardQueue = (forceAll || !unknown.length) ? all.slice() : unknown.slice();
+  kpUi.cardDone = false;
+  kpUi.flipped = false;
+}
+function kpCardsHTML(m){
+  const known = kp.cards[m.id] || {};
+  const knownCount = m.cards.filter((_, i) => !!known[i]).length;
+  const total = m.cards.length;
+  const pct = Math.round(knownCount / total * 100);
+  const prog = `<div class="kp-progress-row"><span>已会 <b>${knownCount}</b> / ${total}</span><div class="progress-line"><i style="width:${pct}%"></i></div><span class="mini">${kpUi.cardQueue.length ? '当前队列还剩 ' + kpUi.cardQueue.length + ' 张' : '本轮完成'}</span></div>`;
+  if(kpUi.cardDone || !kpUi.cardQueue.length){
+    return `<section class="panel">
+      <div class="panel-title"><span>抽认卡</span><span class="mini">本章 ${total} 张已全部标记“会了”</span></div>
+      ${prog}
+      <div class="kp-done">
+        <div class="big">✓ 这一章的抽认卡都<span>记住了</span></div>
+        <p>下一步：用挖空速记检查关键词，再做章节小测检验。忘了的卡片可以再抽一轮。</p>
+        <div class="actions">
+          <button class="btn primary" onclick="kpRestartCards()">再抽一轮</button>
+          <button class="btn" onclick="openKp(${kpUi.mi},'cloze')">去挖空速记</button>
+          <button class="btn" onclick="openKp(${kpUi.mi},'quiz')">做章节小测</button>
+        </div>
+      </div>
+    </section>`;
+  }
+  const ci = kpUi.cardQueue[0];
+  const card = m.cards[ci];
+  const content = kpUi.flipped
+    ? `<div class="flash-back">${esc(card.a)}</div>`
+    : `<div class="flash-front">${esc(card.q)}</div>`;
+  const actions = kpUi.flipped
+    ? `<button class="btn" onclick="kpCardUnknown()">不会，再看一遍</button><button class="btn primary" onclick="kpCardKnown()">会了，下一张</button>`
+    : `<button class="btn primary" onclick="kpFlipCard()">翻面看答案</button>`;
+  return `<section class="panel">
+    <div class="panel-title"><span>抽认卡</span><span class="mini">先在心里回答，再翻面核对；点“会了”才算掌握</span></div>
+    ${prog}
+    <div class="flash${kpUi.flipped ? ' flipped' : ''}" onclick="kpFlipCard()" role="button" tabindex="0" aria-label="抽认卡，点击翻面">
+      <div class="flash-top"><span class="flash-tag">${kpUi.flipped ? '参考答案' : '问题'}</span><span class="mini">点击卡片翻面</span></div>
+      ${content}
+    </div>
+    <div class="actions">${actions}</div>
+    <p class="kp-card-tip">“不会”会把这张放到队尾，稍后再抽到；七章都要过，别只背自己熟的。</p>
+  </section>`;
+}
+function kpFlipCard(){
+  if(kpUi.cardDone || !kpUi.cardQueue.length) return;
+  kpUi.flipped = !kpUi.flipped;
+  renderKp(kpUi.mi, 'cards');
+}
+function kpCardUnknown(){
+  if(!kpUi.cardQueue.length) return;
+  const rotated = kpUi.cardQueue.length > 1;
+  if(rotated) kpUi.cardQueue.push(kpUi.cardQueue.shift());
+  kpUi.flipped = false;
+  renderKp(kpUi.mi, 'cards');
+  toast(rotated ? '这张放到队尾，等会儿再考一次' : '这张还不熟，记完再点“会了”');
+}
+function kpCardKnown(){
+  if(!kpUi.cardQueue.length) return;
+  const m = KP_MODULES[kpUi.mi];
+  const ci = kpUi.cardQueue.shift();
+  if(!kp.cards[m.id]) kp.cards[m.id] = {};
+  kp.cards[m.id][ci] = true;
+  saveKp();
+  kpUi.flipped = false;
+  if(!kpUi.cardQueue.length){ kpUi.cardDone = true; toast('本章抽认卡全部标记为会了'); }
+  renderKp(kpUi.mi, 'cards');
+}
+function kpRestartCards(){
+  const m = KP_MODULES[kpUi.mi];
+  kpUi.cardQueue = m.cards.map((_, i) => i);
+  kpUi.cardDone = false;
+  kpUi.flipped = false;
+  renderKp(kpUi.mi, 'cards');
+  window.scrollTo(0, 0);
+}
+
+function normKp(s){
+  return String(s)
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/["'‘’“”，,。.;；:：、!?！？()（）\-_\/\\]/g, '');
+}
+function kpClozeMatch(it, val){
+  const got = normKp(val);
+  if(!got) return false;
+  return [it.answer].concat(it.alts || []).some(c => normKp(c) === got);
+}
+function kpClozeHTML(m){
+  const res = kpUi.clozeRes;
+  const rows = m.cloze.map((it, i) => {
+    const r = res ? res[i] : null;
+    const cls = r === true ? ' ok' : (r === false ? ' bad' : '');
+    const width = Math.max(10, Math.min(38, it.answer.length * 1.2 + 4));
+    const val = kpUi.clozeVals[i] || '';
+    let fb = '';
+    if(r === true) fb = '✓ 正确';
+    else if(r === false) fb = `正确答案：<code>${esc(it.answer)}</code>${(it.alts && it.alts.length) ? '（也可写：' + it.alts.map(a => esc(a)).join(' / ') + '）' : ''}`;
+    return `<div class="cloze-row${cls}">
+      <span class="ln">${String(i + 1).padStart(2, '0')}</span>
+      <div class="cloze-code"><span>${esc(it.before)}</span><input class="blank${cls}" style="width:${width}ch" value="${esc(val)}" oninput="kpClozeInput(${i}, this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); checkKpCloze();}" spellcheck="false" autocomplete="off" autocapitalize="off"><span>${esc(it.after)}</span></div>
+      ${fb ? `<div class="cloze-feedback">${fb}</div>` : ''}
+      <div class="hintline">提示：${esc(it.hint)}</div>
+    </div>`;
+  }).join('');
+  let banner = '';
+  if(res){
+    const wrong = res.filter(x => x === false).length;
+    if(wrong === 0) banner = '<div class="msg ok">全部正确，关键词都写对了。下一步去做本章小测，检验能不能选对。</div>';
+    else banner = `<div class="msg bad">还有 ${wrong} 空没写对，标红处已给出正确答案，记一下再检查一次。</div>`;
+  }
+  const doneMap = kp.cloze[m.id] || {};
+  const done = m.cloze.filter((_, i) => !!doneMap[i]).length;
+  const pct = Math.round(done / m.cloze.length * 100);
+  return `<section class="panel">
+    <div class="panel-title"><span>挖空速记</span><span class="mini">在空格里填关键词，大小写、空格、标点不影响判分</span></div>
+    <div class="kp-progress-row"><span>已写对 <b>${done}</b> / ${m.cloze.length}</span><div class="progress-line"><i style="width:${pct}%"></i></div><span class="mini">按 Enter 可直接检查</span></div>
+    ${rows}
+    ${banner}
+    <div class="actions">
+      <button class="btn primary" onclick="checkKpCloze()">检查答案</button>
+      <button class="btn" onclick="showKpCloze()">显示答案</button>
+      <button class="btn ghost" onclick="clearKpCloze()">清空重写</button>
+      <button class="btn ghost" onclick="openKp(${kpUi.mi},'quiz')">去做章节小测</button>
+    </div>
+  </section>`;
+}
+function kpClozeInput(i, v){ kpUi.clozeVals[i] = v; }
+function checkKpCloze(){
+  const m = KP_MODULES[kpUi.mi];
+  kpUi.clozeRes = m.cloze.map((it, i) => kpClozeMatch(it, kpUi.clozeVals[i] || ''));
+  if(!kp.cloze[m.id]) kp.cloze[m.id] = {};
+  kpUi.clozeRes.forEach((ok, i) => { if(ok) kp.cloze[m.id][i] = true; });
+  saveKp();
+  const wrong = kpUi.clozeRes.filter(x => !x).length;
+  if(wrong === 0) toast('全部正确，已记录');
+  else toast('还有 ' + wrong + ' 空没写对，看看正确答案');
+  renderKp(kpUi.mi, 'cloze');
+}
+function showKpCloze(){
+  const m = KP_MODULES[kpUi.mi];
+  kpUi.clozeVals = m.cloze.map(it => it.answer);
+  kpUi.clozeRes = null;
+  renderKp(kpUi.mi, 'cloze');
+  toast('已填入标准答案，可以点“检查答案”自测');
+}
+function clearKpCloze(){
+  const m = KP_MODULES[kpUi.mi];
+  kpUi.clozeVals = m.cloze.map(() => '');
+  kpUi.clozeRes = null;
+  renderKp(kpUi.mi, 'cloze');
+}
+
+function newKpQuiz(){ return {idx:0, selected:[], submitted:false, answers:[], done:false, finalScore:0}; }
+function kpScoreQuestion(q, selected){
+  const sel = selected.slice().sort((a, b) => a - b);
+  const cor = q.answer.slice().sort((a, b) => a - b);
+  if(q.type === 'single') return (sel.length === 1 && sel[0] === cor[0]) ? 2 : 0;
+  const full = sel.length === cor.length && sel.every((v, i) => v === cor[i]);
+  if(full) return 2;
+  if(sel.some(v => !cor.includes(v))) return 0;
+  return sel.length > 0 ? 1 : 0;
+}
+function kpPickOption(oi){
+  const m = KP_MODULES[kpUi.mi];
+  const qz = kpUi.quiz;
+  if(!qz || qz.done || qz.submitted) return;
+  const q = m.quiz[qz.idx];
+  if(q.type === 'single'){
+    qz.selected = [oi];
+  } else {
+    const pos = qz.selected.indexOf(oi);
+    if(pos >= 0) qz.selected.splice(pos, 1);
+    else qz.selected.push(oi);
+    qz.selected.sort((a, b) => a - b);
+  }
+  renderKp(kpUi.mi, 'quiz');
+}
+function kpSubmitQuiz(){
+  const m = KP_MODULES[kpUi.mi];
+  const qz = kpUi.quiz;
+  if(!qz || qz.done || qz.submitted) return;
+  if(!qz.selected.length){ toast('先选一个选项再提交'); return; }
+  const q = m.quiz[qz.idx];
+  const score = kpScoreQuestion(q, qz.selected);
+  qz.answers[qz.idx] = {selected: qz.selected.slice(), score};
+  qz.submitted = true;
+  renderKp(kpUi.mi, 'quiz');
+}
+function kpNextQuiz(){
+  const m = KP_MODULES[kpUi.mi];
+  const qz = kpUi.quiz;
+  if(!qz || !qz.submitted) return;
+  if(qz.idx < m.quiz.length - 1){
+    qz.idx++;
+    qz.selected = [];
+    qz.submitted = false;
+  } else {
+    qz.done = true;
+    const score = qz.answers.reduce((sum, a) => sum + (a ? a.score : 0), 0);
+    qz.finalScore = score;
+    const total = m.quiz.length * 2;
+    const prev = kp.quizBest[m.id];
+    if(!prev || score > prev.score){
+      kp.quizBest[m.id] = {score, total};
+      saveKp();
+    }
+  }
+  renderKp(kpUi.mi, 'quiz');
+  window.scrollTo(0, 0);
+}
+function kpRestartQuiz(){
+  kpUi.quiz = newKpQuiz();
+  renderKp(kpUi.mi, 'quiz');
+  window.scrollTo(0, 0);
+}
+function kpQuizHTML(m){
+  const qz = kpUi.quiz;
+  if(!qz){ kpUi.quiz = newKpQuiz(); return kpQuizHTML(m); }
+  if(qz.done) return kpQuizResultHTML(m);
+  const q = m.quiz[qz.idx];
+  const ans = qz.answers[qz.idx] || null;
+  const submitted = qz.submitted && !!ans;
+  const selected = submitted ? ans.selected : qz.selected;
+  const dots = m.quiz.map((_, i) => {
+    let cls = '';
+    if(i === qz.idx) cls += ' cur';
+    const a = qz.answers[i];
+    if(a) cls += a.score === 2 ? ' ok' : (a.score === 1 ? ' partial' : ' bad');
+    return `<span class="kp-qdot${cls}">${i + 1}</span>`;
+  }).join('');
+  const opts = q.options.map((text, oi) => {
+    const picked = selected.includes(oi);
+    const isCorrect = q.answer.includes(oi);
+    let cls = '';
+    let mark = '';
+    if(submitted){
+      if(isCorrect){ cls = ' ok'; mark = '✓ 正确答案'; }
+      else if(picked){ cls = ' bad'; mark = '✗ 你选的'; }
+    } else if(picked){
+      cls = ' sel';
+      mark = '已选';
+    }
+    return `<button class="kp-opt${cls}" onclick="kpPickOption(${oi})" data-opt="${oi}">
+      <span class="opt-key">${String.fromCharCode(65 + oi)}</span>
+      <span class="opt-text">${esc(text)}</span>
+      ${mark ? `<span class="opt-mark">${mark}</span>` : ''}
+    </button>`;
+  }).join('');
+  let fb = '';
+  if(submitted){
+    const cls = ans.score === 2 ? 'ok' : (ans.score === 1 ? 'partial' : 'bad');
+    const title = ans.score === 2 ? '✓ 回答正确，得 2 分' : (ans.score === 1 ? '◐ 少选，得 1 分' : '✗ 回答错误，得 0 分');
+    let extra = '。';
+    if(ans.score === 1){
+      const missed = q.answer.filter(i => !ans.selected.includes(i)).map(i => String.fromCharCode(65 + i)).join('、');
+      extra = `（漏选：${missed}）。多选少选得 1 分，多选或错选得 0 分。`;
+    } else if(q.type === 'multi' && ans.score === 0){
+      extra = '。多选题少选得 1 分，多选或错选得 0 分。';
+    }
+    fb = `<div class="kp-explain ${cls}">
+      <b>${title}</b><br>
+      你的答案：${esc(kpSelectedLetters(ans.selected))}　·　正确答案：${esc(kpCorrectLetters(q))}${esc(extra)}<br>
+      <b>解析：</b>${esc(q.explain)}
+    </div>`;
+  }
+  const actionBtn = submitted
+    ? `<button class="btn primary" onclick="kpNextQuiz()">${qz.idx === m.quiz.length - 1 ? '查看本章成绩' : '下一题'}</button>`
+    : `<button class="btn primary" onclick="kpSubmitQuiz()">提交本题</button>`;
+  return `<section class="panel">
+    <div class="panel-title"><span>章节小测 · ${esc(m.title)}</span><span class="mini">单选/多选每题 2 分 · 多选少选得 1 分</span></div>
+    <div class="kp-quiz-dots">${dots}</div>
+    <div class="kp-quiz-meta">
+      <span class="kp-qtype ${q.type}">${q.type === 'multi' ? '多选题 · 2 分' : '单选题 · 2 分'}</span>
+      <span class="mini">第 ${qz.idx + 1} / ${m.quiz.length} 题${q.type === 'multi' ? ' · 少选得 1 分，错选/多选 0 分' : ''}</span>
+    </div>
+    <p class="kp-quiz-q">${esc(q.q)}</p>
+    <p class="kp-quiz-hint">${q.type === 'multi' ? '可多选，选好后点“提交本题”' : '选出最符合的一项，点“提交本题”'}</p>
+    ${opts}
+    ${fb}
+    <div class="actions">
+      ${actionBtn}
+      ${submitted ? '<span class="mini">看完解析再继续</span>' : `<span class="mini">${qz.selected.length ? '已选：' + esc(kpSelectedLetters(qz.selected)) : '还没有选择'}</span>`}
+    </div>
+  </section>`;
+}
+function kpQuizResultHTML(m){
+  const qz = kpUi.quiz;
+  const total = m.quiz.length * 2;
+  const score = qz.finalScore || 0;
+  const full = qz.answers.filter(a => a && a.score === 2).length;
+  const partial = qz.answers.filter(a => a && a.score === 1).length;
+  const wrong = qz.answers.filter(a => a && a.score === 0).length;
+  const best = kp.quizBest[m.id];
+  const pct = Math.round(score / total * 100);
+  let grade = '需要再背一遍';
+  let note = '这一章错得比较多，先回抽认卡把结论记住，再回来重做小测。';
+  if(score === total){ grade = '满分通关！'; note = '这一章选择题稳了。可以进入下一章，或者回看抽认卡保持手感。'; }
+  else if(score >= total * 0.75){ grade = '基本掌握，补一下漏'; note = '大部分都会了，把下面错题和漏选的解析看一遍，再重做一次争取满分。'; }
+  else if(score >= total * 0.5){ grade = '刚过一半，还要再练'; note = '先把下面错题对应的抽认卡翻出来背，再回来重做本章小测。'; }
+  const review = m.quiz.map((q, i) => {
+    const a = qz.answers[i];
+    if(!a || a.score === 2) return '';
+    const ur = a.selected.length ? kpSelectedLetters(a.selected) : '未选';
+    return `<div class="kp-review-item">
+      <div class="rq">第 ${i + 1} 题（${q.type === 'multi' ? '多选' : '单选'}）· ${esc(q.q)}</div>
+      <div class="ry">你的答案：${esc(ur)}${a.score === 1 ? ' · 少选得 1 分' : ' · 得 0 分'}</div>
+      <div class="rc">正确答案：${esc(kpCorrectLetters(q))}</div>
+      <div class="re">${esc(q.explain)}</div>
+    </div>`;
+  }).join('');
+  return `<section class="panel">
+    <div class="panel-title"><span>章节小测 · ${esc(m.title)}</span><span class="mini">最佳成绩：${best ? best.score + '/' + best.total : '—'}</span></div>
+    <div class="kp-result-hero">
+      <div class="score">${score}<small> / ${total} 分</small></div>
+      <div class="grade">${grade}</div>
+      <p>${note}</p>
+    </div>
+    <div class="kp-progress-row"><span>全对 <b>${full}</b> 题</span><span>少选 <b>${partial}</b> 题</span><span>错误 <b>${wrong}</b> 题</span><div class="progress-line"><i style="width:${pct}%"></i></div></div>
+    <div class="subhead">错题与漏选回顾</div>
+    <div class="kp-review">${review || '<div class="msg ok">全部一次做对，没有错题。</div>'}</div>
+    <div class="actions">
+      <button class="btn primary" onclick="kpRestartQuiz()">重做本章</button>
+      <button class="btn" onclick="openKp(${kpUi.mi},'cards')">回去背抽认卡</button>
+      ${kpUi.mi < KP_MODULES.length - 1 ? `<button class="btn" onclick="openKp(${kpUi.mi + 1},'cards')">下一章：${esc(KP_MODULES[kpUi.mi + 1].title)}</button>` : '<button class="btn" onclick="go(\'#/kp\')">回到知识点总览</button>'}
+    </div>
+  </section>`;
+}
+
+/* ---------- Router ---------- */
+function route(){
+  const h = location.hash || '#/';
+  if(h.startsWith('#/q/')){
+    const p = h.slice(4).split('/');
+    const qi = parseInt(p[0], 10);
+    const mode = p[1] || 'learn';
+    if(QUESTIONS[qi] && ['learn','cloze','recall','write','puzzle','video'].includes(mode)){
+      renderQuestion(qi, mode);
+      updateNav();
+      return;
+    }
+  }
+  if(h === '#/kp' || h.startsWith('#/kp/')){
+    const p = h.slice(5).split('/').filter(Boolean);
+    if(!p.length){
+      renderKpHome();
+      updateNav();
+      return;
+    }
+    const mi = parseInt(p[0], 10);
+    let mode = p[1] || 'cards';
+    if(!['cards','cloze','quiz'].includes(mode)) mode = 'cards';
+    kpUi.renderedKey = '';
+    if(KP_MODULES[mi]) renderKp(mi, mode);
+    else renderKpHome();
+    updateNav();
+    return;
+  }
+  if(h.startsWith('#/cram')){ renderCram(); updateNav(); return; }
+  if(h.startsWith('#/videos')){ renderVideos(); updateNav(); return; }
+  renderHome();
+  updateNav();
+}
+window.addEventListener('hashchange', () => { stopSpeech(); hideToast(); route(); });
+window.addEventListener('beforeunload', () => { stopSpeech(); });
+route();
+</script>
+</body>
+</html>
