@@ -417,6 +417,62 @@ button,input,textarea{font-family:inherit}
 .short-grade-row .gkey{color:var(--text)}
 .short-grade-row.miss .gkey{color:var(--muted)}
 .short-grade-row .gmiss{display:block;color:var(--bad);font-size:12.5px;margin-top:2px}
+
+/* ---------- 模拟卷页 ---------- */
+.exam-hero{background:linear-gradient(135deg,#7c2d12 0%,#9a3412 50%,#c2410c 100%);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:20px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.exam-hero h1{font-size:clamp(24px,3.4vw,36px);margin:0 0 8px;line-height:1.25}
+.exam-hero .sub{color:rgba(255,255,255,.88);font-size:14.5px;margin:0 0 16px;max-width:820px}
+.exam-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.exam-tab{flex:1;min-width:120px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);padding:12px 16px;border-radius:13px;cursor:pointer;font-size:15px;font-weight:700;transition:.16s;text-align:center}
+.exam-tab:hover{border-color:var(--primary);color:var(--primary)}
+.exam-tab.active{background:linear-gradient(135deg,#fbbf24,#fb923c);border-color:transparent;color:#211500}
+.exam-tab .ex-sub{display:block;font-size:11.5px;font-weight:500;opacity:.72;margin-top:2px}
+.exam-paper{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow)}
+.exam-part{margin:26px 0 4px}
+.exam-part:first-child{margin-top:0}
+.exam-part-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.exam-part-hd h2{margin:0;font-size:19px;display:flex;align-items:center;gap:9px}
+.exam-part-hd .ptag{font-size:12px;padding:2px 10px;border-radius:999px;font-weight:700}
+.ptag.single{color:var(--primary);background:rgba(59,91,219,.12);border:1px solid rgba(59,91,219,.35)}
+.ptag.multi{color:var(--warn);background:var(--warn-soft);border:1px solid rgba(183,121,31,.35)}
+.ptag.blank{color:var(--violet);background:rgba(122,79,214,.12);border:1px solid rgba(122,79,214,.35)}
+.ptag.short{color:var(--ok);background:var(--ok-soft);border:1px solid rgba(31,157,85,.35)}
+.ptag.apply{color:var(--amber);background:var(--warn-soft);border:1px solid rgba(183,121,31,.35)}
+.exam-part-hd .mini{margin-left:auto}
+.exam-q{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:11px;background:var(--panel2)}
+.exam-q .qtext{font-size:15px;font-weight:700;line-height:1.65;margin-bottom:9px}
+.exam-q .qtext .qno{display:inline-block;margin-right:8px;font-family:var(--mono);font-size:13px;color:var(--primary);background:rgba(59,91,219,.1);padding:0 8px;border-radius:6px;font-weight:800}
+.exam-opts{display:flex;flex-direction:column;gap:6px}
+.exam-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--line2);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 12px;font-size:14px;line-height:1.55;cursor:pointer;transition:.14s}
+.exam-opt:hover{border-color:var(--primary)}
+.exam-opt .okey{flex:0 0 22px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:700;margin-top:1px}
+.exam-opt .otext{flex:1;min-width:0}
+.exam-opt.sel{border-color:var(--amber);background:var(--warn-soft)}
+.exam-opt.sel .okey{background:var(--amber);color:#231600;border-color:var(--amber)}
+.exam-opt.correct{border-color:rgba(31,157,85,.65);background:var(--ok-soft);color:var(--ok)}
+.exam-opt.correct .okey{background:var(--ok);color:#fff;border-color:var(--ok)}
+.exam-opt.wrong{border-color:rgba(217,54,62,.65);background:var(--bad-soft);color:var(--bad)}
+.exam-opt.wrong .okey{background:var(--bad);color:#fff;border-color:var(--bad)}
+.exam-fb{font-size:13px;margin-top:9px;padding:7px 11px;border-radius:8px;display:none}
+.exam-fb.ok{color:var(--ok);background:var(--ok-soft);border:1px solid rgba(31,157,85,.3)}
+.exam-fb.bad{color:var(--bad);background:var(--bad-soft);border:1px solid rgba(217,54,62,.3)}
+.exam-fb.partial{color:var(--warn);background:var(--warn-soft);border:1px solid rgba(183,121,31,.3)}
+.exam-blank{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.exam-blank .blank{font-size:13.5px}
+.exam-blank .bfb{font-size:12.5px;color:var(--ok)}
+.exam-blank .bfb.bad{color:var(--bad)}
+.exam-code{background:var(--code-bg);border:1px solid var(--line2);border-radius:10px;padding:11px 14px;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--code-line);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px}
+.exam-short-q{font-size:15px;font-weight:700;line-height:1.65;margin:0 0 8px}
+.exam-short-keys{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.exam-short-key{font-size:12px;color:var(--primary);background:rgba(59,91,219,.08);border:1px solid rgba(59,91,219,.2);border-radius:999px;padding:2px 9px}
+.exam-short-ans{margin-top:9px;background:var(--panel2);border-left:3px solid var(--primary);border-radius:8px;padding:10px 13px}
+.exam-short-ans p{margin:5px 0;font-size:13.5px;line-height:1.75}
+.exam-apply-task{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 8px}
+.exam-apply-hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+.exam-apply-hd b{font-size:15px}
+.exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;bottom:0;background:var(--panel);padding:10px 0;border-top:1px solid var(--line)}
+.exam-ans-btn{display:none}
+
 </style>
 </head>
 <body>
@@ -432,6 +488,7 @@ button,input,textarea{font-family:inherit}
       <div class="group">专项入口</div>
       <a href="#/videos" id="nav-kpvideo">各章知识点视频</a>
       <a href="#/short" id="nav-short">简答题 · 主观题</a>
+      <a href="#/exam" id="nav-exam">期末模拟卷 · 套题</a>
       <a href="#/kp/0/cloze" id="nav-clozeentry">挖空速记</a>
       <a href="#/kp/0/quiz" id="nav-quizentry">章节小测</a>
       <div class="group">七大模块 · 选择题 50 分</div>
@@ -3597,6 +3654,1204 @@ const SHORT_QUESTIONS = [
     ]
   }
 ];
+const EXAM_PAPERS = [
+  {
+    "id": "A",
+    "name": "模拟卷 A",
+    "single": [
+      {
+        "q": "Hadoop 生态中负责集群资源管理与调度的组件是",
+        "opts": {
+          "A": "HDFS",
+          "B": "MapReduce",
+          "C": "YARN",
+          "D": "HBase"
+        },
+        "ans": "C"
+      },
+      {
+        "q": "HDFS 中负责管理文件系统命名空间和元数据的是",
+        "opts": {
+          "A": "DataNode",
+          "B": "NameNode",
+          "C": "SecondaryNameNode",
+          "D": "ResourceManager"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Hadoop 2.x/3.x 中，HDFS 数据块（Block）的默认大小是",
+        "opts": {
+          "A": "64MB",
+          "B": "128MB",
+          "C": "256MB",
+          "D": "512MB"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "MapReduce 中，决定 Map 任务数量的是",
+        "opts": {
+          "A": "Reduce 任务数",
+          "B": "InputSplit 数量",
+          "C": "集群节点数",
+          "D": "数据副本数"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "HBase 中，唯一标识一行的是",
+        "opts": {
+          "A": "列簇",
+          "B": "列限定符",
+          "C": "行键",
+          "D": "时间戳"
+        },
+        "ans": "C"
+      },
+      {
+        "q": "Hive 中，删除外部表时",
+        "opts": {
+          "A": "元数据与 HDFS 数据一起删除",
+          "B": "只删除元数据，HDFS 数据保留",
+          "C": "只删除 HDFS 数据",
+          "D": "自动转为内部表"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Spark 中，下列属于 Action 操作的是",
+        "opts": {
+          "A": "map",
+          "B": "filter",
+          "C": "flatMap",
+          "D": "collect"
+        },
+        "ans": "D"
+      },
+      {
+        "q": "Spark 中，划分新 Stage 的依据是",
+        "opts": {
+          "A": "窄依赖",
+          "B": "宽依赖",
+          "C": "分区数",
+          "D": "节点数"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Flink 中，用于衡量事件时间进展、处理乱序数据的是",
+        "opts": {
+          "A": "Checkpoint",
+          "B": "Watermark",
+          "C": "Savepoint",
+          "D": "State Backend"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Flink 架构中，负责执行数据流算子的是",
+        "opts": {
+          "A": "JobManager",
+          "B": "TaskManager",
+          "C": "Client",
+          "D": "ResourceManager"
+        },
+        "ans": "B"
+      }
+    ],
+    "multi": [
+      {
+        "q": "关于 YARN，下列说法正确的有",
+        "opts": {
+          "A": "YARN 本身是计算框架",
+          "B": "ResourceManager 统一管理集群资源",
+          "C": "NodeManager 管理单节点资源",
+          "D": "ApplicationMaster 负责为应用申请资源并监控任务"
+        },
+        "ans": "BCD"
+      },
+      {
+        "q": "HDFS 的特点包括",
+        "opts": {
+          "A": "高容错性",
+          "B": "适合海量数据存储",
+          "C": "适合低延迟随机读写",
+          "D": "支持流式数据访问"
+        },
+        "ans": "ABD"
+      },
+      {
+        "q": "关于 NameNode 和 DataNode，说法正确的有",
+        "opts": {
+          "A": "NameNode 管理文件系统命名空间",
+          "B": "NameNode 直接存储每个数据块内容",
+          "C": "DataNode 存储实际数据块",
+          "D": "DataNode 定期向 NameNode 发送心跳"
+        },
+        "ans": "ACD"
+      },
+      {
+        "q": "关于 MapReduce 的 Shuffle，说法正确的有",
+        "opts": {
+          "A": "包含分区、排序、分组",
+          "B": "只在 Reduce 端发生",
+          "C": "跨 Map 端和 Reduce 端",
+          "D": "Combiner 可在 Map 端局部聚合，减少网络传输"
+        },
+        "ans": "ACD"
+      },
+      {
+        "q": "关于 HBase 数据模型，说法正确的有",
+        "opts": {
+          "A": "行键按字典序排列",
+          "B": "列簇需要预先定义",
+          "C": "列限定符无需预先定义",
+          "D": "每个单元格只能保存一个版本"
+        },
+        "ans": "ABD"
+      },
+      {
+        "q": "关于 Hive，说法正确的有",
+        "opts": {
+          "A": "Hive 本身不存储实际数据，数据在 HDFS 上",
+          "B": "查询延迟通常较高，适合批处理分析",
+          "C": "元数据存储在 Metastore 中",
+          "D": "支持完整行级事务更新"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Spark RDD 的特性，正确的有",
+        "opts": {
+          "A": "不可变",
+          "B": "可分区",
+          "C": "可缓存",
+          "D": "可通过血缘关系（Lineage）重算丢失分区"
+        },
+        "ans": "ABCD"
+      },
+      {
+        "q": "Spark 相比 Hadoop MapReduce 的优势有",
+        "opts": {
+          "A": "基于内存计算，迭代效率高",
+          "B": "支持 DAG 任务调度",
+          "C": "只支持 Map 和 Reduce 两种操作",
+          "D": "运行速度快、通用性强"
+        },
+        "ans": "ABD"
+      },
+      {
+        "q": "关于 Flink，说法正确的有",
+        "opts": {
+          "A": "支持流处理和批处理",
+          "B": "支持有状态计算",
+          "C": "提供精确一次的状态一致性保障",
+          "D": "Watermark 用于解决数据倾斜"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Hive 内外部表和分区表，说法正确的有",
+        "opts": {
+          "A": "内部表删除时元数据与数据一起删除",
+          "B": "外部表删除时只删元数据，HDFS 数据保留",
+          "C": "分区字段用 PARTITIONED BY 声明",
+          "D": "加载数据到分区表时无需指定分区值"
+        },
+        "ans": "ABC"
+      }
+    ],
+    "blank": [
+      {
+        "q": "HDFS 默认副本数为 (1)____；Hadoop 2.x/3.x 中 HDFS 默认块大小为 (2)____ MB。",
+        "ans": [
+          "3",
+          "128"
+        ]
+      },
+      {
+        "q": "MapReduce 中，Shuffle 可概括为“(3)____ → 排序 → 分组”三个环节。",
+        "ans": [
+          "分区"
+        ]
+      },
+      {
+        "q": "HBase 中，唯一标识一行、并按 (4)____ 序排列的是行键。",
+        "ans": [
+          "字典"
+        ]
+      },
+      {
+        "q": "Hive 的元数据存储在 (5)____ 中，实际数据存放在 (6)____ 上。",
+        "ans": [
+          "Metastore",
+          "HDFS"
+        ]
+      },
+      {
+        "q": "Spark 的转换操作是 (7)____ 求值的，只有遇到 Action 操作才会真正触发计算。",
+        "ans": [
+          "惰性"
+        ]
+      },
+      {
+        "q": "Spark 中，父 RDD 的一个分区被多个子 RDD 分区依赖的依赖关系称为 (8)____ 依赖，它是划分新 Stage 的依据。",
+        "ans": [
+          "宽"
+        ]
+      },
+      {
+        "q": "Flink 中，用于处理乱序事件和迟到数据的机制是 (9)____；用于周期性保存状态快照、保障故障恢复一致性的是 (10)____。",
+        "ans": [
+          "Watermark",
+          "Checkpoint"
+        ]
+      }
+    ],
+    "short": [
+      {
+        "q": "简述 Hadoop 生态中 HDFS、YARN、MapReduce、HBase 四个核心组件各自的职责及所在层次。",
+        "key": [
+          "HDFS 存储层",
+          "YARN 资源层",
+          "MapReduce 计算层",
+          "HBase 数据层"
+        ],
+        "ans": [
+          "HDFS（存储层）：分布式文件系统，负责海量数据的可靠存储；主从架构（NameNode/DataNode），以块为单位存储并多副本保存。",
+          "YARN（资源层）：统一的资源管理与调度框架（RM/NM/AM/Container），实现资源管理与计算框架解耦。",
+          "MapReduce（计算层）：分布式批处理计算框架，遵循“分而治之”，流程为 InputSplit → Map → Shuffle → Reduce。",
+          "HBase（数据层）：构建在 HDFS 之上的面向列、多版本、支持实时随机读写的 NoSQL 数据库。"
+        ]
+      },
+      {
+        "q": "简述 MapReduce 中 Shuffle 的主要过程（Map 端与 Reduce 端），并说明 Combiner 的作用。",
+        "key": [
+          "定义：分区→排序→分组",
+          "Map 端过程",
+          "Reduce 端过程",
+          "Combiner 作用"
+        ],
+        "ans": [
+          "定义：Shuffle 是 Map 输出到 Reduce 输入之间的中间处理过程，概括为“分区 → 排序 → 分组”。",
+          "Map 端：Map 输出先写环形缓冲区，按 key 分区、排序，满后溢写磁盘，可选 Combiner 局部聚合，最后归并溢写文件。",
+          "Reduce 端：拉取属于自己的分区数据，归并排序，按 key 分组交给 reduce() 处理。",
+          "Combiner：在 Map 端先做局部聚合，减少网络传输量和 Reduce 端计算负担；不能替代 Reduce，仅适用于满足结合律/交换律的聚合。"
+        ]
+      },
+      {
+        "q": "什么是 Spark 的窄依赖和宽依赖？它们与 Stage 划分、流水线计算有什么关系？",
+        "key": [
+          "窄依赖定义",
+          "宽依赖定义",
+          "与 Stage 划分关系",
+          "流水线计算"
+        ],
+        "ans": [
+          "窄依赖：父 RDD 的一个分区只被子 RDD 的一个分区依赖（如 map、filter），不产生 Shuffle。",
+          "宽依赖：父 RDD 的一个分区被子 RDD 的多个分区依赖（如 reduceByKey），必须 Shuffle。",
+          "与 Stage 划分：根据 RDD 依赖构建 DAG，遇到宽依赖切分为新 Stage；同一 Stage 内窄依赖可流水线执行，不同 Stage 之间通过 Shuffle 传递数据。",
+          "每个 Stage 包含多个可并行执行的 Task，由 DAGScheduler 交给 TaskScheduler 调度。"
+        ]
+      },
+      {
+        "q": "简述 Flink 中 Watermark 和 Checkpoint 的作用，并说明 Flink 的 Exactly-Once 应如何正确理解。",
+        "key": [
+          "Watermark 作用",
+          "Checkpoint 作用",
+          "Exactly-Once 正确理解"
+        ],
+        "ans": [
+          "Watermark：衡量事件时间进展，处理乱序事件和迟到数据，并触发窗口计算（不是解决数据倾斜）。",
+          "Checkpoint：周期性保存状态快照，故障后可从快照恢复，保证状态一致性；Savepoint 是手动触发的快照，用于升级迁移运维。",
+          "Exactly-Once：即使发生故障，每条数据对状态的影响也只被计算一次；不是“每条数据只处理一次”或“只输出一次”，故障恢复时数据可能被重放，但 Checkpoint 保证状态不被重复更新。"
+        ]
+      }
+    ],
+    "apply": [
+      {
+        "title": "HDFS 命令",
+        "task": "本地当前目录下有 access.log，HDFS 目录 /user/hadoop/logs/2026 尚未创建。请写出命令：递归创建该目录；将 access.log 上传到该目录；查看上传文件的前 5 行；统计上传文件的行数。",
+        "code": [
+          "hdfs dfs -mkdir -p /user/hadoop/logs/2026",
+          "hdfs dfs -put access.log /user/hadoop/logs/2026/",
+          "hdfs dfs -cat /user/hadoop/logs/2026/access.log | head -n 5",
+          "hdfs dfs -cat /user/hadoop/logs/2026/access.log | wc -l",
+          "验证（可选）：hdfs dfs -ls /user/hadoop/logs/2026"
+        ]
+      },
+      {
+        "title": "HBase Shell",
+        "task": "创建表 student，包含列簇 info 和 score；向行键 S001 插入 info:name=LiMing、info:age=19、score:math=95；查询该行数据。",
+        "code": [
+          "create 'student', 'info', 'score'",
+          "put 'student', 'S001', 'info:name', 'LiMing'",
+          "put 'student', 'S001', 'info:age', '19'",
+          "put 'student', 'S001', 'score:math', '95'",
+          "get 'student', 'S001'"
+        ]
+      },
+      {
+        "title": "HiveQL",
+        "task": "创建内部表 sales_dw，字段为 id STRING、amount DOUBLE、city STRING，按 dt STRING 分区，字段之间以逗号分隔；将本地文件 /data/sales.csv 加载到分区 dt='2026-12-01'；查询该分区中 amount 大于等于 100 的记录。",
+        "code": [
+          "CREATE TABLE sales_dw (",
+          "    id STRING, amount DOUBLE, city STRING",
+          ") PARTITIONED BY (dt STRING)",
+          "ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';",
+          "LOAD DATA LOCAL INPATH '/data/sales.csv' INTO TABLE sales_dw PARTITION (dt='2026-12-01');",
+          "SELECT * FROM sales_dw WHERE dt='2026-12-01' AND amount >= 100;"
+        ]
+      },
+      {
+        "title": "MapReduce",
+        "task": "输入文件每行格式为“用户ID 商品ID”（空格分隔），统计每个商品ID的被购买次数。（1）补全 map() 和 reduce() 核心代码；（2）已打包为 ShopCount.jar，主类为 ShopCount，写出提交作业和查看结果的命令。",
+        "code": [
+          "// map()",
+          "String[] f = value.toString().trim().split(\"\\\\s+\");",
+          "if (f.length < 2) return;",
+          "context.write(new Text(f[1]), new IntWritable(1));",
+          "// reduce()",
+          "int sum = 0; for (IntWritable v : values) sum += v.get();",
+          "context.write(key, new IntWritable(sum));",
+          "// 提交与查看",
+          "hadoop jar ShopCount.jar ShopCount input output",
+          "hdfs dfs -cat output/part-r-00000"
+        ]
+      },
+      {
+        "title": "Spark RDD 编程",
+        "task": "已知 rdd1 = sc.parallelize(Seq((\"a\",10),(\"b\",20),(\"c\",30)))，rdd2 = sc.parallelize(Seq((\"b\",5),(\"c\",7),(\"d\",1)))。使用 join 求相同 key 的 value 之和，并按 key 升序输出。写出 Scala 核心代码。",
+        "code": [
+          "val result = rdd1.join(rdd2).mapValues { case (x, y) => x + y }",
+          "result.sortByKey().collect().foreach(println)"
+        ]
+      },
+      {
+        "title": "Flink DataStream 编程",
+        "task": "使用 Flink DataStream（Scala）统计输入中每个单词出现的次数。输入流由 StreamExecutionEnvironment 的 fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\") 得到，写出核心代码。",
+        "code": [
+          "val env = StreamExecutionEnvironment.getExecutionEnvironment",
+          "val stream = env.fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\")",
+          "stream.flatMap(_.split(\"\\\\s+\"))",
+          "  .map((_, 1))",
+          "  .keyBy(_._1)",
+          "  .sum(1)",
+          "  .print()",
+          "env.execute(\"wordcount\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "name": "模拟卷 B",
+    "single": [
+      {
+        "q": "Hadoop 集群默认（默认模式）的安装运行模式是",
+        "opts": {
+          "A": "单机（本地）模式",
+          "B": "伪分布式模式",
+          "C": "完全分布式模式",
+          "D": "高可用模式"
+        },
+        "ans": "A"
+      },
+      {
+        "q": "HDFS 写入数据时，副本的复制方式是",
+        "opts": {
+          "A": "广播复制",
+          "B": "流水线复制",
+          "C": "随机复制",
+          "D": "串行单副本"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "HDFS 中 SecondaryNameNode 的主要作用是",
+        "opts": {
+          "A": "NameNode 的热备份",
+          "B": "定期合并 fsimage 与 edits",
+          "C": "存储实际数据块",
+          "D": "管理客户端请求"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "MapReduce 中，Map 和 Reduce 之间对中间结果进行分区、排序、分组的过程称为",
+        "opts": {
+          "A": "InputSplit",
+          "B": "Shuffle",
+          "C": "Combiner",
+          "D": "Partitioner"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "HBase 中，需要预先定义、并作为物理存储单位的是",
+        "opts": {
+          "A": "行键",
+          "B": "列限定符",
+          "C": "列簇",
+          "D": "时间戳"
+        },
+        "ans": "C"
+      },
+      {
+        "q": "Hive 中用于存储表结构、分区等元数据的组件是",
+        "opts": {
+          "A": "Driver",
+          "B": "Metastore",
+          "C": "Compiler",
+          "D": "Executor"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Spark 中，下列操作属于 Transformation（转换）的是",
+        "opts": {
+          "A": "count",
+          "B": "collect",
+          "C": "filter",
+          "D": "take"
+        },
+        "ans": "C"
+      },
+      {
+        "q": "Spark 中，一个 Application 的调度层级从大到小依次为",
+        "opts": {
+          "A": "Job → Stage → Task",
+          "B": "Stage → Job → Task",
+          "C": "Task → Stage → Job",
+          "D": "Job → Task → Stage"
+        },
+        "ans": "A"
+      },
+      {
+        "q": "Flink 中，负责协调分布式执行、管理 Checkpoint 的是",
+        "opts": {
+          "A": "TaskManager",
+          "B": "JobManager",
+          "C": "ResourceManager",
+          "D": "NameNode"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "下列框架中，基于微批处理实现流计算、实时性相对较低的是",
+        "opts": {
+          "A": "Storm",
+          "B": "Spark Streaming",
+          "C": "Flink",
+          "D": "Kafka"
+        },
+        "ans": "B"
+      }
+    ],
+    "multi": [
+      {
+        "q": "Hadoop 的运行（安装）模式包括",
+        "opts": {
+          "A": "单机模式",
+          "B": "伪分布式模式",
+          "C": "完全分布式模式",
+          "D": "实时分布式模式"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 HDFS 副本放置策略，说法正确的有",
+        "opts": {
+          "A": "第 1 个副本通常放在上传文件所在节点",
+          "B": "第 2 个副本放在与第 1 个不同的机架",
+          "C": "第 3 个副本放在与第 2 个相同的机架的另一节点",
+          "D": "所有副本必须放在同一节点"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 MapReduce，说法正确的有",
+        "opts": {
+          "A": "Map 任务数由 InputSplit 数量决定",
+          "B": "Map 任务数必须等于集群节点数",
+          "C": "Reduce 任务数可由用户指定",
+          "D": "并非每个作业都必须有 Reduce 阶段"
+        },
+        "ans": "ACD"
+      },
+      {
+        "q": "关于 HBase 架构角色，说法正确的有",
+        "opts": {
+          "A": "Client 读写前先通过 ZooKeeper 定位元数据",
+          "B": "HMaster 管理表结构与 Region 分配",
+          "C": "RegionServer 维护 Region 并响应客户端读写",
+          "D": "ZooKeeper 负责存储实际数据块"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Hive 内外部表与分区，说法正确的有",
+        "opts": {
+          "A": "内部表删除时元数据与数据一起删除",
+          "B": "外部表删除时只删元数据，数据保留",
+          "C": "分区字段用 PARTITIONED BY 声明",
+          "D": "加载数据到分区表时必须指定分区值"
+        },
+        "ans": "ABCD"
+      },
+      {
+        "q": "关于 Hive 与传统关系数据库的对比，说法正确的有",
+        "opts": {
+          "A": "Hive 的数据存储在 HDFS 上",
+          "B": "Hive 主要面向 OLAP 批处理分析",
+          "C": "传统关系数据库查询延迟通常较低，适合交互式查询",
+          "D": "传统关系数据库支持完整的行级事务更新"
+        },
+        "ans": "ABCD"
+      },
+      {
+        "q": "RDD 的 Transformation 操作包括",
+        "opts": {
+          "A": "map",
+          "B": "filter",
+          "C": "reduceByKey",
+          "D": "collect"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Spark 的宽依赖和窄依赖，正确的有",
+        "opts": {
+          "A": "窄依赖不产生 Shuffle",
+          "B": "宽依赖是划分新 Stage 的依据",
+          "C": "窄依赖可实现流水线计算",
+          "D": "Stage 之间通过 Shuffle 传递数据"
+        },
+        "ans": "ABCD"
+      },
+      {
+        "q": "关于 Flink 的 Checkpoint 和 Savepoint，说法正确的有",
+        "opts": {
+          "A": "Checkpoint 是周期性状态快照，用于故障恢复",
+          "B": "Savepoint 是手动触发的状态快照，用于升级、迁移与运维",
+          "C": "Checkpoint 可用于保障 Exactly-Once 状态一致性",
+          "D": "Watermark 是手动触发的状态快照"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Flink 架构，说法正确的有",
+        "opts": {
+          "A": "JobManager 负责任务调度与 Checkpoint 管理",
+          "B": "TaskManager 执行数据流算子",
+          "C": "Client 只负责提交作业，不参与运行时调度",
+          "D": "一个 Flink 集群只能有一个 TaskManager"
+        },
+        "ans": "ABC"
+      }
+    ],
+    "blank": [
+      {
+        "q": "Hadoop 安装模式中，单节点模拟分布式集群的是 (1)____ 模式。",
+        "ans": [
+          "伪分布式"
+        ]
+      },
+      {
+        "q": "HDFS 默认副本数为 (2)____。",
+        "ans": [
+          "3"
+        ]
+      },
+      {
+        "q": "HDFS 元数据持久化依赖 (3)____ 和 edits（EditLog）两个文件。",
+        "ans": [
+          "fsimage"
+        ]
+      },
+      {
+        "q": "MapReduce 中，可在 Map 端做局部聚合以减少网络传输的是 (4)____。",
+        "ans": [
+          "Combiner"
+        ]
+      },
+      {
+        "q": "HBase 中，一个单元格由行键、列簇、列限定符和 (5)____ 四元组唯一确定。",
+        "ans": [
+          "时间戳"
+        ]
+      },
+      {
+        "q": "Hive 中，删除外部表只删除 (6)____，HDFS 上的数据保留。",
+        "ans": [
+          "元数据"
+        ]
+      },
+      {
+        "q": "Spark 中，RDD 操作分为 Transformation 和 (7)____ 两种类型。",
+        "ans": [
+          "Action"
+        ]
+      },
+      {
+        "q": "Spark 中，Stage 之间的数据传递必须通过 (8)____ 完成。",
+        "ans": [
+          "Shuffle"
+        ]
+      },
+      {
+        "q": "Flink 中，衡量事件时间进展、处理乱序事件与迟到数据的机制是 (9)____。",
+        "ans": [
+          "Watermark"
+        ]
+      },
+      {
+        "q": "Flink 中，用于升级、迁移与运维的手动状态快照是 (10)____。",
+        "ans": [
+          "Savepoint"
+        ]
+      }
+    ],
+    "short": [
+      {
+        "q": "简述 HDFS 的体系结构，并说明 NameNode、DataNode、SecondaryNameNode 各自的职责。",
+        "key": [
+          "主从架构",
+          "NameNode 职责",
+          "DataNode 职责",
+          "SecondaryNameNode 职责"
+        ],
+        "ans": [
+          "体系结构：HDFS 采用主从架构，NameNode 为主节点，DataNode 为从节点，客户端通过 NameNode 获取元数据后与 DataNode 交互。",
+          "NameNode：管理文件系统命名空间、维护文件与数据块映射；元数据持久化依赖 fsimage 和 edits；不存储实际数据块内容。",
+          "DataNode：存储实际数据块；定期向 NameNode 发送心跳汇报状态；执行数据块的创建、复制、删除。",
+          "SecondaryNameNode：定期合并 fsimage 与 edits，辅助保存元数据快照以减轻 NameNode 压力；不是 NameNode 的热备。"
+        ]
+      },
+      {
+        "q": "简述 HBase 的数据模型（四元组、概念视图与物理视图），并说明行键的作用。",
+        "key": [
+          "四元组",
+          "行键作用",
+          "列簇/列限定符",
+          "概念视图与物理视图"
+        ],
+        "ans": [
+          "四元组：行键（RowKey）+ 列簇（Column Family）+ 列限定符（Qualifier）+ 时间戳（Timestamp）唯一确定一个单元格。",
+          "行键：唯一标识一行，也是 HBase 中唯一的索引；按字典序排列，数据按行键顺序存储。",
+          "列簇需预先定义，是物理存储单位；列限定符无需预先定义，可动态扩展；时间戳用于区分多版本。",
+          "概念视图是一张稀疏、多维、有序的映射表，空列不占空间；物理视图按列簇分别存储为 StoreFile，构建在 HDFS 之上。"
+        ]
+      },
+      {
+        "q": "简述 Hive 的系统架构（用户接口、Driver、Metastore、执行引擎），并说明一条 HiveQL 查询的执行流程。",
+        "key": [
+          "系统架构",
+          "Metastore/数据存储",
+          "执行流程",
+          "定位"
+        ],
+        "ans": [
+          "系统架构：用户接口（CLI/Beeline、JDBC、ODBC）→ Driver → Compiler（解析、生成执行计划）→ 执行引擎（MapReduce/Tez/Spark）；Metastore 存储表结构、字段类型、分区等元数据。",
+          "数据存储：Hive 本身不存储实际数据，实际数据存放在 HDFS 上。",
+          "执行流程：提交 HiveQL → Driver 接收 → Compiler 词法/语法/语义分析并生成执行计划 → 执行引擎转换为 MapReduce/Tez/Spark 任务在 HDFS 上执行 → 返回结果。",
+          "定位：Hive 查询延迟较高，面向 OLAP 批处理分析，不适合低延迟联机事务处理。"
+        ]
+      },
+      {
+        "q": "简述 Spark 相比 Hadoop MapReduce 的优势，以及 RDD 的主要特性。",
+        "key": [
+          "相对 MapReduce 优势",
+          "RDD 不可变",
+          "RDD 可分区/可缓存",
+          "Lineage 容错"
+        ],
+        "ans": [
+          "优势：基于内存计算，迭代效率高；支持 DAG 调度减少中间结果写盘；运行速度快；编程灵活；生态丰富；支持多种部署模式。",
+          "不可变：RDD 一旦创建不可修改，只能通过转换生成新 RDD。",
+          "可分区、可缓存：数据划分为多个 Partition 并行计算；可缓存到内存/磁盘。",
+          "Lineage 容错：记录生成过程的 DAG，分区丢失时据此重算；RDD 不提供事务。"
+        ]
+      }
+    ],
+    "apply": [
+      {
+        "title": "HDFS 命令",
+        "task": "HDFS 已存在文件 /user/hadoop/shop/orders/orders.csv，现要求将其在 HDFS 内复制到 /user/hadoop/shop/backup/orders.csv；查看副本文件的大小；统计副本文件的行数。请写出完整命令。",
+        "code": [
+          "hdfs dfs -mkdir -p /user/hadoop/shop/backup",
+          "hdfs dfs -cp /user/hadoop/shop/orders/orders.csv /user/hadoop/shop/backup/orders.csv",
+          "hdfs dfs -du -h /user/hadoop/shop/backup/orders.csv",
+          "hdfs dfs -cat /user/hadoop/shop/backup/orders.csv | wc -l",
+          "说明：若目标目录已存在，可省略第一条 -mkdir -p。"
+        ]
+      },
+      {
+        "title": "HBase Shell",
+        "task": "已知表 books 已创建，包含列簇 info 和 stock。向行键 B100 插入 info:title=BigData、info:author=Wang、stock:count=30；查询该行数据，并扫描全表。",
+        "code": [
+          "put 'books', 'B100', 'info:title', 'BigData'",
+          "put 'books', 'B100', 'info:author', 'Wang'",
+          "put 'books', 'B100', 'stock:count', '30'",
+          "get 'books', 'B100'",
+          "scan 'books'",
+          "说明：表 books 已存在，无需 create。"
+        ]
+      },
+      {
+        "title": "HiveQL",
+        "task": "创建内部表 attend_dw，字段为 sid STRING、name STRING、hours DOUBLE，按 class STRING 分区，字段之间以制表符分隔；将本地文件 /data/attend.txt 加载到分区 class='软件1班'；查询该分区中 hours 不低于 8 的记录。",
+        "code": [
+          "CREATE TABLE attend_dw (",
+          "    sid STRING, name STRING, hours DOUBLE",
+          ") PARTITIONED BY (class STRING)",
+          "ROW FORMAT DELIMITED FIELDS TERMINATED BY '\\t';",
+          "LOAD DATA LOCAL INPATH '/data/attend.txt' INTO TABLE attend_dw PARTITION (class='软件1班');",
+          "SELECT * FROM attend_dw WHERE class='软件1班' AND hours >= 8;"
+        ]
+      },
+      {
+        "title": "MapReduce",
+        "task": "输入日志每行格式为“站点ID 客流人数”（空格分隔），按站点累加整数客流量。（1）补全 map() 和 reduce() 核心代码（对无法转为整数的数据要忽略）；（2）已打包为 FlowCount.jar，主类为 FlowCount，写出提交作业和查看结果的命令。",
+        "code": [
+          "// map()",
+          "String[] f = value.toString().trim().split(\"\\\\s+\");",
+          "if (f.length < 2) return;",
+          "try { context.write(new Text(f[0]), new IntWritable(Integer.parseInt(f[1]))); }",
+          "catch (NumberFormatException e) { /* 忽略无法转为整数的数据 */ }",
+          "// reduce()",
+          "int sum = 0; for (IntWritable v : values) sum += v.get();",
+          "context.write(key, new IntWritable(sum));",
+          "// 提交与查看",
+          "hadoop jar FlowCount.jar FlowCount input output",
+          "hdfs dfs -cat output/part-r-00000"
+        ]
+      },
+      {
+        "title": "Spark RDD 编程",
+        "task": "已知整数 RDD：val nums = sc.parallelize(Seq(1,2,3,4,5,6,7,8,9,10))。筛选出所有偶数，将其乘以 2，最后收集结果并按每行一个输出。写出 Scala 核心代码。",
+        "code": [
+          "val result = nums.filter(_ % 2 == 0).map(_ * 2).collect()",
+          "result.foreach(println)"
+        ]
+      },
+      {
+        "title": "Flink DataStream 编程",
+        "task": "使用 Flink DataStream（Scala）统计输入流中长度大于 3 的单词出现次数（长度不超过 3 的单词过滤掉）。输入流由 fromElements(\"spark flink hadoop\", \"flink spark spark\") 得到，写出核心代码。",
+        "code": [
+          "val env = StreamExecutionEnvironment.getExecutionEnvironment",
+          "val stream = env.fromElements(\"spark flink hadoop\", \"flink spark spark\")",
+          "stream.flatMap(_.split(\"\\\\s+\"))",
+          "  .filter(_.length > 3)",
+          "  .map((_, 1))",
+          "  .keyBy(_._1)",
+          "  .sum(1)",
+          "  .print()",
+          "env.execute(\"wordcount\")"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "name": "模拟卷 C",
+    "single": [
+      {
+        "q": "Hadoop 生态中，负责资源管理与调度、使集群可运行多种计算框架的是",
+        "opts": {
+          "A": "HDFS",
+          "B": "YARN",
+          "C": "MapReduce",
+          "D": "Hive"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "HDFS 中负责存储实际数据块的是",
+        "opts": {
+          "A": "NameNode",
+          "B": "DataNode",
+          "C": "SecondaryNameNode",
+          "D": "ResourceManager"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "HDFS 采用多副本机制的主要目的不包括",
+        "opts": {
+          "A": "提高数据可靠性",
+          "B": "加快数据传输速度",
+          "C": "便于检查数据错误",
+          "D": "降低存储成本"
+        },
+        "ans": "D"
+      },
+      {
+        "q": "MapReduce 中，位于 Map 与 Reduce 之间、负责分区、排序、分组的是",
+        "opts": {
+          "A": "Shuffle",
+          "B": "InputSplit",
+          "C": "Combiner",
+          "D": "OutputFormat"
+        },
+        "ans": "A"
+      },
+      {
+        "q": "HBase 中，按字典序排列并唯一标识一行的是",
+        "opts": {
+          "A": "列簇",
+          "B": "行键",
+          "C": "列限定符",
+          "D": "时间戳"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Hive 中，创建内部表与外部表的关键字区别是",
+        "opts": {
+          "A": "内部表用 EXTERNAL",
+          "B": "外部表用 EXTERNAL",
+          "C": "外部表用 PARTITIONED BY",
+          "D": "没有区别"
+        },
+        "ans": "B"
+      },
+      {
+        "q": "Spark 中，下列操作属于 Action 的是",
+        "opts": {
+          "A": "map",
+          "B": "flatMap",
+          "C": "reduceByKey",
+          "D": "take"
+        },
+        "ans": "D"
+      },
+      {
+        "q": "Spark 中，RDD 的容错主要依靠",
+        "opts": {
+          "A": "Lineage（血缘关系）重算",
+          "B": "数据副本",
+          "C": "事务回滚",
+          "D": "磁盘日志"
+        },
+        "ans": "A"
+      },
+      {
+        "q": "Flink 中，用于周期性保存状态快照以保障故障恢复一致性的是",
+        "opts": {
+          "A": "Watermark",
+          "B": "Savepoint",
+          "C": "Checkpoint",
+          "D": "State Backend"
+        },
+        "ans": "C"
+      },
+      {
+        "q": "关于 Flink 的 Exactly-Once，正确理解是",
+        "opts": {
+          "A": "每条数据只被处理一次",
+          "B": "系统只输出一次结果",
+          "C": "发生故障时，每条数据对状态的影响也只被计算一次",
+          "D": "系统绝不重放数据"
+        },
+        "ans": "C"
+      }
+    ],
+    "multi": [
+      {
+        "q": "关于 Hadoop 特性，说法正确的有",
+        "opts": {
+          "A": "高可靠性",
+          "B": "高扩展性",
+          "C": "成本低，适合大规模批处理",
+          "D": "适合实时低延迟交互式查询"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 HDFS，说法正确的有",
+        "opts": {
+          "A": "主从架构，NameNode 为主",
+          "B": "第一副本通常放在上传文件所在节点",
+          "C": "写入采用流水线复制",
+          "D": "SecondaryNameNode 是 NameNode 的热备"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 YARN，说法正确的有",
+        "opts": {
+          "A": "ResourceManager 统一管理集群资源",
+          "B": "NodeManager 管理单节点资源",
+          "C": "ApplicationMaster 负责为应用申请资源并监控任务",
+          "D": "YARN 本身是计算框架"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 MapReduce，说法正确的有",
+        "opts": {
+          "A": "适合大规模日志批处理统计",
+          "B": "不适合毫秒级在线查询与实时推送",
+          "C": "InputSplit 数量决定 Map 任务数",
+          "D": "Map 任务数必须等于集群节点数"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 HBase，说法正确的有",
+        "opts": {
+          "A": "构建在 HDFS 之上",
+          "B": "面向列存储",
+          "C": "支持多版本数据",
+          "D": "适合实时随机读写"
+        },
+        "ans": "ABCD"
+      },
+      {
+        "q": "关于 Hive，说法正确的有",
+        "opts": {
+          "A": "Hive 本身不存储实际数据",
+          "B": "实际数据存放在 HDFS 上",
+          "C": "元数据存放在 Metastore 中",
+          "D": "查询延迟通常较低"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Spark，说法正确的有",
+        "opts": {
+          "A": "RDD 不可变，只能通过转换生成新 RDD",
+          "B": "RDD 可缓存到内存或磁盘",
+          "C": "遇到 Action 才会真正触发计算",
+          "D": "RDD 支持直接修改某个元素"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Spark 生态，组件与功能对应正确的有",
+        "opts": {
+          "A": "Spark SQL 处理结构化数据",
+          "B": "Spark Streaming 流计算",
+          "C": "MLlib 机器学习",
+          "D": "GraphX 图计算"
+        },
+        "ans": "ABCD"
+      },
+      {
+        "q": "关于 Flink 特性，说法正确的有",
+        "opts": {
+          "A": "真正的流处理",
+          "B": "支持事件时间语义",
+          "C": "低延迟、高吞吐",
+          "D": "不支持有状态计算"
+        },
+        "ans": "ABC"
+      },
+      {
+        "q": "关于 Flink 技术栈与部署，说法正确的有",
+        "opts": {
+          "A": "核心层是流式数据流引擎",
+          "B": "API 层提供 DataStream/DataSet API",
+          "C": "部署层支持 Standalone、YARN、Kubernetes",
+          "D": "Flink 只能部署在 YARN 上"
+        },
+        "ans": "ABC"
+      }
+    ],
+    "blank": [
+      {
+        "q": "Hadoop 生态四大核心组件中，存储层是 (1)____，资源管理与调度层是 (2)____。",
+        "ans": [
+          "HDFS",
+          "YARN"
+        ]
+      },
+      {
+        "q": "HDFS 中 NameNode 的元数据持久化依赖 fsimage 和 (3)____ 两个文件。",
+        "ans": [
+          "edits"
+        ]
+      },
+      {
+        "q": "MapReduce 中，Map 任务的数量由 (4)____ 的数量决定。",
+        "ans": [
+          "InputSplit"
+        ]
+      },
+      {
+        "q": "HBase 中，(5)____ 需要预先定义并作为物理存储单位，而 (6)____ 无需预先定义。",
+        "ans": [
+          "列簇",
+          "列限定符"
+        ]
+      },
+      {
+        "q": "Spark 中 RDD 可 (7)____ 到内存或磁盘，避免重复计算。",
+        "ans": [
+          "缓存"
+        ]
+      },
+      {
+        "q": "Flink 中，(8)____ 用于衡量事件时间进展、处理乱序与迟到数据；(9)____ 是周期性状态快照，用于故障恢复；(10)____ 是手动触发的状态快照，用于升级、迁移与运维。",
+        "ans": [
+          "Watermark",
+          "Checkpoint",
+          "Savepoint"
+        ]
+      }
+    ],
+    "short": [
+      {
+        "q": "简述 YARN 中 ResourceManager、NodeManager、ApplicationMaster、Container 的职责及 YARN 引入的意义。",
+        "key": [
+          "ResourceManager",
+          "NodeManager",
+          "ApplicationMaster",
+          "Container + 意义"
+        ],
+        "ans": [
+          "ResourceManager（RM）：全局资源管理器，统一管理集群资源；含调度器 Scheduler 与应用程序管理器 Applications Manager。",
+          "NodeManager（NM）：单节点代理，管理本节点容器，监控资源使用和节点健康，向 RM 发送心跳汇报状态。",
+          "ApplicationMaster（AM）：每个应用一个，向 RM 申请资源并做二次分配，与 NM 通信启动、监控、停止任务，负责失败恢复。",
+          "Container：动态资源分配单位，封装一定数量的 CPU、内存等资源。引入意义：资源管理与计算框架解耦，一套集群可运行多种计算引擎，提高利用率。"
+        ]
+      },
+      {
+        "q": "简述 MapReduce 一次完整作业的流程（InputSplit → Map → Shuffle → Reduce），并说明 Map、Reduce 任务数的影响因素。",
+        "key": [
+          "InputSplit 阶段",
+          "Map 阶段",
+          "Shuffle 阶段",
+          "Reduce 阶段 + 任务数因素"
+        ],
+        "ans": [
+          "InputSplit：输入数据被划分为逻辑分片，InputSplit 数量决定 Map 任务数（Map 任务数≠节点数）。",
+          "Map 阶段：每个 Map 任务处理一个分片，输出中间键值对，可在此用 Combiner 局部聚合。",
+          "Shuffle 阶段：分区 → 排序 → 分组；Map 端缓冲、溢写、归并，Reduce 端拉取、归并排序、分组。",
+          "Reduce 阶段：对相同 key 的 value 集合聚合处理，结果写 HDFS；Map 任务数由 InputSplit 决定，Reduce 任务数由用户参数或默认值决定。"
+        ]
+      },
+      {
+        "q": "简述 HiveQL 查询从用户接口到执行引擎的执行流程，并说明 Hive HA 的作用。",
+        "key": [
+          "执行流程",
+          "Metastore/数据存储",
+          "定位特点",
+          "Hive HA 作用"
+        ],
+        "ans": [
+          "执行流程：用户通过 CLI/Beeline/JDBC/ODBC 提交 HiveQL → Driver 接收 → Compiler 语法/语义分析并生成执行计划 → 执行引擎（MapReduce/Tez/Spark）在 HDFS 数据上执行 → 返回结果。",
+          "Metastore：存储表结构、字段类型、分区信息等元数据；Hive 本身不存数据，数据在 HDFS 上。",
+          "特点：查询延迟高，面向 OLAP 批处理分析，不适合低延迟在线事务处理。",
+          "Hive HA：通过 ZooKeeper 协调多个 HiveServer 实例，客户端感知可用节点并在故障时切换，提高高可用性；不依赖 HDFS 副本机制。"
+        ]
+      },
+      {
+        "q": "简述 Flink 的体系架构（JobManager、TaskManager、Client），以及 Flink 与 Spark Streaming、Storm 在流处理上的差异。",
+        "key": [
+          "JobManager",
+          "TaskManager",
+          "Client",
+          "三框架对比"
+        ],
+        "ans": [
+          "JobManager：Master 节点，负责协调分布式执行、任务调度、Checkpoint 管理等，可多实例部署实现高可用。",
+          "TaskManager：Slave 节点，负责执行数据流算子，并向 JobManager 汇报状态。",
+          "Client：负责提交作业，不参与运行时调度。",
+          "对比：Storm 延迟低但吞吐不高且不能准确处理状态；Spark Streaming 基于微批处理，牺牲一定实时性；Flink 是真正的流处理，支持事件时间、低延迟高吞吐、有状态计算与 Exactly-Once，实现批流一体。"
+        ]
+      }
+    ],
+    "apply": [
+      {
+        "title": "HDFS 命令",
+        "task": "HDFS 目录 /user/hadoop/exam/data 尚未创建，本地当前目录有 scores.csv。请写出命令：递归创建该目录；上传 scores.csv 到该目录；查看该目录内容；统计该目录的目录数、文件数和总字节数。",
+        "code": [
+          "hdfs dfs -mkdir -p /user/hadoop/exam/data",
+          "hdfs dfs -put scores.csv /user/hadoop/exam/data/",
+          "hdfs dfs -ls /user/hadoop/exam/data/",
+          "hdfs dfs -count /user/hadoop/exam/data",
+          "说明：-count 输出依次包含目录数、文件数和内容总字节数。"
+        ]
+      },
+      {
+        "title": "HBase Shell",
+        "task": "创建表 employee，包含列簇 info 和 salary；向行键 E001 插入 info:name=ZhangWei、info:dept=IT、salary:base=8000；查询该行数据；最后删除该表（写出完整删除步骤）。",
+        "code": [
+          "create 'employee', 'info', 'salary'",
+          "put 'employee', 'E001', 'info:name', 'ZhangWei'",
+          "put 'employee', 'E001', 'info:dept', 'IT'",
+          "put 'employee', 'E001', 'salary:base', '8000'",
+          "get 'employee', 'E001'",
+          "disable 'employee'",
+          "drop 'employee'"
+        ]
+      },
+      {
+        "title": "HiveQL",
+        "task": "创建内部表 orders_dw，字段为 order_id STRING、user_id STRING、amount DOUBLE，按 dt STRING 分区，字段之间以逗号分隔；将本地文件 /data/orders.csv 加载到分区 dt='2026-12-10'；查询该分区中 amount 大于 200 的记录。",
+        "code": [
+          "CREATE TABLE orders_dw (",
+          "    order_id STRING, user_id STRING, amount DOUBLE",
+          ") PARTITIONED BY (dt STRING)",
+          "ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';",
+          "LOAD DATA LOCAL INPATH '/data/orders.csv' INTO TABLE orders_dw PARTITION (dt='2026-12-10');",
+          "SELECT * FROM orders_dw WHERE dt='2026-12-10' AND amount > 200;"
+        ]
+      },
+      {
+        "title": "MapReduce",
+        "task": "输入文件每行格式为“日期 学生ID”（空格分隔），统计每名学生的签到次数。（1）补全 map() 和 reduce() 核心代码；（2）已打包为 CheckIn.jar，主类为 CheckIn，写出提交作业和查看结果的命令。",
+        "code": [
+          "// map()",
+          "String[] f = value.toString().trim().split(\"\\\\s+\");",
+          "if (f.length < 2) return;",
+          "context.write(new Text(f[1]), new IntWritable(1));",
+          "// reduce()",
+          "int sum = 0; for (IntWritable v : values) sum += v.get();",
+          "context.write(key, new IntWritable(sum));",
+          "// 提交与查看",
+          "hadoop jar CheckIn.jar CheckIn input output",
+          "hdfs dfs -cat output/part-r-00000"
+        ]
+      },
+      {
+        "title": "Spark RDD 编程",
+        "task": "文件 words.txt 内容如下（每行多个单词）：Spark Hadoop Spark Hive Spark Hadoop HBase Hive。统计忽略大小写后每个单词的出现次数，按次数降序、次数相同按单词升序，输出前 3 名。写出 Scala 核心代码。",
+        "code": [
+          "val top3 = sc.textFile(\"words.txt\")",
+          "  .flatMap(_.split(\"\\\\s+\"))",
+          "  .map(_.toLowerCase)",
+          "  .filter(_.nonEmpty)",
+          "  .map(w => (w, 1))",
+          "  .reduceByKey(_ + _)",
+          "  .sortBy { case (k, v) => (-v, k) }",
+          "  .take(3)",
+          "top3.foreach(println)",
+          "预期：spark 出现 3 次第 1；hadoop、hive 各 2 次，按升序 hadoop 在前。"
+        ]
+      },
+      {
+        "title": "Flink DataStream 编程",
+        "task": "使用 Flink DataStream（Scala）统计输入中每个单词出现次数，并筛选出出现次数大于等于 2 的单词打印出来。输入流由 fromElements(\"hadoop spark spark\", \"hive spark hadoop\") 得到，写出核心代码。",
+        "code": [
+          "val env = StreamExecutionEnvironment.getExecutionEnvironment",
+          "val stream = env.fromElements(\"hadoop spark spark\", \"hive spark hadoop\")",
+          "stream.flatMap(_.split(\"\\\\s+\"))",
+          "  .map((_, 1))",
+          "  .keyBy(_._1)",
+          "  .sum(1)",
+          "  .filter(_._2 >= 2)",
+          "  .print()",
+          "env.execute(\"wordcount\")",
+          "预期输出：hadoop 2、spark 3（hive 只有 1 次，被过滤）。"
+        ]
+      }
+    ]
+  }
+];
 
 const STORE_KEY = 'bigdata_bigq_progress_v1';
 let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}, short:{}, shortAns:{}, shortGrade:{}};
@@ -3636,7 +4891,7 @@ window.openMode = openMode;
 
 function updateNav(){
   const h = location.hash || '#/';
-  const map = {'nav-home': h === '#/', 'nav-kp': h === '#/kp' || h.startsWith('#/kp/'), 'nav-cram': h.startsWith('#/cram'), 'nav-videos': h.startsWith('#/videos'), 'nav-short': h.startsWith('#/short')};
+  const map = {'nav-home': h === '#/', 'nav-kp': h === '#/kp' || h.startsWith('#/kp/'), 'nav-cram': h.startsWith('#/cram'), 'nav-videos': h.startsWith('#/videos'), 'nav-short': h.startsWith('#/short'), 'nav-exam': h.startsWith('#/exam')};
   Object.keys(map).forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle('active', map[id]); });
   const kv = document.getElementById('nav-kpvideo'); if(kv) kv.classList.toggle('active', h.startsWith('#/videos'));
   const sb = document.getElementById('sidebar'); if(sb) sb.classList.remove('open');
@@ -3830,6 +5085,12 @@ function renderHome(){
         <h3>简答题</h3>
         <p>6 道高频简答覆盖六章，每题配「评分要点」逐条自查 + 参考答案，按要点得分不丢分。</p>
         <div class="fmeta">考 4 题 20 分 · 去自查 →</div>
+      </div>
+      <div class="feature-card" style="--fc:var(--red)" onclick="go('#/exam')">
+        <div class="ficon">📝</div>
+        <h3>期末模拟卷</h3>
+        <p>A/B/C 三套全真模拟卷，单选、多选、填空、简答、综合五大题型，在线作答即时批改。</p>
+        <div class="fmeta">3 套 × 100 分 · 整卷开练 →</div>
       </div>
       <div class="feature-card" style="--fc:var(--amber)" onclick="openKp(0,'cloze')">
         <div class="ficon">✎</div>
@@ -5085,6 +6346,278 @@ function renderShort(){
 }
 window.renderShort = renderShort;
 
+/* ---------- 期末模拟卷 ---------- */
+const EXAM_KEY = 'bigdata_exam_progress_v1';
+let examState = {pi: 0, sel: {}, blank: {}, shown: {}};
+try {
+  const raw = localStorage.getItem(EXAM_KEY);
+  if(raw){ const p = JSON.parse(raw); if(p && typeof p === 'object') examState = Object.assign(examState, p); }
+} catch(e) {}
+['sel','blank','shown'].forEach(k => { if(!examState[k] || typeof examState[k] !== 'object') examState[k] = {}; });
+function saveExam(){ try { localStorage.setItem(EXAM_KEY, JSON.stringify(examState)); } catch(e) {} }
+function examId(paper){ return paper.id + ':'; }
+
+function setExamPaper(i){
+  examState.pi = i; examState.sel = {}; examState.blank = {}; examState.shown = {};
+  saveExam(); renderExam();
+}
+window.setExamPaper = setExamPaper;
+
+function examSelect(paperId, section, qi, key){
+  const pid = paperId + ':';
+  const sid = section + ':' + qi;
+  if(section === 'single'){
+    examState.sel[pid + sid] = key;
+  } else {
+    let cur = examState.sel[pid + sid] || '';
+    const arr = cur ? cur.split('') : [];
+    const idx = arr.indexOf(key);
+    if(idx >= 0) arr.splice(idx, 1); else { arr.push(key); arr.sort(); }
+    examState.sel[pid + sid] = arr.join('');
+  }
+  saveExam();
+  // 即时高亮（不重渲染整个页面）
+  const paper = EXAM_PAPERS[examState.pi];
+  const list = section === 'single' ? paper.single : paper.multi;
+  const box = document.getElementById('exam-opts-' + section + '-' + qi);
+  if(box){
+    const val = examState.sel[pid + sid] || '';
+    const isMulti = section === 'multi';
+    box.querySelectorAll('.exam-opt').forEach(opt => {
+      const k = opt.getAttribute('data-key');
+      const selected = isMulti ? val.includes(k) : val === k;
+      opt.classList.toggle('sel', selected);
+    });
+  }
+}
+window.examSelect = examSelect;
+
+function examBlankInput(paperId, qi, bi, val){
+  const pid = paperId + ':';
+  const sid = 'blank:' + qi;
+  if(!examState.blank[pid]) examState.blank[pid] = {};
+  if(!examState.blank[pid][qi]) examState.blank[pid][qi] = {};
+  examState.blank[pid][qi][bi] = val;
+  saveExam();
+}
+window.examBlankInput = examBlankInput;
+
+function examShowAns(paperId, section, qi){
+  const pid = paperId + ':';
+  if(!examState.shown[pid]) examState.shown[pid] = {};
+  if(!examState.shown[pid][section]) examState.shown[pid][section] = {};
+  examState.shown[pid][section][qi] = true;
+  saveExam(); renderExam();
+}
+window.examShowAns = examShowAns;
+
+function examShowAll(){
+  const paper = EXAM_PAPERS[examState.pi];
+  const pid = paper.id + ':';
+  if(!examState.shown[pid]) examState.shown[pid] = {};
+  ['single','multi','blank','short','apply'].forEach(sec => {
+    examState.shown[pid][sec] = {};
+    if(sec === 'single') paper.single.forEach((q, i) => examState.shown[pid][sec][i] = true);
+    if(sec === 'multi') paper.multi.forEach((q, i) => examState.shown[pid][sec][i] = true);
+    if(sec === 'blank') paper.blank.forEach((q, i) => examState.shown[pid][sec][i] = true);
+    if(sec === 'short') paper.short.forEach((q, i) => examState.shown[pid][sec][i] = true);
+    if(sec === 'apply') paper.apply.forEach((q, i) => examState.shown[pid][sec][i] = true);
+  });
+  saveExam(); renderExam();
+}
+window.examShowAll = examShowAll;
+
+function examReset(){
+  if(!confirm('确定清空当前模拟卷的作答与批改记录吗？')) return;
+  examState.sel = {}; examState.blank = {}; examState.shown = {};
+  saveExam(); renderExam();
+}
+window.examReset = examReset;
+
+function examIsShown(paper, section, qi){
+  const pid = paper.id + ':';
+  return examState.shown[pid] && examState.shown[pid][section] && examState.shown[pid][section][qi];
+}
+function examSel(paper, section, qi){
+  const pid = paper.id + ':';
+  return examState.sel[pid + section + ':' + qi] || '';
+}
+
+function examScore(paper){
+  let total = 0, got = 0;
+  // 单选
+  paper.single.forEach((q, i) => {
+    total += 2;
+    const v = examSel(paper, 'single', i);
+    if(v === q.ans) got += 2;
+  });
+  // 多选
+  paper.multi.forEach((q, i) => {
+    total += 2;
+    const v = examSel(paper, 'multi', i);
+    if(!v) return;
+    if(v === q.ans) got += 2;
+    else {
+      const a = v.split(''), b = q.ans.split('');
+      const allCorrect = a.every(x => b.includes(x));
+      const noWrong = a.every(x => b.includes(x)); // 无多选错选
+      if(allCorrect && a.length > 0 && a.length < b.length) got += 1; // 少选得 1 分
+    }
+  });
+  // 填空
+  paper.blank.forEach((q, i) => {
+    const pid = paper.id + ':';
+    const ua = examState.blank[pid] && examState.blank[pid][i] ? examState.blank[pid][i] : {};
+    q.ans.forEach((a, bi) => {
+      total += 1;
+      const u = (ua[bi] || '').trim().replace(/\s+/g, '');
+      if(u && u.toLowerCase() === a.toLowerCase()) got += 1;
+    });
+  });
+  return {got, total};
+}
+
+function renderExam(){
+  const paper = EXAM_PAPERS[examState.pi];
+  if(!paper){ examState.pi = 0; }
+  const p = EXAM_PAPERS[examState.pi];
+  const sc = examScore(p);
+  const pid = p.id + ':';
+
+  const tabs = EXAM_PAPERS.map((pp, i) =>
+    `<button class="exam-tab ${i === examState.pi ? 'active' : ''}" onclick="setExamPaper(${i})">${esc(pp.name)}<span class="ex-sub">5 大题 · 100 分</span></button>`
+  ).join('');
+
+  // 单选
+  const singleHtml = p.single.map((q, i) => {
+    const v = examSel(p, 'single', i);
+    const shown = examIsShown(p, 'single', i);
+    const opts = Object.keys(q.opts).map(k =>
+      `<div class="exam-opt ${v === k ? 'sel' : ''} ${shown ? (k === q.ans ? 'correct' : (v === k ? 'wrong' : '')) : ''}" data-key="${k}" onclick="examSelect('${p.id}','single',${i},'${k}')"><span class="okey">${k}</span><span class="otext">${esc(q.opts[k])}</span></div>`
+    ).join('');
+    const fb = shown ? `<div class="exam-fb ${v === q.ans ? 'ok' : 'bad'}" style="display:block">${v === q.ans ? '✓ 正确' : '✗ 正确答案：' + esc(q.ans)}</div>` : '';
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span>${esc(q.q)}</div><div class="exam-opts" id="exam-opts-single-${i}">${opts}</div>${fb}</div>`;
+  }).join('');
+
+  // 多选
+  const multiHtml = p.multi.map((q, i) => {
+    const v = examSel(p, 'multi', i);
+    const shown = examIsShown(p, 'multi', i);
+    const opts = Object.keys(q.opts).map(k => {
+      const selected = v.includes(k);
+      const correct = q.ans.includes(k);
+      let cls = selected ? 'sel' : '';
+      if(shown){
+        if(correct) cls += ' correct';
+        else if(selected) cls += ' wrong';
+      }
+      return `<div class="exam-opt ${cls}" data-key="${k}" onclick="examSelect('${p.id}','multi',${i},'${k}')"><span class="okey">${k}</span><span class="otext">${esc(q.opts[k])}</span></div>`;
+    }).join('');
+    let fb = '';
+    if(shown){
+      let cls, txt;
+      if(v === q.ans){ cls = 'ok'; txt = '✓ 正确'; }
+      else {
+        const a = v.split(''), b = q.ans.split('');
+        const hasWrong = a.some(x => !b.includes(x));
+        if(!v){ cls = 'bad'; txt = '未作答 · 正确答案：' + esc(q.ans); }
+        else if(hasWrong){ cls = 'bad'; txt = '✗ 有错选（多选错选不得分）· 正确答案：' + esc(q.ans); }
+        else { cls = 'partial'; txt = '△ 少选得 1 分 · 正确答案：' + esc(q.ans); }
+      }
+      fb = `<div class="exam-fb ${cls}" style="display:block">${txt}</div>`;
+    }
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span>${esc(q.q)}</div><div class="exam-opts" id="exam-opts-multi-${i}">${opts}</div>${fb}</div>`;
+  }).join('');
+
+  // 填空
+  const blankHtml = p.blank.map((q, i) => {
+    const ua = examState.blank[pid] && examState.blank[pid][i] ? examState.blank[pid][i] : {};
+    const shown = examIsShown(p, 'blank', i);
+    // 按占位 (n)____ 分割题干，中间插入输入框
+    const parts = q.q.split(/\(\d+\)____/);
+    let html = esc(parts[0]);
+    q.ans.forEach((a, bi) => {
+      const u = (ua[bi] || '').trim().replace(/\s+/g, '');
+      let okCls = '', fbTxt = '';
+      if(shown){
+        const ok = u && u.toLowerCase() === a.toLowerCase();
+        okCls = ok ? 'ok' : 'bad';
+        fbTxt = ok ? '✓' : '✗ ' + esc(a);
+      }
+      html += `<input class="blank ${okCls}" value="${esc(ua[bi] || '')}" placeholder="答案" oninput="examBlankInput('${p.id}',${i},${bi},this.value)"><span class="bfb ${okCls === 'bad' ? 'bad' : ''}">${fbTxt}</span>`;
+      html += esc(parts[bi + 1] || '');
+    });
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span></div><div style="font-size:15px;line-height:1.9">${html}</div></div>`;
+  }).join('');
+
+  // 简答
+  const shortHtml = p.short.map((q, i) => {
+    const shown = examIsShown(p, 'short', i);
+    const keys = q.key.map(k => `<span class="exam-short-key">${esc(k)}</span>`).join('');
+    const ans = shown ? `<div class="exam-short-ans">${q.ans.map(a => `<p>${esc(a)}</p>`).join('')}</div>` : '';
+    const btn = shown ? '' : `<button class="btn sm" style="margin-top:8px" onclick="examShowAns('${p.id}','short',${i})">查看参考答案</button>`;
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span></div><p class="exam-short-q">${esc(q.q)}</p><div class="exam-short-keys">${keys}</div>${ans}${btn}</div>`;
+  }).join('');
+
+  // 综合应用
+  const applyHtml = p.apply.map((q, i) => {
+    const shown = examIsShown(p, 'apply', i);
+    const code = shown ? `<div class="exam-code">${q.code.map(c => esc(c)).join('\n')}</div>` : '';
+    const btn = shown ? '' : `<button class="btn sm" style="margin-top:8px" onclick="examShowAns('${p.id}','apply',${i})">查看参考代码</button>`;
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span></div><div class="exam-apply-hd"><b>${esc(q.title)}</b><span class="ptag apply">5 分</span></div><p class="exam-apply-task">${esc(q.task)}</p>${code}${btn}</div>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <section class="exam-hero">
+      <span class="eyebrow">期末冲刺 · 3 套全真模拟卷</span>
+      <h1>模拟卷，<span class="grad">整卷练一遍</span></h1>
+      <p class="sub">三套 AI 出题模拟卷（A/B/C），题型与真实期末卷一致：单选 10×2 + 多选 10×2 + 填空 10×1 + 简答 4×5 + 综合应用 6×5，满分 100。可在线作答、即时批改、一键查看全部参考答案。</p>
+    </section>
+    <div class="exam-tabs">${tabs}</div>
+    <section class="exam-paper">
+      <div class="exam-part-hd" style="margin-bottom:14px">
+        <h2>${esc(p.name)}</h2>
+        <span class="mini">选择题答案已内置 · 多选少选得 1 分、多选错选不得分</span>
+        <span class="mini" style="margin-left:auto;font-weight:800;color:var(--primary)">当前得分 ${sc.got} / ${sc.total}（客观题部分）</span>
+      </div>
+      <div class="exam-actions">
+        <button class="btn primary" onclick="examShowAll()">查看全部参考答案</button>
+        <button class="btn" onclick="examReset()">清空本卷作答</button>
+        <button class="btn ghost" onclick="go('#/short')">去练简答题判分</button>
+        <button class="btn ghost" onclick="go('#/kp/0/quiz')">去练章节小测</button>
+      </div>
+
+      <div class="exam-part">
+        <div class="exam-part-hd"><h2><span class="ptag single">单选</span>单项选择题</h2><span class="mini">10 题 × 2 分 = 20 分</span></div>
+        ${singleHtml}
+      </div>
+
+      <div class="exam-part">
+        <div class="exam-part-hd"><h2><span class="ptag multi">多选</span>多项选择题</h2><span class="mini">10 题 × 2 分 = 20 分 · 少选得 1 分，多选/错选不得分</span></div>
+        ${multiHtml}
+      </div>
+
+      <div class="exam-part">
+        <div class="exam-part-hd"><h2><span class="ptag blank">填空</span>填空题</h2><span class="mini">10 空 × 1 分 = 10 分 · 输入后点「查看全部参考答案」批改</span></div>
+        ${blankHtml}
+      </div>
+
+      <div class="exam-part">
+        <div class="exam-part-hd"><h2><span class="ptag short">简答</span>简答题</h2><span class="mini">4 题 × 5 分 = 20 分 · 点题后显示评分要点，可去「简答题」页做 AI 判分</span></div>
+        ${shortHtml}
+      </div>
+
+      <div class="exam-part">
+        <div class="exam-part-hd"><h2><span class="ptag apply">综合</span>综合应用题</h2><span class="mini">6 题 × 5 分 = 30 分 · 命令 / 代码题，附完整参考</span></div>
+        ${applyHtml}
+      </div>
+    </section>
+    <div class="footer"><a href="#/">返回首页练题</a></div>
+  `;
+  window.scrollTo(0, 0);
+}
+window.renderExam = renderExam;
+
 function route(){
   const h = location.hash || '#/';
   if(h.startsWith('#/q/')){
@@ -5114,6 +6647,7 @@ function route(){
     return;
   }
   if(h.startsWith('#/short')){ renderShort(); updateNav(); return; }
+  if(h.startsWith('#/exam')){ renderExam(); updateNav(); return; }
   if(h.startsWith('#/cram')){ renderCram(); updateNav(); return; }
   if(h.startsWith('#/videos')){ renderVideos(); updateNav(); return; }
   renderHome();
