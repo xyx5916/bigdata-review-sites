@@ -391,6 +391,16 @@ button,input,textarea{font-family:inherit}
 .short-actions{display:flex;gap:10px;margin-top:12px}
 .short-ans{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:10px;padding:12px 16px}
 .short-ans p{margin:6px 0;font-size:14px;line-height:1.8}
+.short-done{flex-shrink:0;margin-left:auto;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:2px 10px;border-radius:999px}
+.short-practice{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.short-practice-hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.short-practice-hd b{font-size:14px;color:var(--text)}
+.short-draft{background:var(--code-bg);font-family:var(--mono);width:100%}
+.short-score-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.short-score{display:flex;align-items:center;gap:5px}
+.short-star{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--dim);font-size:15px;font-weight:700;cursor:pointer;transition:.15s;display:grid;place-items:center}
+.short-star:hover{border-color:var(--amber);color:var(--amber)}
+.short-star.on{background:var(--amber);border-color:var(--amber);color:#fff}
 </style>
 </head>
 <body>
@@ -1083,25 +1093,25 @@ const BIG_VIDEO = {
   "subtitle": "videos/六大综合题详解.srt",
   "burned": true,
   "poster": "videos/posters/big-cover.png",
-  "duration": 1207.9,
+  "duration": 1235.9,
   "voice": "zh-CN-YunxiNeural",
   "method": 31.63,
-  "outro": 1161.96,
+  "outro": 1186.48,
   "chapters": {
     "hdfs": 79.94,
-    "hbase": 299.32,
-    "hive": 480.85,
-    "mapreduce": 686.56,
-    "spark": 875.95,
-    "flink": 999.87
+    "hbase": 307.65,
+    "hive": 491.31,
+    "mapreduce": 706.24,
+    "spark": 898.31,
+    "flink": 1022.45
   },
   "variants": {
-    "hdfs": 272.75,
-    "hbase": 458.36,
-    "hive": 658.0,
-    "mapreduce": 854.81,
-    "spark": 976.59,
-    "flink": 1139.59
+    "hdfs": 281.08,
+    "hbase": 468.03,
+    "hive": 673.27,
+    "mapreduce": 876.54,
+    "spark": 999.17,
+    "flink": 1164.11
   },
   "order": [
     "hdfs",
@@ -2896,7 +2906,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/01-hadoop.srt",
       "poster": "videos/posters/kp-01-hadoop.png",
       "burned": true,
-      "duration": 404.2,
+      "duration": 454.0,
       "scenes": 9,
       "sections": [
         {
@@ -2906,42 +2916,42 @@ const KP_VIDEO = {
         },
         {
           "heading": "四大核心组件：存、管、算、库",
-          "t": 31.7,
+          "t": 35.9,
           "kind": "points"
         },
         {
           "heading": "Hive 和 Spark 放在哪儿？",
-          "t": 83.37,
+          "t": 92.75,
           "kind": "points"
         },
         {
           "heading": "YARN：资源管理和计算框架解耦",
-          "t": 129.88,
+          "t": 150.97,
           "kind": "points"
         },
         {
           "heading": "三种安装模式：从单机到完全分布式",
-          "t": 170.8,
+          "t": 195.06,
           "kind": "flow"
         },
         {
           "heading": "Hadoop 的强项和短板",
-          "t": 214.81,
+          "t": 242.41,
           "kind": "points"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 256.16,
+          "t": 285.44,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 304.01,
+          "t": 340.54,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 356.09,
+          "t": 397.44,
           "kind": "recap"
         }
       ]
@@ -2955,7 +2965,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/02-hdfs.srt",
       "poster": "videos/posters/kp-02-hdfs.png",
       "burned": true,
-      "duration": 408.9,
+      "duration": 461.3,
       "scenes": 9,
       "sections": [
         {
@@ -2965,42 +2975,42 @@ const KP_VIDEO = {
         },
         {
           "heading": "NameNode 与 DataNode 怎么分工？",
-          "t": 35.13,
+          "t": 41.42,
           "kind": "table"
         },
         {
           "heading": "写文件四步：分配 → 流水线 → 复制 → 确认",
-          "t": 83.66,
+          "t": 95.54,
           "kind": "flow"
         },
         {
           "heading": "Block、副本与机架感知",
-          "t": 135.69,
+          "t": 156.88,
           "kind": "points"
         },
         {
           "heading": "SecondaryNameNode 不是热备！",
-          "t": 190.48,
+          "t": 213.18,
           "kind": "points"
         },
         {
           "heading": "读文件、心跳与容错",
-          "t": 236.13,
+          "t": 265.07,
           "kind": "points"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 284.7,
+          "t": 325.48,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 328.91,
+          "t": 375.95,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 364.33,
+          "t": 412.36,
           "kind": "recap"
         }
       ]
@@ -3014,7 +3024,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/03-mapreduce.srt",
       "poster": "videos/posters/kp-03-mapreduce.png",
       "burned": true,
-      "duration": 438.7,
+      "duration": 452.1,
       "scenes": 10,
       "sections": [
         {
@@ -3024,47 +3034,47 @@ const KP_VIDEO = {
         },
         {
           "heading": "作业四阶段：切片 → Map → Shuffle → Reduce",
-          "t": 29.11,
+          "t": 30.96,
           "kind": "flow"
         },
         {
           "heading": "Map 任务数由 InputSplit 决定",
-          "t": 80.23,
+          "t": 84.24,
           "kind": "points"
         },
         {
           "heading": "Shuffle 三步：分区 → 排序 → 分组",
-          "t": 122.08,
+          "t": 126.74,
           "kind": "flow"
         },
         {
           "heading": "Combiner：Map 端的“迷你 Reduce”",
-          "t": 170.87,
+          "t": 175.89,
           "kind": "points"
         },
         {
           "heading": "Reduce 不是每个作业都必须有",
-          "t": 220.45,
+          "t": 225.66,
           "kind": "points"
         },
         {
           "heading": "MapReduce 适合什么、不适合什么？",
-          "t": 263.74,
+          "t": 272.72,
           "kind": "table"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 306.46,
+          "t": 317.09,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 350.26,
+          "t": 361.8,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 393.48,
+          "t": 405.26,
           "kind": "recap"
         }
       ]
@@ -3078,7 +3088,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/04-hbase.srt",
       "poster": "videos/posters/kp-04-hbase.png",
       "burned": true,
-      "duration": 431.8,
+      "duration": 444.6,
       "scenes": 9,
       "sections": [
         {
@@ -3088,42 +3098,42 @@ const KP_VIDEO = {
         },
         {
           "heading": "四元组：唯一确定一个单元格",
-          "t": 36.26,
+          "t": 38.42,
           "kind": "table"
         },
         {
           "heading": "稀疏、多版本、按列簇存",
-          "t": 87.79,
+          "t": 91.0,
           "kind": "points"
         },
         {
           "heading": "读写路径：先找 ZooKeeper，再找 RegionServer",
-          "t": 137.01,
+          "t": 141.73,
           "kind": "flow"
         },
         {
           "heading": "Client、ZooKeeper、HMaster、RegionServer",
-          "t": 191.49,
+          "t": 196.4,
           "kind": "table"
         },
         {
           "heading": "Region 与 HBase 的适用场景",
-          "t": 241.24,
+          "t": 246.27,
           "kind": "points"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 293.17,
+          "t": 303.65,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 339.63,
+          "t": 350.52,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 387.63,
+          "t": 398.83,
           "kind": "recap"
         }
       ]
@@ -3137,7 +3147,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/05-hive.srt",
       "poster": "videos/posters/kp-05-hive.png",
       "burned": true,
-      "duration": 482.4,
+      "duration": 532.2,
       "scenes": 10,
       "sections": [
         {
@@ -3147,47 +3157,47 @@ const KP_VIDEO = {
         },
         {
           "heading": "一条 HiveQL 的执行路径",
-          "t": 31.03,
+          "t": 35.35,
           "kind": "flow"
         },
         {
           "heading": "组件与元数据：谁存什么？",
-          "t": 84.48,
+          "t": 94.94,
           "kind": "table"
         },
         {
           "heading": "内部表 vs 外部表：只看删表时",
-          "t": 133.32,
+          "t": 148.27,
           "kind": "table"
         },
         {
           "heading": "分区表：PARTITIONED BY 建表就声明",
-          "t": 182.54,
+          "t": 203.47,
           "kind": "points"
         },
         {
           "heading": "Hive 与传统关系数据库的区别",
-          "t": 233.8,
+          "t": 255.62,
           "kind": "points"
         },
         {
           "heading": "Hive HA：靠 ZooKeeper 协调，不是 HDFS 副本",
-          "t": 292.09,
+          "t": 318.11,
           "kind": "points"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 338.62,
+          "t": 371.56,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 389.71,
+          "t": 428.32,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 432.0,
+          "t": 475.33,
           "kind": "recap"
         }
       ]
@@ -3201,7 +3211,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/06-spark.srt",
       "poster": "videos/posters/kp-06-spark.png",
       "burned": true,
-      "duration": 484.6,
+      "duration": 504.1,
       "scenes": 10,
       "sections": [
         {
@@ -3211,47 +3221,47 @@ const KP_VIDEO = {
         },
         {
           "heading": "RDD 的四个核心特性",
-          "t": 30.86,
+          "t": 33.53,
           "kind": "points"
         },
         {
           "heading": "Transformation 与 Action 的区别",
-          "t": 86.85,
+          "t": 89.52,
           "kind": "table"
         },
         {
           "heading": "从 DAG 到 Task：调度流程四步",
-          "t": 141.47,
+          "t": 144.6,
           "kind": "flow"
         },
         {
           "heading": "窄依赖 vs 宽依赖：谁切 Stage？",
-          "t": 195.85,
+          "t": 198.98,
           "kind": "table"
         },
         {
           "heading": "四级调度单位与 Stage 数据传输",
-          "t": 243.58,
+          "t": 246.71,
           "kind": "points"
         },
         {
           "heading": "Spark 的四大模块和优势",
-          "t": 292.54,
+          "t": 295.67,
           "kind": "points"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 343.51,
+          "t": 355.45,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 393.79,
+          "t": 410.02,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 436.6,
+          "t": 453.19,
           "kind": "recap"
         }
       ]
@@ -3265,7 +3275,7 @@ const KP_VIDEO = {
       "subtitle": "videos/kp/07-flink.srt",
       "poster": "videos/posters/kp-07-flink.png",
       "burned": true,
-      "duration": 504.8,
+      "duration": 510.0,
       "scenes": 10,
       "sections": [
         {
@@ -3275,47 +3285,47 @@ const KP_VIDEO = {
         },
         {
           "heading": "Watermark：跟事件时间、乱序和迟到有关",
-          "t": 33.29,
+          "t": 34.89,
           "kind": "points"
         },
         {
           "heading": "Checkpoint、Savepoint、State Backend",
-          "t": 83.76,
+          "t": 85.36,
           "kind": "table"
         },
         {
           "heading": "Checkpoint 怎么做一致性快照？",
-          "t": 139.73,
+          "t": 141.49,
           "kind": "flow"
         },
         {
           "heading": "Exactly-Once 保证的是“状态影响只算一次”",
-          "t": 194.47,
+          "t": 196.23,
           "kind": "points"
         },
         {
           "heading": "JobManager、TaskManager、Client 怎么分工？",
-          "t": 244.68,
+          "t": 246.44,
           "kind": "table"
         },
         {
           "heading": "Flink 技术栈：自下而上四层",
-          "t": 295.15,
+          "t": 296.91,
           "kind": "flow"
         },
         {
           "heading": "五个最容易选错的点",
-          "t": 350.23,
+          "t": 352.95,
           "kind": "traps"
         },
         {
           "heading": "随堂自测：3 道题检验一下",
-          "t": 397.15,
+          "t": 400.78,
           "kind": "quiz"
         },
         {
           "heading": "本章一页纸复盘",
-          "t": 447.98,
+          "t": 453.27,
           "kind": "recap"
         }
       ]
@@ -3446,12 +3456,12 @@ const SHORT_QUESTIONS = [
 ];
 
 const STORE_KEY = 'bigdata_bigq_progress_v1';
-let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}, short:{}};
+let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}, short:{}, shortAns:{}, shortScore:{}};
 try {
   const raw = localStorage.getItem(STORE_KEY);
   if(raw){ const parsed = JSON.parse(raw); if(parsed && typeof parsed === 'object'){ store = Object.assign(store, parsed); } }
 } catch(e) {}
-['mastered','clozeDone','writeDone','recallDone','wrong','short'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
+['mastered','clozeDone','writeDone','recallDone','wrong','short','shortAns','shortScore'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
 function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) {} }
 function markMastered(id){ if(!store.mastered[id]){ store.mastered[id] = true; saveStore(); } }
 
@@ -4825,19 +4835,48 @@ function toggleShortAns(qid){
   if(btn) btn.textContent = show ? '收起参考答案' : '展开参考答案';
 }
 window.toggleShortAns = toggleShortAns;
+function shortDraft(qid){
+  return store.shortAns[qid] || '';
+}
+function shortDraftInput(qid, val){
+  store.shortAns[qid] = val;
+  saveStore();
+}
+window.shortDraftInput = shortDraftInput;
+function shortScore(qid){
+  const v = store.shortScore[qid];
+  return typeof v === 'number' ? v : -1;
+}
+function shortSetScore(qid, s){
+  store.shortScore[qid] = s;
+  saveStore();
+  // 更新界面上的评分展示与按钮高亮
+  const wrap = document.getElementById('short-score-' + qid);
+  if(wrap){
+    const stars = Array.from({length:5}, (_,i) => i+1);
+    wrap.innerHTML = stars.map(v =>
+      `<button class="short-star ${v <= s ? 'on' : ''}" onclick="shortSetScore('${qid}', ${v})">${v}</button>`).join('')
+      + `<span class="mini">${s > 0 ? '自评 ' + s + ' / 5 分' : ''}</span>`;
+  }
+  const dq = document.getElementById('short-done-' + qid);
+  if(dq) dq.textContent = s > 0 ? '已练习 · ' + s + '分' : '未练习';
+}
+window.shortSetScore = shortSetScore;
 function shortResultHtml(q){
   const got = shortChecked(q.id).length;
   const pct = Math.round(got / q.key.length * 100);
   const label = pct === 100 ? '满分要点' : pct >= 60 ? '基本达标' : '还需背诵';
+  const sc = shortScore(q.id);
   return `<div class="short-res" id="short-res-${q.id}"><span>要点自查：<b>${got} / ${q.key.length}</b></span><div class="progress-line"><i style="width:${pct}%"></i></div><span class="mini">${label} · 自评后建议对照参考答案补漏</span></div>`;
 }
 function renderShort(){
   const doneQ = SHORT_QUESTIONS.filter(q => shortChecked(q.id).length === q.key.length).length;
+  const practicedQ = SHORT_QUESTIONS.filter(q => shortScore(q.id) > 0).length;
   const table = `
     <section class="hero">
       <span class="eyebrow">简答题 · 考 4 题 × 5 分 = 20 分</span>
       <h1>简答题，<span class="grad">按要点得分</span></h1>
-      <p class="sub">每题先自己口述作答，再逐条勾对「评分要点」，最后对照参考答案补漏。备了 6 道高频简答覆盖全部六章，考试从中或按同套路出 4 题。</p>
+      <p class="sub">每道题先自己动笔作答，再逐条勾对「评分要点」、给练习打一个自评分，最后对照参考答案补漏。备了 6 道高频简答覆盖全部六章，考试从中或按同套路出 4 题。</p>
       <div class="hero-actions">
         <button class="btn primary" onclick="go('#/q/' + Math.floor(Math.random() * QUESTIONS.length) + '/learn')">先背一道综合题</button>
         <button class="btn" onclick="go('#/kp')">选择题知识点</button>
@@ -4850,22 +4889,31 @@ function renderShort(){
         <tr><td>单选题</td><td>10 题</td><td>20 分</td><td><a href="#/kp/0/quiz">章节小测</a>（单选 + 多选，每章 9 题）</td></tr>
         <tr><td>多选题</td><td>10 题</td><td>20 分</td><td><a href="#/kp/0/quiz">章节小测</a>（多选按少选得 1 分计）</td></tr>
         <tr><td>填空题</td><td>10 空</td><td>10 分</td><td><a href="#/kp/0/cloze">挖空速记</a>（7 章 × 12 空）</td></tr>
-        <tr><td>简答题</td><td>4 题</td><td>20 分</td><td><b>本页</b>（6 道高频 + 评分要点）</td></tr>
+        <tr><td>简答题</td><td>4 题</td><td>20 分</td><td><b>本页</b>（6 道高频 + 手写作答 + 评分要点）</td></tr>
         <tr><td>综合应用题</td><td>6 题</td><td>30 分</td><td><a href="#/">首页六大综合题</a>（5 步默写训练）</td></tr>
       </tbody></table></div>
       <p class="mini">具体题量与分值以老师公布的试卷为准。</p>
     </section>
-    <div class="kp-progress-row"><span>已完整自查 <b>${doneQ} / ${SHORT_QUESTIONS.length}</b> 题</span><div class="progress-line"><i style="width:${Math.round(doneQ / SHORT_QUESTIONS.length * 100)}%"></i></div></div>
+    <div class="kp-progress-row"><span>要点自查 <b>${doneQ} / ${SHORT_QUESTIONS.length}</b> · 已练习 <b>${practicedQ} / ${SHORT_QUESTIONS.length}</b> 题</span><div class="progress-line"><i style="width:${Math.round(doneQ / SHORT_QUESTIONS.length * 100)}%"></i></div></div>
     <section class="short-list">
   `;
   const items = SHORT_QUESTIONS.map(q => {
     const chips = shortChecked(q.id);
+    const sc = shortScore(q.id);
+    const draft = shortDraft(q.id);
+    const stars = Array.from({length:5}, (_,i) => i+1).map(v =>
+      `<button class="short-star ${v <= sc ? 'on' : ''}" onclick="shortSetScore('${q.id}', ${v})">${v}</button>`).join('');
     const keys = q.key.map((k, i) => `
       <button class="short-key-item ${chips.includes(i) ? 'checked' : ''}" data-idx="${i}" onclick="toggleShortKey('${q.id}', ${i})">
         <span class="short-key-box">${chips.includes(i) ? '✓' : ''}</span><span>${esc(k)}</span>
       </button>`).join('');
     return `<article class="chapter-card short-item" id="short-item-${q.id}">
-      <div class="short-q"><span class="short-chip">${esc(q.ch)}</span><b>${esc(q.q)}</b></div>
+      <div class="short-q"><span class="short-chip">${esc(q.ch)}</span><b>${esc(q.q)}</b><span class="short-done" id="short-done-${q.id}">${sc > 0 ? '已练习 · ' + sc + '分' : '未练习'}</span></div>
+      <div class="short-practice">
+        <div class="short-practice-hd"><b>✍ 自己练习 · 先动笔写</b><span class="mini">写好后对照评分要点自查、打自评分</span></div>
+        <textarea class="write-box short-draft" rows="4" wrap="soft" spellcheck="false" placeholder="在这里默写你的答案，内容会自动保存……" oninput="shortDraftInput('${q.id}', this.value)">${esc(draft)}</textarea>
+        <div class="short-score-row"><span class="mini">自评分：</span><div class="short-score" id="short-score-${q.id}">${stars}<span class="mini">${sc > 0 ? '自评 ' + sc + ' / 5 分' : ''}</span></div></div>
+      </div>
       <div class="short-keys">${keys}</div>
       ${shortResultHtml(q)}
       <div class="short-actions">
