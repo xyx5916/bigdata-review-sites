@@ -397,10 +397,26 @@ button,input,textarea{font-family:inherit}
 .short-practice-hd b{font-size:14px;color:var(--text)}
 .short-draft{background:var(--code-bg);font-family:var(--mono);width:100%}
 .short-score-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
-.short-score{display:flex;align-items:center;gap:5px}
-.short-star{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--dim);font-size:15px;font-weight:700;cursor:pointer;transition:.15s;display:grid;place-items:center}
-.short-star:hover{border-color:var(--amber);color:var(--amber)}
-.short-star.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.short-grade{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.short-grade .grade-hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.short-grade .gscore{font-family:var(--mono);font-size:34px;font-weight:900;color:var(--primary);line-height:1}
+.short-grade .gscore small{font-size:15px;color:var(--muted);font-weight:600}
+.short-grade .glabel{font-size:14px;font-weight:700;color:var(--text)}
+.short-grade.ok{border-color:rgba(31,157,85,.45);background:var(--ok-soft)}
+.short-grade.ok .gscore{color:var(--ok)}
+.short-grade.warn{border-color:rgba(183,121,31,.45);background:var(--warn-soft)}
+.short-grade.warn .gscore{color:var(--amber)}
+.short-grade.bad{border-color:rgba(217,60,60,.45)}
+.short-grade.bad .gscore{color:var(--bad)}
+.short-grade .progress-line{margin:10px 0 12px}
+.short-grade-row{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6}
+.short-grade-row:first-of-type{border-top:0}
+.short-grade-row .mark{flex-shrink:0;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:2px}
+.short-grade-row.hit .mark{background:var(--ok);color:#fff}
+.short-grade-row.miss .mark{background:var(--bad);color:#fff}
+.short-grade-row .gkey{color:var(--text)}
+.short-grade-row.miss .gkey{color:var(--muted)}
+.short-grade-row .gmiss{display:block;color:var(--bad);font-size:12.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -3352,6 +3368,24 @@ const SHORT_QUESTIONS = [
       "fsimage + edits 两文件",
       "SecondaryNameNode 合并 fsimage 与 edits（不是热备）"
     ],
+    "match": [
+      [
+        "NameNode",
+        "命名空间"
+      ],
+      [
+        "DataNode",
+        "数据块"
+      ],
+      [
+        "fsimage",
+        "edits"
+      ],
+      [
+        "SecondaryNameNode",
+        "合并"
+      ]
+    ],
     "ans": [
       "NameNode（主节点）：管理文件系统命名空间（目录树）、保存文件到数据块的映射关系，不存储实际数据。",
       "DataNode（从节点）：存储实际的数据块（Block），定期向 NameNode 发送心跳，执行数据块的创建、复制与删除。",
@@ -3370,6 +3404,30 @@ const SHORT_QUESTIONS = [
       "排序 Sort：按 key 排序保证相同 key 相邻",
       "分组 Group：相同 key 的 value 汇成集合"
     ],
+    "match": [
+      [
+        "InputSplit",
+        "Map",
+        "Shuffle",
+        "Reduce"
+      ],
+      [
+        "Map",
+        "InputSplit"
+      ],
+      [
+        "Partition",
+        "分区"
+      ],
+      [
+        "Sort",
+        "排序"
+      ],
+      [
+        "Group",
+        "分组"
+      ]
+    ],
     "ans": [
       "一次完整作业包含四个阶段：输入切片 InputSplit → Map → Shuffle → Reduce。",
       "Map 任务的数量由 InputSplit 的数量决定，可通过调整切片大小改变，并不等于集群节点数。",
@@ -3387,6 +3445,28 @@ const SHORT_QUESTIONS = [
       "HMaster：管理表结构与 Region 分配，不直接响应读写",
       "RegionServer：维护 Region，响应客户端读写",
       "读写路径：Client → ZooKeeper 定位元数据 → 直接与 RegionServer 读写"
+    ],
+    "match": [
+      [
+        "Client"
+      ],
+      [
+        "ZooKeeper",
+        "集群"
+      ],
+      [
+        "HMaster",
+        "Region"
+      ],
+      [
+        "RegionServer",
+        "读写"
+      ],
+      [
+        "Client",
+        "ZooKeeper",
+        "RegionServer"
+      ]
     ],
     "ans": [
       "Client：HBase 的访问入口，包含访问接口并维护 cache。",
@@ -3407,6 +3487,27 @@ const SHORT_QUESTIONS = [
       "事务：Hive 不支持完整行级事务，传统库支持 ACID",
       "内部表删除：元数据与数据一起删除；外部表只删元数据"
     ],
+    "match": [
+      [
+        "HDFS"
+      ],
+      [
+        "延迟",
+        "批处理"
+      ],
+      [
+        "OLAP",
+        "OLTP"
+      ],
+      [
+        "事务",
+        "ACID"
+      ],
+      [
+        "外部表",
+        "元数据"
+      ]
+    ],
     "ans": [
       "存储：Hive 使用 HDFS 存储数据，传统关系数据库使用本地文件系统或存储引擎。",
       "查询延迟：Hive 较高、适合批处理；传统数据库延迟低、适合交互式查询。",
@@ -3425,6 +3526,26 @@ const SHORT_QUESTIONS = [
       "Lineage 容错：记录 DAG，分区丢失据此重算",
       "可缓存：缓存到内存/磁盘加速迭代",
       "窄依赖可流水线；宽依赖必须 Shuffle，是划分新 Stage 的依据"
+    ],
+    "match": [
+      [
+        "不可变"
+      ],
+      [
+        "分区",
+        "Partition"
+      ],
+      [
+        "Lineage",
+        "容错"
+      ],
+      [
+        "缓存"
+      ],
+      [
+        "宽依赖",
+        "Stage"
+      ]
     ],
     "ans": [
       "① 不可变：RDD 一旦创建不可修改，只能通过转换生成新的 RDD。",
@@ -3445,6 +3566,28 @@ const SHORT_QUESTIONS = [
       "Checkpoint：周期性状态快照，故障时恢复一致状态",
       "Exactly-Once：每条数据对状态的影响只被计算一次（不是只被处理一次）"
     ],
+    "match": [
+      [
+        "JobManager",
+        "调度"
+      ],
+      [
+        "TaskManager",
+        "算子"
+      ],
+      [
+        "Client",
+        "提交"
+      ],
+      [
+        "Checkpoint",
+        "快照"
+      ],
+      [
+        "Exactly",
+        "状态"
+      ]
+    ],
     "ans": [
       "JobManager：协调分布式执行，负责任务调度与 Checkpoint 管理，可配置多实例实现高可用。",
       "TaskManager：执行数据流算子，承担具体计算任务，并向 JobManager 汇报状态。",
@@ -3456,12 +3599,12 @@ const SHORT_QUESTIONS = [
 ];
 
 const STORE_KEY = 'bigdata_bigq_progress_v1';
-let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}, short:{}, shortAns:{}, shortScore:{}};
+let store = {mastered:{}, clozeDone:{}, writeDone:{}, recallDone:{}, wrong:{}, short:{}, shortAns:{}, shortGrade:{}};
 try {
   const raw = localStorage.getItem(STORE_KEY);
   if(raw){ const parsed = JSON.parse(raw); if(parsed && typeof parsed === 'object'){ store = Object.assign(store, parsed); } }
 } catch(e) {}
-['mastered','clozeDone','writeDone','recallDone','wrong','short','shortAns','shortScore'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
+['mastered','clozeDone','writeDone','recallDone','wrong','short','shortAns','shortGrade'].forEach(k => { if(!store[k] || typeof store[k] !== 'object') store[k] = {}; });
 function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) {} }
 function markMastered(id){ if(!store.mastered[id]){ store.mastered[id] = true; saveStore(); } }
 
@@ -4843,40 +4986,55 @@ function shortDraftInput(qid, val){
   saveStore();
 }
 window.shortDraftInput = shortDraftInput;
-function shortScore(qid){
-  const v = store.shortScore[qid];
-  return typeof v === 'number' ? v : -1;
-}
-function shortSetScore(qid, s){
-  store.shortScore[qid] = s;
-  saveStore();
-  // 更新界面上的评分展示与按钮高亮
-  const wrap = document.getElementById('short-score-' + qid);
-  if(wrap){
-    const stars = Array.from({length:5}, (_,i) => i+1);
-    wrap.innerHTML = stars.map(v =>
-      `<button class="short-star ${v <= s ? 'on' : ''}" onclick="shortSetScore('${qid}', ${v})">${v}</button>`).join('')
-      + `<span class="mini">${s > 0 ? '自评 ' + s + ' / 5 分' : ''}</span>`;
-  }
-  const dq = document.getElementById('short-done-' + qid);
-  if(dq) dq.textContent = s > 0 ? '已练习 · ' + s + '分' : '未练习';
-}
-window.shortSetScore = shortSetScore;
 function shortResultHtml(q){
   const got = shortChecked(q.id).length;
   const pct = Math.round(got / q.key.length * 100);
   const label = pct === 100 ? '满分要点' : pct >= 60 ? '基本达标' : '还需背诵';
-  const sc = shortScore(q.id);
-  return `<div class="short-res" id="short-res-${q.id}"><span>要点自查：<b>${got} / ${q.key.length}</b></span><div class="progress-line"><i style="width:${pct}%"></i></div><span class="mini">${label} · 自评后建议对照参考答案补漏</span></div>`;
+  return `<div class="short-res" id="short-res-${q.id}"><span>要点自查：<b>${got} / ${q.key.length}</b></span><div class="progress-line"><i style="width:${pct}%"></i></div><span class="mini">${label}</span></div>`;
+}
+/* 自动判分：按评分要点匹配关键词，命中一个要点得 1 分 */
+function shortGrade(qid){
+  const q = SHORT_QUESTIONS.find(x => x.id === qid);
+  const text = (store.shortAns[qid] || '').toLowerCase();
+  if(!text.trim()){ toast('先写答案，再点「AI 判分」'); return; }
+  const matches = q.match.map((keys) => keys.every(k => text.includes(k.toLowerCase())));
+  const got = matches.filter(Boolean).length;
+  const total = q.key.length;
+  const pct = Math.round(got / total * 100);
+  store.shortGrade = store.shortGrade || {};
+  store.shortGrade[qid] = got;
+  saveStore();
+  const el = document.getElementById('short-grade-' + qid);
+  if(el) el.innerHTML = shortGradeHtml(q, matches, got, total, pct);
+  toast('判分完成：' + got + ' / ' + total + ' 分');
+}
+window.shortGrade = shortGrade;
+function shortGradeHtml(q, matches, got, total, pct){
+  const grade = got === total ? '满分 · 全部要点命中' : got >= total * 0.6 ? '基本达标 · 有要点遗漏' : '要点不全 · 建议对照参考答案补漏';
+  const cls = got === total ? 'ok' : got >= total * 0.6 ? 'warn' : 'bad';
+  const rows = q.key.map((k, i) => {
+    const hit = matches[i];
+    return `<div class="short-grade-row ${hit ? 'hit' : 'miss'}">
+      <span class="mark">${hit ? '✓' : '✗'}</span>
+      <span class="gkey">${esc(k)}</span>
+      ${hit ? '' : `<span class="gmiss">未体现（要点：${esc(q.match[i].join(' + '))}）</span>`}
+    </div>`;
+  }).join('');
+  return `<div class="short-grade ${cls}" id="short-grade-${q.id}">
+    <div class="grade-hero"><span class="gscore">${got}<small> / ${total} 分</small></span><span class="glabel">${grade}</span></div>
+    <div class="progress-line"><i style="width:${pct}%"></i></div>
+    <div class="grade-rows">${rows}</div>
+    <span class="mini">判分规则：每题 ${total} 个评分要点，命中一个得 1 分；关键词匹配，只作自测参考。</span>
+  </div>`;
 }
 function renderShort(){
   const doneQ = SHORT_QUESTIONS.filter(q => shortChecked(q.id).length === q.key.length).length;
-  const practicedQ = SHORT_QUESTIONS.filter(q => shortScore(q.id) > 0).length;
+  const practicedQ = SHORT_QUESTIONS.filter(q => store.shortGrade && typeof store.shortGrade[q.id] === 'number').length;
   const table = `
     <section class="hero">
       <span class="eyebrow">简答题 · 考 4 题 × 5 分 = 20 分</span>
       <h1>简答题，<span class="grad">按要点得分</span></h1>
-      <p class="sub">每道题先自己动笔作答，再逐条勾对「评分要点」、给练习打一个自评分，最后对照参考答案补漏。备了 6 道高频简答覆盖全部六章，考试从中或按同套路出 4 题。</p>
+      <p class="sub">每道题先自己动笔作答，再点「AI 判分」，系统按评分要点自动打分并逐条指出遗漏。备了 6 道高频简答覆盖全部六章，考试从中或按同套路出 4 题。</p>
       <div class="hero-actions">
         <button class="btn primary" onclick="go('#/q/' + Math.floor(Math.random() * QUESTIONS.length) + '/learn')">先背一道综合题</button>
         <button class="btn" onclick="go('#/kp')">选择题知识点</button>
@@ -4889,7 +5047,7 @@ function renderShort(){
         <tr><td>单选题</td><td>10 题</td><td>20 分</td><td><a href="#/kp/0/quiz">章节小测</a>（单选 + 多选，每章 9 题）</td></tr>
         <tr><td>多选题</td><td>10 题</td><td>20 分</td><td><a href="#/kp/0/quiz">章节小测</a>（多选按少选得 1 分计）</td></tr>
         <tr><td>填空题</td><td>10 空</td><td>10 分</td><td><a href="#/kp/0/cloze">挖空速记</a>（7 章 × 12 空）</td></tr>
-        <tr><td>简答题</td><td>4 题</td><td>20 分</td><td><b>本页</b>（6 道高频 + 手写作答 + 评分要点）</td></tr>
+        <tr><td>简答题</td><td>4 题</td><td>20 分</td><td><b>本页</b>（6 道高频 + 手写作答 + AI 判分）</td></tr>
         <tr><td>综合应用题</td><td>6 题</td><td>30 分</td><td><a href="#/">首页六大综合题</a>（5 步默写训练）</td></tr>
       </tbody></table></div>
       <p class="mini">具体题量与分值以老师公布的试卷为准。</p>
@@ -4899,23 +5057,21 @@ function renderShort(){
   `;
   const items = SHORT_QUESTIONS.map(q => {
     const chips = shortChecked(q.id);
-    const sc = shortScore(q.id);
     const draft = shortDraft(q.id);
-    const stars = Array.from({length:5}, (_,i) => i+1).map(v =>
-      `<button class="short-star ${v <= sc ? 'on' : ''}" onclick="shortSetScore('${q.id}', ${v})">${v}</button>`).join('');
+    const saved = store.shortGrade && typeof store.shortGrade[q.id] === 'number' ? store.shortGrade[q.id] : null;
     const keys = q.key.map((k, i) => `
       <button class="short-key-item ${chips.includes(i) ? 'checked' : ''}" data-idx="${i}" onclick="toggleShortKey('${q.id}', ${i})">
         <span class="short-key-box">${chips.includes(i) ? '✓' : ''}</span><span>${esc(k)}</span>
       </button>`).join('');
     return `<article class="chapter-card short-item" id="short-item-${q.id}">
-      <div class="short-q"><span class="short-chip">${esc(q.ch)}</span><b>${esc(q.q)}</b><span class="short-done" id="short-done-${q.id}">${sc > 0 ? '已练习 · ' + sc + '分' : '未练习'}</span></div>
+      <div class="short-q"><span class="short-chip">${esc(q.ch)}</span><b>${esc(q.q)}</b><span class="short-done" id="short-done-${q.id}">${saved !== null ? 'AI 判分 · ' + saved + ' 分' : '未判分'}</span></div>
       <div class="short-practice">
-        <div class="short-practice-hd"><b>✍ 自己练习 · 先动笔写</b><span class="mini">写好后对照评分要点自查、打自评分</span></div>
+        <div class="short-practice-hd"><b>✍ 自己练习 · 先动笔写</b><span class="mini">写好后点「AI 判分」，系统按评分要点自动打分</span></div>
         <textarea class="write-box short-draft" rows="4" wrap="soft" spellcheck="false" placeholder="在这里默写你的答案，内容会自动保存……" oninput="shortDraftInput('${q.id}', this.value)">${esc(draft)}</textarea>
-        <div class="short-score-row"><span class="mini">自评分：</span><div class="short-score" id="short-score-${q.id}">${stars}<span class="mini">${sc > 0 ? '自评 ' + sc + ' / 5 分' : ''}</span></div></div>
+        <div class="short-score-row"><button class="btn primary" onclick="shortGrade('${q.id}')">AI 判分</button><span class="mini">命中一个评分要点得 1 分</span></div>
       </div>
       <div class="short-keys">${keys}</div>
-      ${shortResultHtml(q)}
+      <div id="short-grade-${q.id}"></div>
       <div class="short-actions">
         <button class="btn" id="short-ansbtn-${q.id}" onclick="toggleShortAns('${q.id}')">展开参考答案</button>
       </div>
