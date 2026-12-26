@@ -472,6 +472,23 @@ button,input,textarea{font-family:inherit}
 .exam-apply-hd b{font-size:15px}
 .exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;bottom:0;background:var(--panel);padding:10px 0;border-top:1px solid var(--line)}
 .exam-ans-btn{display:none}
+.exam-answer-area{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.exam-q-grade{flex-shrink:0;margin-left:8px;font-size:11px;font-weight:800;color:var(--amber);background:var(--warn-soft);border:1px solid rgba(183,121,31,.35);padding:2px 8px;border-radius:999px}
+.exam-q-grade.full{color:var(--ok);background:var(--ok-soft);border-color:rgba(31,157,85,.4)}
+.exam-result{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:20px;box-shadow:var(--shadow-lg)}
+.exam-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.exam-result-block{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.exam-result-block .erb-label{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.exam-result-block .erb-score{font-family:var(--mono);font-size:28px;font-weight:900;color:var(--primary);line-height:1.1}
+.exam-review{margin-top:16px}
+.exam-review h3{margin:0 0 12px;font-size:16px}
+.exam-review-row{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:8px;background:var(--panel2)}
+.exam-review-row .rr-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.exam-review-row .rr-title b{font-size:14px}
+.exam-review-row .rr-score{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:800;color:var(--amber);background:var(--warn-soft);border:1px solid rgba(183,121,31,.3);padding:2px 9px;border-radius:999px}
+.exam-review-row .rr-score.full{color:var(--ok);background:var(--ok-soft);border-color:rgba(31,157,85,.4)}
+.exam-review-row .rr-score.zero{color:var(--bad);background:var(--bad-soft);border-color:rgba(217,54,62,.35)}
+.exam-review-row .rr-miss{font-size:12.5px;color:var(--bad);margin-top:6px;line-height:1.6}
 
 </style>
 </head>
@@ -3918,6 +3935,31 @@ const EXAM_PAPERS = [
           "MapReduce 计算层",
           "HBase 数据层"
         ],
+        "match": [
+          [
+            "hdfs",
+            "存储"
+          ],
+          [
+            "yarn",
+            "资源",
+            "调度"
+          ],
+          [
+            "mapreduce",
+            "计算"
+          ],
+          [
+            "hbase",
+            "列",
+            "nosql"
+          ],
+          [
+            "主从",
+            "namenode",
+            "datanode"
+          ]
+        ],
         "ans": [
           "HDFS（存储层）：分布式文件系统，负责海量数据的可靠存储；主从架构（NameNode/DataNode），以块为单位存储并多副本保存。",
           "YARN（资源层）：统一的资源管理与调度框架（RM/NM/AM/Container），实现资源管理与计算框架解耦。",
@@ -3932,6 +3974,31 @@ const EXAM_PAPERS = [
           "Map 端过程",
           "Reduce 端过程",
           "Combiner 作用"
+        ],
+        "match": [
+          [
+            "分区",
+            "排序",
+            "分组"
+          ],
+          [
+            "map",
+            "缓冲",
+            "溢写"
+          ],
+          [
+            "reduce",
+            "拉取",
+            "归并"
+          ],
+          [
+            "combiner",
+            "聚合"
+          ],
+          [
+            "减少",
+            "网络"
+          ]
         ],
         "ans": [
           "定义：Shuffle 是 Map 输出到 Reduce 输入之间的中间处理过程，概括为“分区 → 排序 → 分组”。",
@@ -3948,6 +4015,30 @@ const EXAM_PAPERS = [
           "与 Stage 划分关系",
           "流水线计算"
         ],
+        "match": [
+          [
+            "窄依赖",
+            "一个分区"
+          ],
+          [
+            "宽依赖",
+            "多个分区",
+            "shuffle"
+          ],
+          [
+            "stage",
+            "划分",
+            "dag"
+          ],
+          [
+            "流水线",
+            "窄依赖"
+          ],
+          [
+            "task",
+            "并行"
+          ]
+        ],
         "ans": [
           "窄依赖：父 RDD 的一个分区只被子 RDD 的一个分区依赖（如 map、filter），不产生 Shuffle。",
           "宽依赖：父 RDD 的一个分区被子 RDD 的多个分区依赖（如 reduceByKey），必须 Shuffle。",
@@ -3962,6 +4053,29 @@ const EXAM_PAPERS = [
           "Checkpoint 作用",
           "Exactly-Once 正确理解"
         ],
+        "match": [
+          [
+            "watermark",
+            "事件时间"
+          ],
+          [
+            "乱序",
+            "迟到"
+          ],
+          [
+            "checkpoint",
+            "快照"
+          ],
+          [
+            "恢复",
+            "一致性"
+          ],
+          [
+            "exactly",
+            "状态",
+            "一次"
+          ]
+        ],
         "ans": [
           "Watermark：衡量事件时间进展，处理乱序事件和迟到数据，并触发窗口计算（不是解决数据倾斜）。",
           "Checkpoint：周期性保存状态快照，故障后可从快照恢复，保证状态一致性；Savepoint 是手动触发的快照，用于升级迁移运维。",
@@ -3973,6 +4087,28 @@ const EXAM_PAPERS = [
       {
         "title": "HDFS 命令",
         "task": "本地当前目录下有 access.log，HDFS 目录 /user/hadoop/logs/2026 尚未创建。请写出命令：递归创建该目录；将 access.log 上传到该目录；查看上传文件的前 5 行；统计上传文件的行数。",
+        "match": [
+          [
+            "mkdir",
+            "-p"
+          ],
+          [
+            "put",
+            "access.log"
+          ],
+          [
+            "cat",
+            "head"
+          ],
+          [
+            "wc",
+            "-l"
+          ],
+          [
+            "hdfs",
+            "dfs"
+          ]
+        ],
         "code": [
           "hdfs dfs -mkdir -p /user/hadoop/logs/2026",
           "hdfs dfs -put access.log /user/hadoop/logs/2026/",
@@ -3984,6 +4120,28 @@ const EXAM_PAPERS = [
       {
         "title": "HBase Shell",
         "task": "创建表 student，包含列簇 info 和 score；向行键 S001 插入 info:name=LiMing、info:age=19、score:math=95；查询该行数据。",
+        "match": [
+          [
+            "create",
+            "student"
+          ],
+          [
+            "put",
+            "info:name"
+          ],
+          [
+            "put",
+            "info:age"
+          ],
+          [
+            "put",
+            "score:math"
+          ],
+          [
+            "get",
+            "student"
+          ]
+        ],
         "code": [
           "create 'student', 'info', 'score'",
           "put 'student', 'S001', 'info:name', 'LiMing'",
@@ -3995,6 +4153,28 @@ const EXAM_PAPERS = [
       {
         "title": "HiveQL",
         "task": "创建内部表 sales_dw，字段为 id STRING、amount DOUBLE、city STRING，按 dt STRING 分区，字段之间以逗号分隔；将本地文件 /data/sales.csv 加载到分区 dt='2026-12-01'；查询该分区中 amount 大于等于 100 的记录。",
+        "match": [
+          [
+            "create table",
+            "sales_dw"
+          ],
+          [
+            "partitioned by",
+            "dt"
+          ],
+          [
+            "row format",
+            "terminated"
+          ],
+          [
+            "load data",
+            "partition"
+          ],
+          [
+            "select",
+            "amount"
+          ]
+        ],
         "code": [
           "CREATE TABLE sales_dw (",
           "    id STRING, amount DOUBLE, city STRING",
@@ -4007,6 +4187,28 @@ const EXAM_PAPERS = [
       {
         "title": "MapReduce",
         "task": "输入文件每行格式为“用户ID 商品ID”（空格分隔），统计每个商品ID的被购买次数。（1）补全 map() 和 reduce() 核心代码；（2）已打包为 ShopCount.jar，主类为 ShopCount，写出提交作业和查看结果的命令。",
+        "match": [
+          [
+            "map",
+            "split"
+          ],
+          [
+            "context.write",
+            "intwritable"
+          ],
+          [
+            "reduce",
+            "sum"
+          ],
+          [
+            "hadoop jar",
+            "shopcount"
+          ],
+          [
+            "hdfs dfs",
+            "cat"
+          ]
+        ],
         "code": [
           "// map()",
           "String[] f = value.toString().trim().split(\"\\\\s+\");",
@@ -4023,6 +4225,26 @@ const EXAM_PAPERS = [
       {
         "title": "Spark RDD 编程",
         "task": "已知 rdd1 = sc.parallelize(Seq((\"a\",10),(\"b\",20),(\"c\",30)))，rdd2 = sc.parallelize(Seq((\"b\",5),(\"c\",7),(\"d\",1)))。使用 join 求相同 key 的 value 之和，并按 key 升序输出。写出 Scala 核心代码。",
+        "match": [
+          [
+            "join",
+            "rdd1",
+            "rdd2"
+          ],
+          [
+            "mapvalues",
+            "+"
+          ],
+          [
+            "sortbykey"
+          ],
+          [
+            "collect"
+          ],
+          [
+            "println"
+          ]
+        ],
         "code": [
           "val result = rdd1.join(rdd2).mapValues { case (x, y) => x + y }",
           "result.sortByKey().collect().foreach(println)"
@@ -4031,6 +4253,27 @@ const EXAM_PAPERS = [
       {
         "title": "Flink DataStream 编程",
         "task": "使用 Flink DataStream（Scala）统计输入中每个单词出现的次数。输入流由 StreamExecutionEnvironment 的 fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\") 得到，写出核心代码。",
+        "match": [
+          [
+            "streamexecutionenvironment",
+            "fromelements"
+          ],
+          [
+            "flatmap",
+            "split"
+          ],
+          [
+            "map",
+            "keyby"
+          ],
+          [
+            "sum",
+            "1"
+          ],
+          [
+            "execute"
+          ]
+        ],
         "code": [
           "val env = StreamExecutionEnvironment.getExecutionEnvironment",
           "val stream = env.fromElements(\"hello Alice\", \"hello Bob\", \"hello Flink\")",
@@ -4322,6 +4565,31 @@ const EXAM_PAPERS = [
           "DataNode 职责",
           "SecondaryNameNode 职责"
         ],
+        "match": [
+          [
+            "主从",
+            "namenode",
+            "datanode"
+          ],
+          [
+            "命名空间",
+            "元数据",
+            "fsimage"
+          ],
+          [
+            "数据块",
+            "心跳"
+          ],
+          [
+            "合并",
+            "fsimage",
+            "edits"
+          ],
+          [
+            "热备",
+            "不是"
+          ]
+        ],
         "ans": [
           "体系结构：HDFS 采用主从架构，NameNode 为主节点，DataNode 为从节点，客户端通过 NameNode 获取元数据后与 DataNode 交互。",
           "NameNode：管理文件系统命名空间、维护文件与数据块映射；元数据持久化依赖 fsimage 和 edits；不存储实际数据块内容。",
@@ -4336,6 +4604,32 @@ const EXAM_PAPERS = [
           "行键作用",
           "列簇/列限定符",
           "概念视图与物理视图"
+        ],
+        "match": [
+          [
+            "四元组",
+            "行键",
+            "列簇",
+            "时间戳"
+          ],
+          [
+            "行键",
+            "唯一",
+            "字典序"
+          ],
+          [
+            "列簇",
+            "预先定义"
+          ],
+          [
+            "列限定符",
+            "动态"
+          ],
+          [
+            "概念视图",
+            "物理视图",
+            "storefile"
+          ]
         ],
         "ans": [
           "四元组：行键（RowKey）+ 列簇（Column Family）+ 列限定符（Qualifier）+ 时间戳（Timestamp）唯一确定一个单元格。",
@@ -4352,6 +4646,32 @@ const EXAM_PAPERS = [
           "执行流程",
           "定位"
         ],
+        "match": [
+          [
+            "用户接口",
+            "driver",
+            "compiler",
+            "执行引擎"
+          ],
+          [
+            "metastore",
+            "元数据"
+          ],
+          [
+            "hdfs",
+            "不存储"
+          ],
+          [
+            "执行计划",
+            "mapreduce",
+            "tez"
+          ],
+          [
+            "olap",
+            "批处理",
+            "延迟"
+          ]
+        ],
         "ans": [
           "系统架构：用户接口（CLI/Beeline、JDBC、ODBC）→ Driver → Compiler（解析、生成执行计划）→ 执行引擎（MapReduce/Tez/Spark）；Metastore 存储表结构、字段类型、分区等元数据。",
           "数据存储：Hive 本身不存储实际数据，实际数据存放在 HDFS 上。",
@@ -4367,6 +4687,30 @@ const EXAM_PAPERS = [
           "RDD 可分区/可缓存",
           "Lineage 容错"
         ],
+        "match": [
+          [
+            "内存",
+            "迭代",
+            "快"
+          ],
+          [
+            "dag",
+            "调度"
+          ],
+          [
+            "不可变",
+            "只读"
+          ],
+          [
+            "分区",
+            "缓存"
+          ],
+          [
+            "lineage",
+            "容错",
+            "重算"
+          ]
+        ],
         "ans": [
           "优势：基于内存计算，迭代效率高；支持 DAG 调度减少中间结果写盘；运行速度快；编程灵活；生态丰富；支持多种部署模式。",
           "不可变：RDD 一旦创建不可修改，只能通过转换生成新 RDD。",
@@ -4379,6 +4723,30 @@ const EXAM_PAPERS = [
       {
         "title": "HDFS 命令",
         "task": "HDFS 已存在文件 /user/hadoop/shop/orders/orders.csv，现要求将其在 HDFS 内复制到 /user/hadoop/shop/backup/orders.csv；查看副本文件的大小；统计副本文件的行数。请写出完整命令。",
+        "match": [
+          [
+            "cp",
+            "orders.csv",
+            "backup"
+          ],
+          [
+            "mkdir",
+            "-p"
+          ],
+          [
+            "du",
+            "-h"
+          ],
+          [
+            "cat",
+            "wc",
+            "-l"
+          ],
+          [
+            "hdfs",
+            "dfs"
+          ]
+        ],
         "code": [
           "hdfs dfs -mkdir -p /user/hadoop/shop/backup",
           "hdfs dfs -cp /user/hadoop/shop/orders/orders.csv /user/hadoop/shop/backup/orders.csv",
@@ -4390,6 +4758,28 @@ const EXAM_PAPERS = [
       {
         "title": "HBase Shell",
         "task": "已知表 books 已创建，包含列簇 info 和 stock。向行键 B100 插入 info:title=BigData、info:author=Wang、stock:count=30；查询该行数据，并扫描全表。",
+        "match": [
+          [
+            "put",
+            "info:title"
+          ],
+          [
+            "put",
+            "info:author"
+          ],
+          [
+            "put",
+            "stock:count"
+          ],
+          [
+            "get",
+            "books"
+          ],
+          [
+            "scan",
+            "books"
+          ]
+        ],
         "code": [
           "put 'books', 'B100', 'info:title', 'BigData'",
           "put 'books', 'B100', 'info:author', 'Wang'",
@@ -4402,6 +4792,28 @@ const EXAM_PAPERS = [
       {
         "title": "HiveQL",
         "task": "创建内部表 attend_dw，字段为 sid STRING、name STRING、hours DOUBLE，按 class STRING 分区，字段之间以制表符分隔；将本地文件 /data/attend.txt 加载到分区 class='软件1班'；查询该分区中 hours 不低于 8 的记录。",
+        "match": [
+          [
+            "create table",
+            "attend_dw"
+          ],
+          [
+            "partitioned by",
+            "class"
+          ],
+          [
+            "row format",
+            "terminated"
+          ],
+          [
+            "load data",
+            "partition"
+          ],
+          [
+            "select",
+            "hours"
+          ]
+        ],
         "code": [
           "CREATE TABLE attend_dw (",
           "    sid STRING, name STRING, hours DOUBLE",
@@ -4414,6 +4826,28 @@ const EXAM_PAPERS = [
       {
         "title": "MapReduce",
         "task": "输入日志每行格式为“站点ID 客流人数”（空格分隔），按站点累加整数客流量。（1）补全 map() 和 reduce() 核心代码（对无法转为整数的数据要忽略）；（2）已打包为 FlowCount.jar，主类为 FlowCount，写出提交作业和查看结果的命令。",
+        "match": [
+          [
+            "map",
+            "split"
+          ],
+          [
+            "parseint",
+            "intwritable"
+          ],
+          [
+            "reduce",
+            "sum"
+          ],
+          [
+            "hadoop jar",
+            "flowcount"
+          ],
+          [
+            "hdfs dfs",
+            "cat"
+          ]
+        ],
         "code": [
           "// map()",
           "String[] f = value.toString().trim().split(\"\\\\s+\");",
@@ -4431,6 +4865,26 @@ const EXAM_PAPERS = [
       {
         "title": "Spark RDD 编程",
         "task": "已知整数 RDD：val nums = sc.parallelize(Seq(1,2,3,4,5,6,7,8,9,10))。筛选出所有偶数，将其乘以 2，最后收集结果并按每行一个输出。写出 Scala 核心代码。",
+        "match": [
+          [
+            "filter",
+            "% 2"
+          ],
+          [
+            "map",
+            "* 2"
+          ],
+          [
+            "collect"
+          ],
+          [
+            "foreach",
+            "println"
+          ],
+          [
+            "nums"
+          ]
+        ],
         "code": [
           "val result = nums.filter(_ % 2 == 0).map(_ * 2).collect()",
           "result.foreach(println)"
@@ -4439,6 +4893,27 @@ const EXAM_PAPERS = [
       {
         "title": "Flink DataStream 编程",
         "task": "使用 Flink DataStream（Scala）统计输入流中长度大于 3 的单词出现次数（长度不超过 3 的单词过滤掉）。输入流由 fromElements(\"spark flink hadoop\", \"flink spark spark\") 得到，写出核心代码。",
+        "match": [
+          [
+            "streamexecutionenvironment",
+            "fromelements"
+          ],
+          [
+            "flatmap",
+            "split"
+          ],
+          [
+            "filter",
+            "length"
+          ],
+          [
+            "keyby",
+            "sum"
+          ],
+          [
+            "execute"
+          ]
+        ],
         "code": [
           "val env = StreamExecutionEnvironment.getExecutionEnvironment",
           "val stream = env.fromElements(\"spark flink hadoop\", \"flink spark spark\")",
@@ -4711,6 +5186,34 @@ const EXAM_PAPERS = [
           "ApplicationMaster",
           "Container + 意义"
         ],
+        "match": [
+          [
+            "resourcemanager",
+            "资源",
+            "调度"
+          ],
+          [
+            "nodemanager",
+            "节点",
+            "心跳"
+          ],
+          [
+            "applicationmaster",
+            "申请",
+            "监控"
+          ],
+          [
+            "container",
+            "资源",
+            "cpu",
+            "内存"
+          ],
+          [
+            "解耦",
+            "多种",
+            "计算引擎"
+          ]
+        ],
         "ans": [
           "ResourceManager（RM）：全局资源管理器，统一管理集群资源；含调度器 Scheduler 与应用程序管理器 Applications Manager。",
           "NodeManager（NM）：单节点代理，管理本节点容器，监控资源使用和节点健康，向 RM 发送心跳汇报状态。",
@@ -4725,6 +5228,32 @@ const EXAM_PAPERS = [
           "Map 阶段",
           "Shuffle 阶段",
           "Reduce 阶段 + 任务数因素"
+        ],
+        "match": [
+          [
+            "inputsplit",
+            "切片",
+            "map"
+          ],
+          [
+            "map",
+            "键值对"
+          ],
+          [
+            "shuffle",
+            "分区",
+            "排序",
+            "分组"
+          ],
+          [
+            "reduce",
+            "聚合"
+          ],
+          [
+            "任务数",
+            "节点数",
+            "用户"
+          ]
         ],
         "ans": [
           "InputSplit：输入数据被划分为逻辑分片，InputSplit 数量决定 Map 任务数（Map 任务数≠节点数）。",
@@ -4741,6 +5270,32 @@ const EXAM_PAPERS = [
           "定位特点",
           "Hive HA 作用"
         ],
+        "match": [
+          [
+            "用户",
+            "driver",
+            "compiler",
+            "执行"
+          ],
+          [
+            "metastore",
+            "元数据"
+          ],
+          [
+            "hdfs",
+            "不存"
+          ],
+          [
+            "olap",
+            "批处理",
+            "延迟"
+          ],
+          [
+            "hive ha",
+            "zookeeper",
+            "切换"
+          ]
+        ],
         "ans": [
           "执行流程：用户通过 CLI/Beeline/JDBC/ODBC 提交 HiveQL → Driver 接收 → Compiler 语法/语义分析并生成执行计划 → 执行引擎（MapReduce/Tez/Spark）在 HDFS 数据上执行 → 返回结果。",
           "Metastore：存储表结构、字段类型、分区信息等元数据；Hive 本身不存数据，数据在 HDFS 上。",
@@ -4756,6 +5311,32 @@ const EXAM_PAPERS = [
           "Client",
           "三框架对比"
         ],
+        "match": [
+          [
+            "jobmanager",
+            "调度",
+            "checkpoint"
+          ],
+          [
+            "taskmanager",
+            "算子",
+            "执行"
+          ],
+          [
+            "client",
+            "提交"
+          ],
+          [
+            "storm",
+            "spark streaming",
+            "微批"
+          ],
+          [
+            "真正的流",
+            "事件时间",
+            "批流一体"
+          ]
+        ],
         "ans": [
           "JobManager：Master 节点，负责协调分布式执行、任务调度、Checkpoint 管理等，可多实例部署实现高可用。",
           "TaskManager：Slave 节点，负责执行数据流算子，并向 JobManager 汇报状态。",
@@ -4768,6 +5349,27 @@ const EXAM_PAPERS = [
       {
         "title": "HDFS 命令",
         "task": "HDFS 目录 /user/hadoop/exam/data 尚未创建，本地当前目录有 scores.csv。请写出命令：递归创建该目录；上传 scores.csv 到该目录；查看该目录内容；统计该目录的目录数、文件数和总字节数。",
+        "match": [
+          [
+            "mkdir",
+            "-p"
+          ],
+          [
+            "put",
+            "scores.csv"
+          ],
+          [
+            "ls",
+            "exam"
+          ],
+          [
+            "count"
+          ],
+          [
+            "hdfs",
+            "dfs"
+          ]
+        ],
         "code": [
           "hdfs dfs -mkdir -p /user/hadoop/exam/data",
           "hdfs dfs -put scores.csv /user/hadoop/exam/data/",
@@ -4779,6 +5381,28 @@ const EXAM_PAPERS = [
       {
         "title": "HBase Shell",
         "task": "创建表 employee，包含列簇 info 和 salary；向行键 E001 插入 info:name=ZhangWei、info:dept=IT、salary:base=8000；查询该行数据；最后删除该表（写出完整删除步骤）。",
+        "match": [
+          [
+            "create",
+            "employee"
+          ],
+          [
+            "put",
+            "info:name"
+          ],
+          [
+            "put",
+            "info:dept"
+          ],
+          [
+            "put",
+            "salary:base"
+          ],
+          [
+            "disable",
+            "drop"
+          ]
+        ],
         "code": [
           "create 'employee', 'info', 'salary'",
           "put 'employee', 'E001', 'info:name', 'ZhangWei'",
@@ -4792,6 +5416,28 @@ const EXAM_PAPERS = [
       {
         "title": "HiveQL",
         "task": "创建内部表 orders_dw，字段为 order_id STRING、user_id STRING、amount DOUBLE，按 dt STRING 分区，字段之间以逗号分隔；将本地文件 /data/orders.csv 加载到分区 dt='2026-12-10'；查询该分区中 amount 大于 200 的记录。",
+        "match": [
+          [
+            "create table",
+            "orders_dw"
+          ],
+          [
+            "partitioned by",
+            "dt"
+          ],
+          [
+            "row format",
+            "terminated"
+          ],
+          [
+            "load data",
+            "partition"
+          ],
+          [
+            "select",
+            "amount"
+          ]
+        ],
         "code": [
           "CREATE TABLE orders_dw (",
           "    order_id STRING, user_id STRING, amount DOUBLE",
@@ -4804,6 +5450,28 @@ const EXAM_PAPERS = [
       {
         "title": "MapReduce",
         "task": "输入文件每行格式为“日期 学生ID”（空格分隔），统计每名学生的签到次数。（1）补全 map() 和 reduce() 核心代码；（2）已打包为 CheckIn.jar，主类为 CheckIn，写出提交作业和查看结果的命令。",
+        "match": [
+          [
+            "map",
+            "split"
+          ],
+          [
+            "context.write",
+            "intwritable"
+          ],
+          [
+            "reduce",
+            "sum"
+          ],
+          [
+            "hadoop jar",
+            "checkin"
+          ],
+          [
+            "hdfs dfs",
+            "cat"
+          ]
+        ],
         "code": [
           "// map()",
           "String[] f = value.toString().trim().split(\"\\\\s+\");",
@@ -4820,6 +5488,28 @@ const EXAM_PAPERS = [
       {
         "title": "Spark RDD 编程",
         "task": "文件 words.txt 内容如下（每行多个单词）：Spark Hadoop Spark Hive Spark Hadoop HBase Hive。统计忽略大小写后每个单词的出现次数，按次数降序、次数相同按单词升序，输出前 3 名。写出 Scala 核心代码。",
+        "match": [
+          [
+            "textfile",
+            "flatmap",
+            "split"
+          ],
+          [
+            "tolowercase",
+            "map"
+          ],
+          [
+            "reducebykey",
+            "+"
+          ],
+          [
+            "sortby",
+            "take"
+          ],
+          [
+            "println"
+          ]
+        ],
         "code": [
           "val top3 = sc.textFile(\"words.txt\")",
           "  .flatMap(_.split(\"\\\\s+\"))",
@@ -4836,6 +5526,27 @@ const EXAM_PAPERS = [
       {
         "title": "Flink DataStream 编程",
         "task": "使用 Flink DataStream（Scala）统计输入中每个单词出现次数，并筛选出出现次数大于等于 2 的单词打印出来。输入流由 fromElements(\"hadoop spark spark\", \"hive spark hadoop\") 得到，写出核心代码。",
+        "match": [
+          [
+            "streamexecutionenvironment",
+            "fromelements"
+          ],
+          [
+            "flatmap",
+            "split"
+          ],
+          [
+            "keyby",
+            "sum"
+          ],
+          [
+            "filter",
+            ">= 2"
+          ],
+          [
+            "execute"
+          ]
+        ],
         "code": [
           "val env = StreamExecutionEnvironment.getExecutionEnvironment",
           "val stream = env.fromElements(\"hadoop spark spark\", \"hive spark hadoop\")",
@@ -6348,17 +7059,17 @@ window.renderShort = renderShort;
 
 /* ---------- 期末模拟卷 ---------- */
 const EXAM_KEY = 'bigdata_exam_progress_v1';
-let examState = {pi: 0, sel: {}, blank: {}, shown: {}};
+let examState = {pi: 0, sel: {}, blank: {}, shown: {}, answers: {}, grades: {}};
 try {
   const raw = localStorage.getItem(EXAM_KEY);
   if(raw){ const p = JSON.parse(raw); if(p && typeof p === 'object') examState = Object.assign(examState, p); }
 } catch(e) {}
-['sel','blank','shown'].forEach(k => { if(!examState[k] || typeof examState[k] !== 'object') examState[k] = {}; });
+['sel','blank','shown','answers','grades'].forEach(k => { if(!examState[k] || typeof examState[k] !== 'object') examState[k] = {}; });
 function saveExam(){ try { localStorage.setItem(EXAM_KEY, JSON.stringify(examState)); } catch(e) {} }
 function examId(paper){ return paper.id + ':'; }
 
 function setExamPaper(i){
-  examState.pi = i; examState.sel = {}; examState.blank = {}; examState.shown = {};
+  examState.pi = i; examState.sel = {}; examState.blank = {}; examState.shown = {}; examState.answers = {}; examState.grades = {};
   saveExam(); renderExam();
 }
 window.setExamPaper = setExamPaper;
@@ -6429,7 +7140,7 @@ window.examShowAll = examShowAll;
 
 function examReset(){
   if(!confirm('确定清空当前模拟卷的作答与批改记录吗？')) return;
-  examState.sel = {}; examState.blank = {}; examState.shown = {};
+  examState.sel = {}; examState.blank = {}; examState.shown = {}; examState.answers = {}; examState.grades = {};
   saveExam(); renderExam();
 }
 window.examReset = examReset;
@@ -6476,6 +7187,139 @@ function examScore(paper){
   });
   return {got, total};
 }
+
+/* ---------- 主观题作答 & AI 判分 ---------- */
+function examAnsKey(paper, section, qi){ return paper.id + ':' + section + ':' + qi; }
+function examGetAnswer(paper, section, qi){
+  return (examState.answers[examAnsKey(paper, section, qi)] || '');
+}
+function examAnswerInput(paperId, section, qi, val){
+  const key = paperId + ':' + section + ':' + qi;
+  examState.answers[key] = val;
+  saveExam();
+}
+window.examAnswerInput = examAnswerInput;
+
+/* 按 match 关键词组逐点匹配：命中一组得 1 分 */
+function examGradeOne(paper, section, qi){
+  const q = (section === 'short' ? paper.short : paper.apply)[qi];
+  if(!q || !q.match) return {got:0, total:5, matches:[]};
+  const text = examGetAnswer(paper, section, qi).toLowerCase();
+  if(!text.trim()){ toast('先写答案，再点「AI 判分」'); return null; }
+  const matches = q.match.map(keys => keys.every(k => text.includes(k.toLowerCase())));
+  const got = matches.filter(Boolean).length;
+  const total = q.match.length;
+  examState.grades[examAnsKey(paper, section, qi)] = got;
+  saveExam();
+  const el = document.getElementById('exam-grade-' + section + '-' + qi);
+  if(el) el.innerHTML = examGradeHtml(q, matches, got, total, section);
+  toast('判分完成：' + got + ' / ' + total + ' 分');
+  return {got, total, matches};
+}
+window.examGradeOne = examGradeOne;
+
+function examGradeHtml(q, matches, got, total, section){
+  const label = section === 'short' ? '评分要点' : '关键命令/代码点';
+  const grade = got === total ? '满分 · 全部要点命中' : got >= total * 0.6 ? '基本达标 · 有遗漏' : '要点不全 · 建议对照参考答案补漏';
+  const cls = got === total ? 'ok' : got >= total * 0.6 ? 'warn' : 'bad';
+  const rows = q.match.map((keys, i) => {
+    const hit = matches[i];
+    return `<div class="short-grade-row ${hit ? 'hit' : 'miss'}"><span class="mark">${hit ? '✓' : '✗'}</span><span class="gkey">${label} ${i + 1}</span>${hit ? '' : `<span class="gmiss">未体现（关键词：${esc(keys.join(' + '))}）</span>`}</div>`;
+  }).join('');
+  const pct = Math.round(got / total * 100);
+  return `<div class="short-grade ${cls}"><div class="grade-hero"><span class="gscore">${got}<small> / ${total} 分</small></span><span class="glabel">${grade}</span></div><div class="progress-line"><i style="width:${pct}%"></i></div><div class="grade-rows">${rows}</div><span class="mini">规则：命中一个${label}得 1 分；关键词匹配，仅作自测参考。</span></div>`;
+}
+
+/* 提交整卷：客观题自动算分 + 主观题 AI 判分，汇总总分 */
+function examSubmit(){
+  const p = EXAM_PAPERS[examState.pi];
+  // 客观题得分
+  const obj = examScore(p);
+  // 主观题判分
+  let subjGot = 0, subjTotal = 0;
+  const subjRows = [];
+  p.short.forEach((q, i) => {
+    subjTotal += 5;
+    const text = examGetAnswer(p, 'short', i).toLowerCase();
+    const matches = q.match ? q.match.map(keys => keys.every(k => text.includes(k.toLowerCase()))) : [];
+    const got = q.match ? matches.filter(Boolean).length : 0;
+    subjGot += got;
+    examState.grades[examAnsKey(p, 'short', i)] = got;
+    subjRows.push({section: 'short', i, title: '简答' + (i + 1) + '：' + q.q.slice(0, 22) + '…', got, total: 5, matches, match: q.match});
+  });
+  p.apply.forEach((q, i) => {
+    subjTotal += 5;
+    const text = examGetAnswer(p, 'apply', i).toLowerCase();
+    const matches = q.match ? q.match.map(keys => keys.every(k => text.includes(k.toLowerCase()))) : [];
+    const got = q.match ? matches.filter(Boolean).length : 0;
+    subjGot += got;
+    examState.grades[examAnsKey(p, 'apply', i)] = got;
+    subjRows.push({section: 'apply', i, title: '综合' + (i + 1) + ' · ' + q.title, got, total: 5, matches, match: q.match});
+  });
+  saveExam();
+  // 计算总分（满分 100）
+  const totalFull = 100;
+  const objFull = obj.total; // 客观题满分 = 20+20+10 = 50
+  const subjFull = subjTotal; // 主观题满分 = 20+30 = 50
+  const grandGot = obj.got + subjGot;
+  const grandPct = Math.round(grandGot / totalFull * 100);
+  const grade = grandPct >= 90 ? '优秀' : grandPct >= 80 ? '良好' : grandPct >= 70 ? '中等' : grandPct >= 60 ? '及格' : '不及格';
+  const gcls = grandPct >= 60 ? 'ok' : 'bad';
+
+  const reviewRows = subjRows.map(r => {
+    const pct = Math.round(r.got / r.total * 100);
+    return `<div class="exam-review-row">
+      <div class="rr-title"><b>${esc(r.title)}</b><span class="rr-score ${r.got === r.total ? 'full' : r.got === 0 ? 'zero' : ''}">${r.got} / ${r.total}</span></div>
+      ${r.got < r.total ? `<div class="rr-miss">遗漏：${esc((r.match || []).filter((_, j) => !r.matches[j]).map(m => m.join('+')).join('；') || '')}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  // 展示成绩单
+  const resultHtml = `
+    <section class="exam-result">
+      <div class="kp-result-hero">
+        <div class="score">${grandGot}<small> / 100 分</small></div>
+        <div class="grade ${gcls}">${grade}</div>
+        <p>正确率 ${grandPct}%</p>
+      </div>
+      <div class="exam-result-grid">
+        <div class="exam-result-block">
+          <div class="erb-label">客观题（单选 + 多选 + 填空）</div>
+          <div class="erb-score">${obj.got} / ${obj.total}</div>
+        </div>
+        <div class="exam-result-block">
+          <div class="erb-label">主观题（简答 + 综合应用）</div>
+          <div class="erb-score">${subjGot} / ${subjTotal}</div>
+        </div>
+      </div>
+      <div class="progress-line" style="max-width:none"><i style="width:${grandPct}%"></i></div>
+      <div class="exam-review">
+        <h3>主观题逐题评分</h3>
+        ${reviewRows}
+      </div>
+      <div class="exam-actions">
+        <button class="btn primary" onclick="document.getElementById('exam-result-box').scrollIntoView({behavior:'smooth'})">回到成绩单</button>
+        <button class="btn" onclick="examShowAll()">查看全部参考答案</button>
+      </div>
+    </section>`;
+
+  const box = document.getElementById('exam-result-box');
+  if(box){
+    box.innerHTML = resultHtml;
+    box.style.display = 'block';
+    box.scrollIntoView({behavior:'smooth', block:'start'});
+  } else {
+    // 找不到容器时直接插到顶部
+    const app = document.getElementById('app');
+    const div = document.createElement('div');
+    div.id = 'exam-result-box';
+    div.innerHTML = resultHtml;
+    app.insertBefore(div, app.firstChild);
+    div.scrollIntoView({behavior:'smooth'});
+  }
+  toast('整卷提交完成：' + grandGot + ' / 100 分');
+}
+window.examSubmit = examSubmit;
 
 function renderExam(){
   const paper = EXAM_PAPERS[examState.pi];
@@ -6553,38 +7397,57 @@ function renderExam(){
   // 简答
   const shortHtml = p.short.map((q, i) => {
     const shown = examIsShown(p, 'short', i);
+    const ans = examGetAnswer(p, 'short', i);
+    const grade = examState.grades[examAnsKey(p, 'short', i)];
     const keys = q.key.map(k => `<span class="exam-short-key">${esc(k)}</span>`).join('');
-    const ans = shown ? `<div class="exam-short-ans">${q.ans.map(a => `<p>${esc(a)}</p>`).join('')}</div>` : '';
+    const ansBox = shown ? `<div class="exam-short-ans">${q.ans.map(a => `<p>${esc(a)}</p>`).join('')}</div>` : '';
     const btn = shown ? '' : `<button class="btn sm" style="margin-top:8px" onclick="examShowAns('${p.id}','short',${i})">查看参考答案</button>`;
-    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span></div><p class="exam-short-q">${esc(q.q)}</p><div class="exam-short-keys">${keys}</div>${ans}${btn}</div>`;
+    const gradeBadge = (typeof grade === 'number') ? `<span class="exam-q-grade ${grade === 5 ? 'full' : ''}">AI ${grade}/5</span>` : '';
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span>${gradeBadge}</div><p class="exam-short-q">${esc(q.q)}</p><div class="exam-short-keys">${keys}</div>
+      <div class="exam-answer-area">
+        <textarea class="write-box short-draft" rows="4" wrap="soft" spellcheck="false" placeholder="在这里写你的答案，点「AI 判分」自动打分……" oninput="examAnswerInput('${p.id}','short',${i},this.value)">${esc(ans)}</textarea>
+        <div class="short-score-row"><button class="btn primary sm" onclick="examGradeOne(EXAM_PAPERS[${examState.pi}],'short',${i})">AI 判分</button><span class="mini">命中一个评分要点得 1 分 · 共 5 分</span>${btn}</div>
+        <div id="exam-grade-short-${i}"></div>
+      </div>
+      ${ansBox}</div>`;
   }).join('');
 
   // 综合应用
   const applyHtml = p.apply.map((q, i) => {
     const shown = examIsShown(p, 'apply', i);
+    const ans = examGetAnswer(p, 'apply', i);
+    const grade = examState.grades[examAnsKey(p, 'apply', i)];
     const code = shown ? `<div class="exam-code">${q.code.map(c => esc(c)).join('\n')}</div>` : '';
     const btn = shown ? '' : `<button class="btn sm" style="margin-top:8px" onclick="examShowAns('${p.id}','apply',${i})">查看参考代码</button>`;
-    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span></div><div class="exam-apply-hd"><b>${esc(q.title)}</b><span class="ptag apply">5 分</span></div><p class="exam-apply-task">${esc(q.task)}</p>${code}${btn}</div>`;
+    const gradeBadge = (typeof grade === 'number') ? `<span class="exam-q-grade ${grade === 5 ? 'full' : ''}">AI ${grade}/5</span>` : '';
+    return `<div class="exam-q"><div class="qtext"><span class="qno">${i + 1}</span>${gradeBadge}</div><div class="exam-apply-hd"><b>${esc(q.title)}</b><span class="ptag apply">5 分</span></div><p class="exam-apply-task">${esc(q.task)}</p>
+      <div class="exam-answer-area">
+        <textarea class="write-box short-draft" rows="5" wrap="soft" spellcheck="false" placeholder="在这里写出命令 / 代码，点「AI 判分」自动打分……" oninput="examAnswerInput('${p.id}','apply',${i},this.value)">${esc(ans)}</textarea>
+        <div class="short-score-row"><button class="btn primary sm" onclick="examGradeOne(EXAM_PAPERS[${examState.pi}],'apply',${i})">AI 判分</button><span class="mini">命中一个关键点得 1 分 · 共 5 分</span>${btn}</div>
+        <div id="exam-grade-apply-${i}"></div>
+      </div>
+      ${code}</div>`;
   }).join('');
 
   document.getElementById('app').innerHTML = `
     <section class="exam-hero">
       <span class="eyebrow">期末冲刺 · 3 套全真模拟卷</span>
       <h1>模拟卷，<span class="grad">整卷练一遍</span></h1>
-      <p class="sub">三套 AI 出题模拟卷（A/B/C），题型与真实期末卷一致：单选 10×2 + 多选 10×2 + 填空 10×1 + 简答 4×5 + 综合应用 6×5，满分 100。可在线作答、即时批改、一键查看全部参考答案。</p>
+      <p class="sub">三套 AI 出题模拟卷（A/B/C），题型与真实期末卷一致：单选 10×2 + 多选 10×2 + 填空 10×1 + 简答 4×5 + 综合应用 6×5，满分 100。客观题点选即判，主观题写完点「AI 判分」，最后「提交整卷」自动汇总总分。</p>
     </section>
     <div class="exam-tabs">${tabs}</div>
+    <div id="exam-result-box" style="display:none"></div>
     <section class="exam-paper">
       <div class="exam-part-hd" style="margin-bottom:14px">
         <h2>${esc(p.name)}</h2>
         <span class="mini">选择题答案已内置 · 多选少选得 1 分、多选错选不得分</span>
-        <span class="mini" style="margin-left:auto;font-weight:800;color:var(--primary)">当前得分 ${sc.got} / ${sc.total}（客观题部分）</span>
+        <span class="mini" style="margin-left:auto;font-weight:800;color:var(--primary)">客观题得分 ${sc.got} / ${sc.total}</span>
       </div>
       <div class="exam-actions">
-        <button class="btn primary" onclick="examShowAll()">查看全部参考答案</button>
+        <button class="btn primary" onclick="examSubmit()">📋 提交整卷 · 评分</button>
+        <button class="btn" onclick="examShowAll()">查看全部参考答案</button>
         <button class="btn" onclick="examReset()">清空本卷作答</button>
         <button class="btn ghost" onclick="go('#/short')">去练简答题判分</button>
-        <button class="btn ghost" onclick="go('#/kp/0/quiz')">去练章节小测</button>
       </div>
 
       <div class="exam-part">
@@ -6598,17 +7461,17 @@ function renderExam(){
       </div>
 
       <div class="exam-part">
-        <div class="exam-part-hd"><h2><span class="ptag blank">填空</span>填空题</h2><span class="mini">10 空 × 1 分 = 10 分 · 输入后点「查看全部参考答案」批改</span></div>
+        <div class="exam-part-hd"><h2><span class="ptag blank">填空</span>填空题</h2><span class="mini">10 空 × 1 分 = 10 分 · 输入后点「提交整卷」批改</span></div>
         ${blankHtml}
       </div>
 
       <div class="exam-part">
-        <div class="exam-part-hd"><h2><span class="ptag short">简答</span>简答题</h2><span class="mini">4 题 × 5 分 = 20 分 · 点题后显示评分要点，可去「简答题」页做 AI 判分</span></div>
+        <div class="exam-part-hd"><h2><span class="ptag short">简答</span>简答题</h2><span class="mini">4 题 × 5 分 = 20 分 · 手写作答 + AI 判分</span></div>
         ${shortHtml}
       </div>
 
       <div class="exam-part">
-        <div class="exam-part-hd"><h2><span class="ptag apply">综合</span>综合应用题</h2><span class="mini">6 题 × 5 分 = 30 分 · 命令 / 代码题，附完整参考</span></div>
+        <div class="exam-part-hd"><h2><span class="ptag apply">综合</span>综合应用题</h2><span class="mini">6 题 × 5 分 = 30 分 · 命令 / 代码题，手写作答 + AI 判分</span></div>
         ${applyHtml}
       </div>
     </section>
