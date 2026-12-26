@@ -3539,7 +3539,7 @@ function selectKpVideo(mi, t, play){
   const secs = document.getElementById('kpVideoSections');
   if(secs){
     secs.innerHTML = (m.sections || []).map(s =>
-      `<button class="chapter-main kp-sec" onclick="seekVideo('kpPlayer', ${s.t}, true)"><b>${fmtTime(s.t)}</b><span>${esc(s.heading)}</span></button>`
+      `<article class="chapter-card"><button class="chapter-main" onclick="seekVideo('kpPlayer', ${s.t}, true)"><b>${esc(s.heading)}</b><span>本章知识点小节 · 点击直接跳转播放</span><span>${fmtTime(s.t)}</span></button></article>`
     ).join('');
   }
   document.querySelectorAll('.kp-video-card').forEach((el, i) => el.classList.toggle('active', i === mi));
