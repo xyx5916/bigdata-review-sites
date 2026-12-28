@@ -1,7 +1,7 @@
 window.VIDEO = {
  "src": "assets/video/大数据存储NoSQL期末复习.mp4",
  "srt": "assets/video/大数据存储NoSQL期末复习.srt",
- "duration": "40 分 09 秒",
+ "duration": "40 分 11 秒",
  "chapters": [
   {
    "id": 1,
@@ -35,18 +35,18 @@ window.VIDEO = {
   },
   {
    "id": 7,
-   "sec": 1529.9,
-   "time": "25:29"
+   "sec": 1531.32,
+   "time": "25:31"
   },
   {
    "id": 8,
-   "sec": 1778.74,
-   "time": "29:38"
+   "sec": 1780.1,
+   "time": "29:40"
   },
   {
    "id": 9,
-   "sec": 2033.45,
-   "time": "33:53"
+   "sec": 2034.82,
+   "time": "33:54"
   }
  ]
 };
